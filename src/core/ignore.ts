@@ -351,7 +351,7 @@ export const IGNORE_SELECTORS: readonly string[] = [
   // 顶部搜索按钮显示当前查询时（占位提示含快捷键 kbd）
   '[class*="searchButton__"] [class*="placeholder__"]:not(:has(kbd))',
   // 评论框的自动补全建议（表情符号名、用户名、问题标题）：React 版建议项、经典版 text-expander 列表
-  'li[role="option"][class*="suggestion__"]',
+  'li[role="option"][class*="suggestion__"]:not([data-telemetry-action="shared.filter.select_suggestion"])',
   'text-expander [role="listbox"]'
 ]
 

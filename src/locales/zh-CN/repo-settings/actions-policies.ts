@@ -3,7 +3,7 @@ import { policyDeleteLabels } from '../../shared/helpers'
 import { TRIGGER_EVENTS } from '../actions/format'
 
 /** 只用于操作策略的事件选择与已选项；不改工作流源码、输入值或请求参数。 */
-const EVENT_LABELS: Readonly<Record<string, string>> = {
+export const EVENT_LABELS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(
     Object.entries(TRIGGER_EVENTS)
       .filter(([event]) => !['dynamic', 'GitHub Pages', 'issue'].includes(event))
@@ -16,8 +16,8 @@ const EVENT_LABELS: Readonly<Record<string, string>> = {
   project_card: '项目卡片',
   project_column: '项目列'
 }
-const DELETE_EVENT_LABELS = policyDeleteLabels(EVENT_LABELS, '删除')
-const EVENT_OPTIONS = Object.keys(EVENT_LABELS)
+export const DELETE_EVENT_LABELS = policyDeleteLabels(EVENT_LABELS, '删除')
+export const EVENT_OPTIONS = Object.keys(EVENT_LABELS)
   .map(event => `[data-id="${event}"]`)
   .join(', ')
 const PICKER_BUTTON = 'button[data-telemetry-action="repo.rulesets.open_values_picker"]'

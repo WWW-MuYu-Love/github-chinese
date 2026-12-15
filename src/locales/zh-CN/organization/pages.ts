@@ -323,6 +323,8 @@ export default {
     'You are viewing the README and pinned repositories as a public user.': '你正以公开用户身份查看自述文件和置顶存储库。'
   },
   scoped: {
+    'Advanced Security onboarding': '高级安全入门',
+    'Get started with Advanced Security': '开始使用高级安全',
     'Advanced Security trial': '高级安全试用',
     'Get started with Advanced Security.': '开始使用高级安全。',
     'We’ve suggested some tasks here on your organization’s onboarding to help you get started with GitHub Secret Protection and GitHub Code Security.':

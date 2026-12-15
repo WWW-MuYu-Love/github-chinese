@@ -41,10 +41,15 @@ const policies = {
       '覆寫現有儲存庫設定並停用預設設定。這不會影響進階設定。'
   },
   scoped: {
+    'additional Secret Protection': '額外的機密保護',
+    'additional Code Security': '額外的程式碼安全性',
     'Default setup': '預設設定',
     'existing repositories': '個現有儲存庫'
   },
   regexp: [
+    [/^Select up to (\d[\d,]*) repositor(?:y|ies)\.$/, '最多可選取 $1 個儲存庫。'],
+    [/^(\d[\d,]*) additional (?:Secret Protection|机密保护|機密保護) (?:licenses?|个许可证|個授權(?:條款)?) (?:required|必需|必要|需要)$/, '還需要 $1 個機密保護授權'],
+    [/^(\d[\d,]*) additional (?:Code Security|代码安全|程式碼安全性) (?:licenses?|个许可证|個授權(?:條款)?) (?:required|必需|必要|需要)$/, '還需要 $1 個程式碼安全性授權'],
     [/^•\s*([\d,]+) available$/, '• $1 個可用'],
     [/^([\d,]+) existing repositories$/, '$1 個現有儲存庫'],
     [/^This will replace (.+) as the default configuration for newly created public repositories\.$/, '這將取代 $1，作為新建公開儲存庫的預設設定。'],
@@ -55,6 +60,10 @@ const policies = {
     [/^([\d,]+) repositor(?:y|ies)$/, '$1 個儲存庫']
   ],
   inline: [
+    // 数字占据首个元素时，前面没有可写入译文的文本节点。
+    [/^\{#\}additional Secret Protection licenses? required$/, '{#} 個機密保護授權待補足'],
+    [/^\{#\}additional Code Security licenses? required$/, '{#} 個程式碼安全性授權待補足'],
+    [/^\{#\}additional\{\}licenses? required$/, '{#} 個{}授權待補足'],
     ['These settings will apply to{} existing repositories and all new repositories going forward.', '這些設定將套用至{} 個現有儲存庫以及之後新增的所有儲存庫。'],
     ['These settings will apply to {} existing repositories and all new repositories going forward.', '這些設定將套用至 {} 個現有儲存庫以及之後新增的所有儲存庫。'],
     ['These settings will apply to{} existing repositories and all new private and internal repositories going forward.', '這些設定將套用至{} 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'],

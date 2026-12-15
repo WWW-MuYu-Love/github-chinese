@@ -1,11 +1,28 @@
 import type { PageDictionary } from '../../core/types'
 
+const groupLabels = {
+  'code scanning alerts': '程式碼掃描警示',
+  'code scanning default setup': '程式碼掃描預設設定',
+  'code scanning pull request alerts': '拉取請求程式碼掃描警示',
+  'code scanning ai scan for pull requests': '拉取請求 AI 掃描',
+  'Repository Visibility': '儲存庫可見度',
+  'secret scanning alerts': '機密掃描警示',
+  'secret scanning push protection': '機密掃描推送保護',
+  'code scanning': '程式碼掃描',
+  'secret scanning': '機密掃描'
+}
+
 export default {
   contextual: [
-    // 覆盖范围和风险页的筛选建议。只改菜单文字，保留可编辑的查询表达式和数据属性。
+    [
+      'h1, h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"], .QueryBuilder-sectionTitle, .ActionList-sectionDivider-title, [class*="ActionList-GroupHeading"]',
+      groupLabels
+    ],
+    // 覆盖范围、风险及警报页的筛选建议。只改菜单文字，保留可编辑的查询表达式和数据属性。
     [
       ':is([role="listbox"], [data-target="query-builder.resultsList"]) [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]',
       {
+        ...groupLabels,
         true: '是',
         'Show Archived Repos': '顯示已封存的儲存庫',
         'archived:': '封存狀態：',
@@ -49,23 +66,16 @@ export default {
         'Exclude by repository topic': '依儲存庫主題排除',
         false: '否',
         'Show Active Repos': '顯示使用中的儲存庫',
-        'code scanning alerts': '程式碼掃描警示',
         'Feature is enabled': '功能已啟用',
         'not-enabled': '未啟用',
         'Feature is not enabled': '功能未啟用',
-        'code scanning default setup': '程式碼掃描預設設定',
         eligible: '符合資格',
         'Feature is eligible to be enabled': '符合啟用此功能的資格',
         'not-eligible': '不符合資格',
         'Feature is not eligible to be enabled': '不符合啟用此功能的資格',
-        'code scanning pull request alerts': '拉取請求程式碼掃描警示',
-        'code scanning ai scan for pull requests': '拉取請求 AI 掃描',
-        'Repository Visibility': '儲存庫可見度',
         public: '公開',
         private: '私人',
         internal: '內部',
-        'secret scanning alerts': '機密掃描警示',
-        'secret scanning push protection': '機密掃描推送保護',
         'last-updated': '上次更新',
         repos: '儲存庫',
         'Include by code scanning enablement state or number of alerts': '依程式碼掃描啟用狀態或警示數量納入',
@@ -75,7 +85,6 @@ export default {
         'Include if repo has an alert with a particular severity': '納入含有特定嚴重性警示的儲存庫',
         '-has-severity:': '排除嚴重性：',
         'Exclude if repo has an alert with a particular severity': '排除含有特定嚴重性警示的儲存庫',
-        'code scanning': '程式碼掃描',
         'Specific number of alerts': '指定警示數量',
         'Number of alerts greater than N': '警示數量大於 N',
         'Number of alerts greater than or equal to N': '警示數量大於或等於 N',

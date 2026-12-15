@@ -1,12 +1,11 @@
 import type { PageDictionary } from '../../../core/types'
 import { policyDeleteLabels } from '../../shared/helpers'
 import { runnerSteps } from '../repo-settings/actions'
-import { policyEventRules } from '../repo-settings/actions-policies'
 
 const basePermissions: Readonly<Record<string, string>> = { 'No permission': '無權限', Read: '讀取', Write: '寫入', Admin: '管理員' }
 
 // 只在策略参与者控件内翻译内置角色和应用。自定义参与者名称由删除提示保留原样。
-const policyActors = {
+export const policyActors = {
   'Organization admin': '組織管理員',
   'Repository admin': '儲存庫管理員',
   Maintain: '維護',
@@ -45,10 +44,22 @@ export default {
       'body:has(form[action*="/settings/policies/"]) :is([role="listbox"] [role="option"], [data-telemetry-action="shared.filter.select_suggestion"])',
       { name: '名稱', org: '組織' }
     ],
-    runnerSteps,
-    ...policyEventRules('form[action*="/settings/policies/actions"]')
+    runnerSteps
   ],
   scoped: {
+    'Generic patterns, Provider patterns, Custom patterns': '通用模式、提供者模式、自訂模式',
+    'Generic patterns, Custom patterns': '通用模式、自訂模式',
+    'Custom patterns, Generic patterns, Provider patterns': '自訂模式、通用模式、提供者模式',
+    'Custom patterns, Provider patterns': '自訂模式、提供者模式',
+    'Custom patterns, Provider patterns, Generic patterns': '自訂模式、提供者模式、通用模式',
+    'Organization administrators choose whether to allow issue deletes.': '由組織管理員決定是否允許刪除議題。',
+    'Members with admin permissions will be able to delete issues.': '擁有管理權限的成員將能刪除議題。',
+    'Members can now create public and internal repositories.': '成員現在可以建立公開和內部儲存庫。',
+    'Members can now create internal repositories.': '成員現在可以建立內部儲存庫。',
+    'Members can now create private and internal repositories.': '成員現在可以建立私人和內部儲存庫。',
+    'Members can now create public repositories.': '成員現在可以建立公開儲存庫。',
+    'Members can now create private repositories.': '成員現在可以建立私人儲存庫。',
+    'Members can now create public and private repositories.': '成員現在可以建立公開和私人儲存庫。',
     'Organizations that match the matching pattern will be targeted by this policy.': '此政策將套用至符合比對模式的組織。',
     'Organizations that do not match the matching pattern will be targeted by this policy.': '此政策將套用至不符合比對模式的組織。',
     'The policy will be evaluated and the selected actor(s) will be prompted to bypass': '系統將評估此政策，並提示所選參與者是否要略過政策',
@@ -351,6 +362,7 @@ export default {
     'Has organization': '具有組織'
   },
   regexp: [
+    [/^(.+?)['’]s default branch name is already (\S+)\.$/, '$1 的預設分支名稱已是 $2。'],
     [/^(\d[\d,]*) organizations? selected$/, '已選取 $1 個組織'],
     [
       /^The base repository permission is set to "(No permission|Read|Write|Admin)" and is enforced for this enterprise\.$/,
@@ -370,6 +382,7 @@ export default {
     ]
   ],
   inline: [
+    [/^\{\}['’]s default branch name is already\{\}\.$/, '{} 的預設分支名稱已是 {}。'],
     [/^\{#\}organizations? selected$/, '{#} 個組織已選取'],
     [
       'New repositories created in {} will use {} as their default branch. Organizations will not be able to override this.',

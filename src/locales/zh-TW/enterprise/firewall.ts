@@ -3,6 +3,12 @@ import type { PageDictionary } from '../../../core/types'
 /** 软件包防火墙、注册表配置和允许或阻止的软件包。 */
 export default {
   scoped: {
+    'Delete from allowed packages': '從允許的套件中刪除',
+    'from allowed packages means that future installations of this package may be blocked by other firewall rules.':
+      '從允許的套件中刪除後，其他防火牆規則可能會阻擋日後安裝此套件。',
+    'Delete from blocked packages': '從已封鎖的套件中刪除',
+    'from blocked packages means that future installations of this package may be allowed by other firewall rules.':
+      '從已封鎖的套件中刪除後，其他防火牆規則可能會允許日後安裝此套件。',
     'Add blocked package': '新增要封鎖的套件',
     'Package Firewall': '套件防火牆',
     'Allowed packages': '允許的套件',
@@ -71,6 +77,16 @@ export default {
     'Blocked packages cannot be installed in your enterprise': '無法在企業中安裝已封鎖的套件',
     'Use this list to block dangerous packages.': '使用這份清單封鎖危險套件。'
   },
+  inline: [
+    [
+      'Removing {} from allowed packages means that future installations of this package may be blocked by other firewall rules.',
+      '從允許的套件中刪除 {} 後，其他防火牆規則可能會阻擋日後安裝此套件。'
+    ],
+    [
+      'Removing {} from blocked packages means that future installations of this package may be allowed by other firewall rules.',
+      '從已封鎖的套件中刪除 {} 後，其他防火牆規則可能會允許日後安裝此套件。'
+    ]
+  ],
   regexp: [
     [/^Delete (.+?) from blocked packages$/, '從已封鎖的套件中刪除 $1'],
     [/^Delete (.+?) from allowed packages$/, '從允許的套件中刪除 $1'],

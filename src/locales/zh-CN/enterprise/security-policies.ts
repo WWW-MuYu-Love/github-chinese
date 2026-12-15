@@ -3,6 +3,9 @@ import type { PageDictionary } from '../../../core/types'
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default {
   scoped: {
+    'Set organization permissions': '设置组织权限',
+    'Code Security only': '仅代码安全',
+    'Organization can only enable Code Security features and consume Code Security licenses.': '组织只能启用代码安全功能并使用代码安全许可证。',
     'Select organizations (': '选择组织 (',
     'All plans': '所有计划',
     'Organization can enable all Advanced Security features and consume Secret Protection and Code Security licenses.':
@@ -138,6 +141,7 @@ export default {
     'Repository admins cannot enable or disable GitHub Code Quality.': '存储库管理员不能启用或禁用 GitHub 代码质量。'
   },
   regexp: [
+    [/^-\s*(\d[\d,]*) match(?:es)?$/, '－ $1 个匹配项'],
     [/^Organization will not be able to enable any ?Advanced Security features\.$/, '组织将无法启用任何高级安全功能。'],
     [/^Select organizations \((\d[\d,]*)\)$/, '选择组织 ($1)'],
     [/^-? ?Finding matches(?:\.{2,3}|…)$/, '正在查找匹配项…'],

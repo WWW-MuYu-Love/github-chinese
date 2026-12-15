@@ -4615,7 +4615,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
     if (!active) return false
     const next = resolvePages()
     const key = next.join('|')
-    if (key === pagesKey) return false
+    if (key === pagesKey) {
+      // 同一词典内切换子页时，站点后备标题和应保留的名称也可能变化。
+      if (!navigating) syncTitle()
+      return false
+    }
     pages = next
     pagesKey = key
     compileIgnore()

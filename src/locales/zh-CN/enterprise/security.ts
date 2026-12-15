@@ -141,7 +141,8 @@ export default {
   contextual: [
     // 限定在筛选建议的说明行，保留查询值和同名软件包。
     [
-      '[role="option"][data-telemetry-action="shared.filter.select_suggestion"] [data-component="ActionList.Description"], [role="listbox"] [role="option"] [data-component="ActionList.Description"]',
+      ':is([role="listbox"] [role="option"], [data-target="query-builder.resultsList"] [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]) ' +
+        ':is([data-component="ActionList.Description"], [data-component="ActionList.Item.Description"], .QueryBuilder-ListItem-trailing, .ActionListItem-description, [class*="description__"])',
       {
         'fix-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed':
           '已开始修复 (fix-started)、' + dismissalReasons,

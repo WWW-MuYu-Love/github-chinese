@@ -1,8 +1,41 @@
 import type { PageDictionary } from '../../../core/types'
+import { TIME_SOURCE, translateTime } from '../helpers'
 
 /** 企业的组织创建、管理员邀请、成员详情与团队访问范围。 */
 export default {
   scoped: {
+    'less than a minute ago': '不到 1 分鐘前',
+    'This will be your organization name on https://github.com/': '這將是你在 https://github.com/ 上的組織名稱',
+    'Pending organizations': '待處理的組織',
+    'Invite sent': '已傳送邀請',
+    'An organization administrator must accept the invitation.': '必須由組織管理員接受邀請。',
+    'No invitations': '沒有邀請',
+    'No pending organization invitations in this enterprise.': '此企業沒有待處理的組織邀請。',
+    'Are you sure that you want to convert yourself to a member?': '確定要將自己的角色變更為成員嗎？',
+    'Note: If the user you are trying to remove from the enterprise does not belong to any organizations in this enterprise, this user will be removed from the enterprise altogether.':
+      '注意：如果要從企業移除的使用者不屬於該企業的任何組織，系統會將這名使用者完全移出企業。',
+    'Yes, convert myself to member': '是，將我變更為成員',
+    'Remove user from enterprise': '從企業移除使用者',
+    'When removed, the user will lose access to the enterprise. However, your enterprise will be billed for that user for the remainder of the current billing period.':
+      '移除後，使用者將無法再存取企業。不過，在目前帳務週期的剩餘期間內，企業仍須為該使用者付費。',
+    'Removing a user from the enterprise and its organizations may take some time depending on the number of organizations and the amount of user activity.':
+      '從企業及其組織移除使用者可能需要一些時間，實際時間取決於組織數量和使用者活動量。',
+    "If the user is the last owner of an organization, you'll be added as an owner of that organization to allow them to be removed.":
+      '如果該使用者是某個組織的最後一位擁有者，系統會將你新增為該組織的擁有者，以便移除該使用者。',
+    'Users managed via enterprise managed-users (EMU) are unable to be removed.': '無法移除透過企業受控使用者 (EMU) 功能管理的使用者。',
+    'If the user was provisioned via an external identity provider, manual removal without addressing the user via the external identity provider may lead to unpredictable results.':
+      '如果該使用者由外部身分提供者佈建，直接手動移除使用者而未在外部身分提供者中處理其帳號，可能會產生無法預期的結果。',
+    'Member queued for removal. This may take a few minutes to complete.': '已將成員加入移除佇列。這項作業可能需要幾分鐘才能完成。',
+    'We’ve looked all over but couldn’t find your invitation.': '我們找遍了所有地方，仍找不到你的邀請。',
+    'Become a billing manager for the': '成為下列企業的帳務管理員',
+    'You will be able to perform the following actions:': '你將能夠執行下列動作：',
+    'View the billing usage for the enterprise': '檢視企業的計費使用量',
+    'You can invite a member to this enterprise account as an unaffiliated user. An unaffiliated user is not a member of any of your organizations. You can assign a Copilot license to unaffiliated users or add them to an organization later.':
+      '你可以邀請成員以未隸屬組織的使用者身分加入此企業帳號。這類使用者不屬於你的任何組織。你可以為他們指派 Copilot 授權，也可以稍後將他們新增至組織。',
+    'Become a member of the': '成為下列企業的成員',
+    'This person isn’t affiliated with the enterprise account.': '此人未隸屬於此企業帳號。',
+    'Billing managers can view and manage billing for the enterprise account.': '帳務管理員可以檢視及管理企業帳號的帳務資訊。',
+    'Find an installation…': '尋找安裝執行個體…',
     'Clear current search query and filters': '清除目前的搜尋查詢和篩選條件',
     'You added owners to your Enterprise': '你已為企業新增擁有者',
     'Let them know they can explore Enterprise features with you.': '讓他們知道可以和你一起探索企業版功能。',
@@ -66,6 +99,37 @@ export default {
     'This will change the organization selection type for this team.': '這會變更此團隊選取組織的方式。'
   },
   regexp: [
+    [
+      new RegExp(`^Invitation sent (less than a minute ago|${TIME_SOURCE}) by (.+)$`),
+      (_, time, name) => `${name} 於${time === 'less than a minute ago' ? '不到 1 分鐘前' : translateTime(time)}發出了邀請`
+    ],
+    [/^You are now an unaffiliated member of (.+?)\.$/, '你現在是 $1 中未隸屬組織的成員。'],
+    [/^You are now a billing manager of (.+?)\.$/, '你現在是 $1 的帳務管理員。'],
+    [
+      /^You['’]ve invited (.+?) organization to join (.+?)! The organization['’]s administrators will be receiving an email shortly\. You can check the pending tab to manage the invitation\.$/,
+      '你已邀請組織 $1 加入 $2！組織管理員很快就會收到電子郵件。你可以在「待處理」索引標籤中管理這份邀請。'
+    ],
+    [/^You have declined the invitation for (.+?) to join (.+?)\.$/, '你已拒絕讓 $1 加入 $2 的邀請。'],
+    [/^Invitation resent to (.+?)\.$/, '已重新傳送邀請給 $1。'],
+    [/^(.+?) is now a billing manager of the enterprise account\.$/, '$1 現在是企業帳號的帳務管理員。'],
+    [/^(.+?) is now an unaffiliated member of the enterprise account\.$/, '$1 現在是企業帳號中未隸屬組織的成員。'],
+    [/^Are you sure that you want to remove (.+?) from the enterprise\?$/, '確定要從企業移除 $1 嗎？'],
+    [/^Yes, remove (@?[\w.-]+)$/, '是，移除 $1'],
+    [/^(.+?) is not an administrator of the enterprise account$/, '$1 不是企業帳號的管理員'],
+    [/^Invitation to become an owner of (.+)$/, '邀請你成為 $1 的擁有者'],
+    [/^Invitation to become a billing manager of (.+)$/, '邀請你成為 $1 的帳務管理員'],
+    [/^Invitation to join (.+)$/, '邀請你加入 $1'],
+    [/^Go to the (.+?) profile page$/, '前往 $1 的個人資料頁面'],
+    [/^(.+?) has invited you to be a billing manager for (.+?)\.$/, '$1 邀請你成為 $2 的帳務管理員。'],
+    [/^(.+?) has invited you to join (.+?)\.$/, '$1 邀請你加入 $2。'],
+    [/^I?nvite user to (.+)$/, '邀請使用者加入 $1'],
+    [/^Invited (.+?) to the Enterprise\.$/, '已邀請 $1 加入企業。'],
+    [
+      /^This user isn['’]t a member of any enterprise organizations matching ['‘](.+)['’]\.$/,
+      '這位使用者不屬於企業中任何符合「$1」的組織。'
+    ],
+    [/^Become a billing manager for the (.+?) enterprise$/, '成為 $1 企業的帳務管理員'],
+    [/^Become a member of the (.+?) enterprise$/, '成為 $1 企業的成員'],
     [/^You are now an owner of (.+?)\.$/, '你現在是 $1 的擁有者。'],
     [/^(\d[\d,]*) owners? in (.+)$/, '企業 $2：$1 位擁有者'],
     [/^(\d[\d,]*) billing managers? in (.+)$/, '企業 $2：$1 位帳務管理員'],
@@ -79,7 +143,7 @@ export default {
     [/^Organization name is too short \(minimum is (\d[\d,]*) characters?\)$/, '組織名稱太短（至少須有 $1 個字元）'],
     [/^(.+?) has (\d[\d,]*) available licenses?\.$/, '$1 有 $2 個可用授權。'],
     [
-      /^You['’]ve invited (.+?) to become an administrator of (.+?)! They['’]ll be receiving an email shortly\. They can also visit (https:\/\/github\.com\/enterprises\/[\w.-]+\/owner_invitation) to accept the invitation\.$/,
+      /^You['’]ve invited (.+?) to become an administrator of (.+?)! They['’]ll be receiving an email shortly\. They can also visit (https:\/\/github\.com\/enterprises\/[\w.-]+\/(?:owner|billing_manager)_invitation) to accept the invitation\.$/,
       '你已邀請 $1 成為 $2 的管理員！對方很快就會收到電子郵件，也可以前往 $3 接受邀請。'
     ],
     [
@@ -104,6 +168,27 @@ export default {
     ]
   ],
   inline: [
+    [
+      /^You['’]ve invited\{\}organization to join\{\}! The organization['’]s administrators will be receiving an email shortly\. You can check the pending tab to manage the invitation\.$/,
+      '你已邀請組織 {} 加入 {}！組織管理員很快就會收到電子郵件。你可以在「待處理」索引標籤中管理這份邀請。'
+    ],
+    ['Invitation to become an owner of {}', '邀請你成為下列企業的擁有者 {}'],
+    ['Go to the {} profile page', '前往 {} 的個人資料頁面'],
+    ['Invite user to {}', '邀請使用者加入 {}'],
+    ["This user isn't a member of any enterprise organizations matching '{}'.", '這位使用者不屬於企業中任何符合「{}」的組織。'],
+    ['You are now an unaffiliated member of {}.', '你現在是 {} 中未隸屬組織的成員。'],
+    ['You are now a billing manager of {}.', '你現在是 {} 的帳務管理員。'],
+    ['Invitation sent {} by {}', '於{}發出邀請的是 {}'],
+    ['You have declined the invitation for {} to join {}.', '你已拒絕讓 {} 加入 {} 的邀請。'],
+    ['Invitation resent to {}.', '已重新傳送邀請給 {}。'],
+    ['{} is now a billing manager of the enterprise account.', '{} 現在是企業帳號的帳務管理員。'],
+    ['{} is now an unaffiliated member of the enterprise account.', '{} 現在是企業帳號中未隸屬組織的成員。'],
+    ['Are you sure that you want to remove {} from the enterprise?', '確定要從企業移除 {} 嗎？'],
+    ['Become a billing manager for the {} enterprise', '成為 {} 企業的帳務管理員'],
+    ['Become a member of the {} enterprise', '成為 {} 企業的成員'],
+    ['{} has invited you to be a billing manager for {}.', '{} 邀請你成為 {} 的帳務管理員。'],
+    ['{} has invited you to join {}.', '{} 邀請你加入 {}。'],
+    ['Invited {} to the Enterprise.', '已邀請 {} 加入企業。'],
     ['You are now an owner of {}.', '你現在是 {} 的擁有者。'],
     ['{} has {#} available licenses.', '{} 有 {#} 個可用授權。'],
     ['{} has {#} available license.', '{} 有 {#} 個可用授權。'],
@@ -116,5 +201,8 @@ export default {
     ['{} is now an owner of the enterprise account.', '{} 現在是企業帳號擁有者。'],
     [/^You['’]re about to change this team['’]s access settings from\{\}to\{\}\.?$/, '你即將把此團隊的存取權設定從{}改為{}']
   ],
-  contextual: [['dialog, [role="dialog"], form[action*="/admins"], form[action*="/new_team"]', { has: '有', to: '改為' }]]
+  contextual: [
+    ['h1, h2, [role="heading"]', { enterprise: '企業' }],
+    ['dialog, [role="dialog"], form[action*="/admins"], form[action*="/new_team"]', { has: '有', to: '改為' }]
+  ]
 } satisfies PageDictionary

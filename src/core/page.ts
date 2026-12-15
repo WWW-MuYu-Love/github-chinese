@@ -280,13 +280,17 @@ const ORG_APP_SECTIONS: ReadonlySet<string> = new Set(['apps', 'applications', '
 /**
  * 组织设置下带目标存储库筛选框的页：在 org-settings 上叠加 org-policies。
  * 存储库策略（settings/policies/*）、规则集与规则洞察（settings/rules/*）、安全配置（settings/security_products）、代码质量（settings/code-quality）、
- * 操作策略（settings/actions/rules/*）
+ * 操作策略（settings/actions/rules/*）、Copilot 编码智能体（settings/copilot/coding_agent）
  */
 const ORG_POLICY_SECTIONS: ReadonlySet<string> = new Set(['policies', 'rules', 'code-quality', 'security_products'])
 
 /** settings/ 之后的路径是否带目标存储库筛选框 */
 function hasRepositoryFilter(parts: readonly string[], at: number): boolean {
-  return ORG_POLICY_SECTIONS.has(parts[at] ?? '') || (parts[at] === 'actions' && parts[at + 1] === 'rules')
+  return (
+    ORG_POLICY_SECTIONS.has(parts[at] ?? '') ||
+    (parts[at] === 'actions' && parts[at + 1] === 'rules') ||
+    (parts[at] === 'copilot' && parts[at + 1] === 'coding_agent')
+  )
 }
 
 /** /organizations/<组织>/ 下不在 settings/ 里、但带组织设置侧栏的三级段 */
@@ -340,8 +344,8 @@ function detectOwnerScope(kind: string, parts: readonly string[]): readonly Page
     return ORG_APP_SECTIONS.has(parts[3] ?? '') ? ['org-settings', 'org-apps'] : ['org-settings']
   }
   if (kind === 'users') return ['profile', ...(own(OWNER_SECTION, section) ?? [])]
-  // 组织下的重命名完成页同组织设置（OWNER_SECTION 的 rename 是个人帐户的）
-  if (section === 'rename') return ['organization', 'org-settings']
+  // 组织重命名完成页和入门流程都有组织设置侧栏（OWNER_SECTION 的 rename 是个人帐户的）。
+  if (section === 'rename' || section === 'organization_onboarding') return ['organization', 'org-settings']
   const keys: PageKey[] = ['organization', ...(own(OWNER_SECTION, section) ?? [])]
   // 团队的项目页（/orgs/<组织>/teams/<团队>/projects）：与组织项目列表同一列表组件
   if (section === 'teams' && parts[4] === 'projects') keys.push('projects')
@@ -424,7 +428,14 @@ export function detectPages(url: UrlLike): PageKey[] {
     const sections = own(ENTERPRISE_SECTION, third) ?? []
     const settings = third === 'settings' ? (own(ENTERPRISE_SETTINGS_SECTION, parts[3] ?? '') ?? []) : []
     const pages: PageKey[] = ['common', ...sections, ...settings, 'enterprise']
-    if (third === 'security' && (parts[3] === 'coverage' || parts[3] === 'risk')) pages.push('enterprise-security-filters')
+    if (third === 'settings' && parts[3] === 'policies' && parts[4] === 'actions') pages.push('enterprise-actions-policy')
+    if (third === 'billing' && parts[3] === 'ai_usage') pages.push('enterprise-ai-usage')
+    if (
+      third === 'security' &&
+      (parts[3] === 'coverage' || parts[3] === 'risk' || (parts[3] === 'alerts' && (parts[4] === 'malware' || parts[4] === 'dependabot')))
+    ) {
+      pages.push('enterprise-security-filters')
+    }
     if (third === 'settings' && parts[3] === 'advanced_security' && parts[4] === 'license_policy') pages.push('license-policy')
     return pages
   }

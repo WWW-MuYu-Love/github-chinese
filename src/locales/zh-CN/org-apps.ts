@@ -29,6 +29,9 @@ export default {
       '此组织限制了可访问其数据的应用。此应用目前仅能以只读方式访问该组织的公开数据。'
   },
   scoped: {
+    'This GitHub App cannot be transferred.': '此 GitHub 应用无法转让。',
+    'GitHub App settings': 'GitHub 应用设置',
+    'Installations': '安装实例',
     'Homepage URL must be a valid URL': '主页网址必须是有效的网址',
     'Webhook URL is missing a scheme': 'Web 钩子网址缺少协议',
     'Name should not include any URLs': '名称中不能包含网址',
@@ -42,7 +45,9 @@ export default {
     ...Object.fromEntries(tableEntries(applications.scoped)),
     by: '由'
   },
+  inline: [['Install {} on this account.', '在此帐户上安装 {}。']],
   regexp: [
+    [/^(?:Install|安装|安裝) (.+?) on this account\.$/, '在此帐户上安装 $1。'],
     [/^Name is reserved for the account @([\w-]+)$/, '此名称已为帐户 @$1 保留'],
 
     ...(applications.regexp ?? []),

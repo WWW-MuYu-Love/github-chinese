@@ -1,6 +1,7 @@
 import { SCANNING_TITLES } from './ignore'
 import { normalizeText } from './matcher'
 import { accountLogin, pageSite, pathSegments, repositoryName } from './page'
+import { fallbackTitle } from './title-fallback'
 
 /** GitHub 标签页标题的分段符：「Issues · vuejs/core」 */
 export const TITLE_SEPARATOR = ' · '
@@ -128,6 +129,7 @@ function gistUserSegment(pathname: string, end: number): UserSegment | undefined
  * 标题中的用户内容段：
  * - userSegmentCount 计出的开头各段；
  * - 与地址中账号同名的段（登录名，如用户 today 的主页「today · GitHub」）；
+ * - 企业成员、团队和应用页地址中的名称段；
  * - 与地址中的仓库完整名称同名的段（owner/repo）；
  * - 规则集页站点名段之前的末段，与仓库名同名且不是首段时（「Settings · Rulesets · documentation」
  *   「Rulesets · documentation · GitHub」）；
@@ -147,12 +149,17 @@ function userSegment(segments: readonly string[], pathname: string, hostname: st
   const repository = repositoryName(pathname)
   const repositoryFullName = repository === undefined ? undefined : parts.slice(0, 2).join('/')
   const repositoryIndex = end > 1 && isRulesPage(parts) ? end - 1 : -1
-  const [first, topic] = parts
+  const [first, topic, section, item, app] = parts
+  let name: string | undefined
+  if (first === 'apps') name = topic
+  else if (first === 'enterprises' && (section === 'people' || section === 'teams')) name = item
+  else if (section === 'settings' && item === 'apps' && app !== 'new') name = app
   return (normalized, i) => {
     const lower = normalized.toLowerCase()
     return (
       (i < skip && !(knownScanningTitle && i === 0)) ||
       lower === login ||
+      lower === name ||
       lower === repositoryFullName ||
       (i === repositoryIndex && lower === repository) ||
       (i === 0 && first === 'topics' && lower === topic)
@@ -173,16 +180,25 @@ export function translateTitleText(
   hostname = 'github.com'
 ): string {
   const segments = title.split(TITLE_SEPARATOR)
-  // 高级搜索和企业公告预览沿用站点后备标题，仅在这些路由补出页面名称。
+  const github = pageSite({ hostname, pathname }).kind === 'github'
+  // 有些管理页只有站点名或宣传语。仅补全已知路径，保留首页和未知页面的标题。
+  const first = normalizeText(segments[0] ?? '')
   if (
-    segments.length === 2 &&
-    normalizeText(segments[0] ?? '') === SITE_SEGMENT &&
-    HOMEPAGE_TAGLINES.has(normalizeText(segments[1] ?? ''))
+    first === SITE_SEGMENT &&
+    (segments.length === 1 || (contentLength(segments) === 2 && HOMEPAGE_TAGLINES.has(normalizeText(segments[1] ?? ''))))
   ) {
-    let translated: string | undefined
-    if (/^\/search\/advanced\/?$/.test(pathname)) translated = translate('Advanced search')
-    else if (/^\/enterprises\/[^/]+\/settings\/preview_announcement\/?$/.test(pathname)) translated = translate('Preview announcement')
+    const key = github && fallbackTitle(pathname)
+    const translated = key && translate(key)
     if (translated) return `${translated}${TITLE_SEPARATOR}${SITE_SEGMENT}`
+  }
+  // 部分存储库子页在导航时只返回 owner/repo，保留仓库名并补上固定页面名。
+  if (segments.length === 1 && first.includes('/') && github && repositoryName(pathname)) {
+    const parts = pathSegments(pathname)
+    if (first.toLowerCase() === parts.slice(0, 2).join('/')) {
+      const key = fallbackTitle(pathname)
+      const translated = key && translate(key)
+      if (translated) return `${translated}${TITLE_SEPARATOR}${first}`
+    }
   }
   if (/^\/git-guides\/?$/.test(pathname) && normalizeText(segments[0] ?? '') === 'Git') {
     const translated = translate('Git Guides')
@@ -198,11 +214,21 @@ export function translateTitleText(
     if (translated) return [translated, ...segments.slice(1)].join(TITLE_SEPARATOR)
   }
   const isUser = userSegment(segments, pathname, hostname)
+  const management = /^\/(?:enterprises|organizations|orgs|apps)\/[^/]+(?:\/|$)|^\/settings(?:\/|$)/.test(pathname) && github
   return segments
     .map((segment, i) => {
       const normalized = normalizeText(segment)
       if (!normalized || isUser(normalized, i) || (pathname !== '' && pathname !== '/' && HOMEPAGE_TAGLINES.has(normalized))) return segment
-      return translate(normalized) || segment
+      const translated = translate(normalized)
+      if (translated || !management || !/ [-–—|] /.test(normalized)) return translated || segment
+      // 旧版管理页还使用短横线或竖线。已有整段译法优先，不拆用户内容或更改分隔符。
+      return segment
+        .split(/( [-–—|] )/)
+        .map((part, j) => {
+          const text = normalizeText(part)
+          return j % 2 || !text || isUser(text, i) ? part : translate(text) || part
+        })
+        .join('')
     })
     .join(TITLE_SEPARATOR)
 }

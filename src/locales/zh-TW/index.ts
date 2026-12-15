@@ -11,6 +11,8 @@ import dashboard from './dashboard'
 import discussions from './discussions'
 import education from './education'
 import enterprise from './enterprise'
+import enterpriseActionsPolicy from './enterprise-actions-policy'
+import enterpriseAiUsage from './enterprise-ai-usage'
 import enterpriseSecurityFilters from './enterprise-security-filters'
 import explore from './explore'
 import features from './features'
@@ -91,6 +93,8 @@ export const zhTW: LocaleBundle = [
   ['sponsors', sponsors],
   ['education', education],
   ['enterprise', enterprise],
+  ['enterprise-actions-policy', enterpriseActionsPolicy],
+  ['enterprise-ai-usage', enterpriseAiUsage],
   ['enterprise-security-filters', enterpriseSecurityFilters],
   ['license-policy', licensePolicy],
   ['features', features],

@@ -4,6 +4,8 @@ import { DATE_SOURCE, translateDate } from '../helpers'
 /** 企业计费、用量、席位和成本中心。 */
 export default {
   scoped: {
+    'Sandbox usage grouped by skus': '按 SKU 分组的沙盒用量',
+    'Included AI credits consumed by selected user.': '所选用户消耗的内含 AI 额度。',
     'Showing currently applied usage and credits for your enterprise.': '显示企业当前已计入的用量和抵扣额度。',
     'Metered usage grouped by cost centers': '按成本中心分组的按量计费用量',
     'Group by: Cost centers': '分组依据：成本中心',
@@ -53,7 +55,7 @@ export default {
     'Cost Centers': '成本中心',
     'New Cost Center': '新建成本中心',
     'Estimated next payment': '预计下次付款金额',
-    'Actions custom image storage': 'Actions 自定义映像存储',
+    'Actions custom image storage': '操作自定义映像存储',
     'Open organization usage options': '打开组织使用情况选项',
     '查看全部 repository usage': '查看所有存储库的使用情况',
     '查看全部 组织 usage': '查看所有组织的使用情况',
@@ -115,6 +117,7 @@ export default {
     'No sponsorships created by any organization yet': '尚无组织创建赞助'
   },
   regexp: [
+    [/^(?:Actions 自定义映像存储|Actions 自訂映像儲存空間)$/, '操作自定义映像存储'],
     [/^(\d[\d,]*(?:\.\d+)?) GiB included Actions custom image storage$/, '包含 $1 GiB 的操作自定义映像存储空间'],
     [/^(\d{4}) \(All times in UTC\)$/, '$1 年（所有时间均为 UTC）'],
 

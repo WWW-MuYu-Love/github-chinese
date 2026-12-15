@@ -3,6 +3,20 @@ import type { PageDictionary } from '../../../core/types'
 /** 企業帳號首頁、成員與組織清單、邀請和結算流程。 */
 export default {
   scoped: {
+    'This enterprise has no README yet': '此企業還沒有讀我檔案',
+    'About GitHub Enterprise Cloud': '關於 GitHub 企業雲端版',
+    'Enterprise overview': '企業概觀',
+    'Enterprise Overview': '企業概觀',
+    'Enterprise settings': '企業設定',
+    'Enterprise installations': '企業安裝執行個體',
+    'Enterprise administrators': '企業管理員',
+    'Enterprise members': '企業成員',
+    'Enterprise organizations': '企業組織',
+    'Enterprise profile': '企業個人資料',
+    'Enterprise invitation': '企業邀請',
+    'Contact your enterprise admin to enable Copilot for this account.': '請聯絡企業管理員為此帳號啟用 Copilot。',
+    'Copilot impact': 'Copilot 影響',
+    'Copilot Impact': 'Copilot 影響',
     'See suggested tasks': '查看建議的工作',
     'Find an organization…': '尋找組織…',
     'Find an administrator…': '尋找管理員…',

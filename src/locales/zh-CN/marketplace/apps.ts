@@ -111,6 +111,8 @@ export default {
     'Grant this app access to your GitHub account to complete installation.': '授予此应用访问你的 GitHub 帐户的权限以完成安装。'
   },
   scoped: {
+    'GitHub App': 'GitHub 应用',
+    'Installations and requests are disabled for this account.': '此帐户已禁用安装和请求。',
     Website: '网站',
     // 订单页「已安装」对话框里的链接文字（整句见 inline）
     'current installation': '当前安装',

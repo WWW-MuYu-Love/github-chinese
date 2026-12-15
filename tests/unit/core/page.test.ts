@@ -165,7 +165,14 @@ describe('detectPages', () => {
     ['https://github.com/enterprises/acme/security/risk', ['common', 'security', 'enterprise', 'enterprise-security-filters']],
     ['https://github.com/enterprises/acme', ['common', 'enterprise']],
     ['https://github.com/enterprises/acme/people', ['common', 'enterprise']],
-    ['https://github.com/enterprises/acme/billing/ai_usage', ['common', 'org-settings', 'enterprise']],
+    ['https://github.com/enterprises/acme/billing/ai_usage', ['common', 'org-settings', 'enterprise', 'enterprise-ai-usage']],
+    [
+      'https://github.com/enterprises/acme/settings/policies/actions/new',
+      ['common', 'org-settings', 'org-policies', 'enterprise', 'enterprise-actions-policy']
+    ],
+    ['https://github.com/organizations/acme/settings/copilot/coding_agent', ['common', 'org-settings', 'org-policies']],
+    ['https://github.com/organizations/acme/settings/copilot/features', ['common', 'org-settings']],
+    ['https://github.com/orgs/acme/organization_onboarding/advanced_security', ['common', 'organization', 'org-settings']],
     ['https://github.com/enterprises/acme/licensing', ['common', 'org-settings', 'enterprise']],
     ['https://github.com/enterprises/acme/actions/metrics/usage', ['common', 'actions', 'enterprise']],
     [

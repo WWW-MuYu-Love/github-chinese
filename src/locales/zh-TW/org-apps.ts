@@ -29,6 +29,9 @@ export default {
       '此組織限制了可存取其資料的應用程式。此應用程式目前僅能以唯讀方式存取該組織的公開資料。'
   },
   scoped: {
+    'This GitHub App cannot be transferred.': '無法轉移此 GitHub 應用程式。',
+    'GitHub App settings': 'GitHub 應用程式設定',
+    'Installations': '安裝執行個體',
     'Homepage URL must be a valid URL': '首頁網址必須是有效的網址',
     'Webhook URL is missing a scheme': 'Web 鉤子網址缺少通訊協定',
     'Name should not include any URLs': '名稱不得包含網址',
@@ -42,7 +45,9 @@ export default {
     ...Object.fromEntries(tableEntries(applications.scoped)),
     by: '由'
   },
+  inline: [['Install {} on this account.', '在此帳號上安裝 {}。']],
   regexp: [
+    [/^(?:Install|安装|安裝) (.+?) on this account\.$/, '在此帳號上安裝 $1。'],
     [/^Name is reserved for the account @([\w-]+)$/, '此名稱已保留給帳號 @$1'],
 
     ...(applications.regexp ?? []),

@@ -1,11 +1,28 @@
 import type { PageDictionary } from '../../core/types'
 
+const groupLabels = {
+  'code scanning alerts': '代码扫描警报',
+  'code scanning default setup': '代码扫描默认设置',
+  'code scanning pull request alerts': '拉取请求代码扫描警报',
+  'code scanning ai scan for pull requests': '拉取请求 AI 扫描',
+  'Repository Visibility': '存储库可见性',
+  'secret scanning alerts': '机密扫描警报',
+  'secret scanning push protection': '机密扫描推送保护',
+  'code scanning': '代码扫描',
+  'secret scanning': '机密扫描'
+}
+
 export default {
   contextual: [
-    // 覆盖范围和风险页的筛选建议。只改菜单文字，保留可编辑的查询表达式和数据属性。
+    [
+      'h1, h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"], .QueryBuilder-sectionTitle, .ActionList-sectionDivider-title, [class*="ActionList-GroupHeading"]',
+      groupLabels
+    ],
+    // 覆盖范围、风险及警报页的筛选建议。只改菜单文字，保留可编辑的查询表达式和数据属性。
     [
       ':is([role="listbox"], [data-target="query-builder.resultsList"]) [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]',
       {
+        ...groupLabels,
         true: '是',
         'Show Archived Repos': '显示已存档的存储库',
         'archived:': '存档状态：',
@@ -49,23 +66,16 @@ export default {
         'Exclude by repository topic': '按存储库主题排除',
         false: '否',
         'Show Active Repos': '显示活跃的存储库',
-        'code scanning alerts': '代码扫描警报',
         'Feature is enabled': '功能已启用',
         'not-enabled': '未启用',
         'Feature is not enabled': '功能未启用',
-        'code scanning default setup': '代码扫描默认设置',
         eligible: '符合条件',
         'Feature is eligible to be enabled': '符合启用此功能的条件',
         'not-eligible': '不符合条件',
         'Feature is not eligible to be enabled': '不符合启用此功能的条件',
-        'code scanning pull request alerts': '拉取请求代码扫描警报',
-        'code scanning ai scan for pull requests': '拉取请求 AI 扫描',
-        'Repository Visibility': '存储库可见性',
         public: '公共',
         private: '专用',
         internal: '内部',
-        'secret scanning alerts': '机密扫描警报',
-        'secret scanning push protection': '机密扫描推送保护',
         'last-updated': '上次更新',
         repos: '存储库',
         'Include by code scanning enablement state or number of alerts': '按代码扫描启用状态或警报数量包含',
@@ -75,7 +85,6 @@ export default {
         'Include if repo has an alert with a particular severity': '包含有特定严重性警报的存储库',
         '-has-severity:': '排除严重性：',
         'Exclude if repo has an alert with a particular severity': '排除有特定严重性警报的存储库',
-        'code scanning': '代码扫描',
         'Specific number of alerts': '指定警报数量',
         'Number of alerts greater than N': '警报数量大于 N',
         'Number of alerts greater than or equal to N': '警报数量大于或等于 N',

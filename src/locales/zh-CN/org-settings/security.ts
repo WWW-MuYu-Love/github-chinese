@@ -367,6 +367,15 @@ export default {
     'Cloud Security Alliance CAIQ self-assessment (CSA CAIQ - Level 1)': '云安全联盟 CAIQ 自评估 (CSA CAIQ - Level 1)'
   },
   scoped: {
+    'Set up a security configuration': '设置安全配置',
+    'New security configuration': '新建安全配置',
+    'Define the runner label used for code scanning.': '指定用于代码扫描的运行器标签。',
+    'Grant approval privileges to at least one actor with custom roles or using the above list.': '请通过自定义角色或上方列表向至少一位参与者授予审批权限。',
+    'Enterprise owners': '企业所有者',
+    'GitHub Agentic Autofix': 'GitHub 智能体自动修复',
+    'GitHub Code Quality Agent': 'GitHub 代码质量智能体',
+    'GitHub Merge Queue': 'GitHub 合并队列',
+    'Not blocking': '不阻止',
     'Free.': '免费。',
     'Blocking AI-detected secrets is currently unavailable at the organization level.': '组织级别暂不支持阻止推送 AI 检测到的机密。',
     'Learn more about reachability': '详细了解可达性',

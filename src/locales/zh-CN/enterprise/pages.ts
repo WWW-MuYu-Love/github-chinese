@@ -3,6 +3,20 @@ import type { PageDictionary } from '../../../core/types'
 /** 企业账户首页、成员与组织列表、邀请和结算流程。 */
 export default {
   scoped: {
+    'This enterprise has no README yet': '此企业还没有自述文件',
+    'About GitHub Enterprise Cloud': '关于 GitHub 企业云',
+    'Enterprise overview': '企业概览',
+    'Enterprise Overview': '企业概览',
+    'Enterprise settings': '企业设置',
+    'Enterprise installations': '企业安装实例',
+    'Enterprise administrators': '企业管理员',
+    'Enterprise members': '企业成员',
+    'Enterprise organizations': '企业组织',
+    'Enterprise profile': '企业资料',
+    'Enterprise invitation': '企业邀请',
+    'Contact your enterprise admin to enable Copilot for this account.': '请联系企业管理员为此帐户启用 Copilot。',
+    'Copilot impact': 'Copilot 影响',
+    'Copilot Impact': 'Copilot 影响',
     'See suggested tasks': '查看建议的任务',
     'Find an organization…': '查找组织…',
     'Find an administrator…': '查找管理员…',

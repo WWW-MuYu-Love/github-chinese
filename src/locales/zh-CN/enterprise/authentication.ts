@@ -3,6 +3,7 @@ import type { PageDictionary } from '../../../core/types'
 /** 企业身份验证、应用凭据和域名验证。 */
 export default {
   scoped: {
+    'Find IP allow list entries…': '查找 IP 允许列表条目…',
     'Invalid SAML provider settings. Sso url must be a valid URL, Idp certificate must be a valid X509 formatted certificate, Sso url new configurations must be tested before saving, Issuer new configurations must be tested before saving, and Idp certificate new configurations must be tested before saving':
       'SAML 提供者设置无效。单一登录网址必须是有效的网址，标识提供者证书必须是有效的 X509 格式证书。保存前必须测试新的单一登录网址、颁发者和标识提供者证书配置',
     ': invalid settings': '：设置无效',

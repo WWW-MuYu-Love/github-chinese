@@ -259,6 +259,8 @@ export default {
   },
 
   attributeRules: [
+    ['#metrics-filter-results [role="option"]', 'aria-label', /^Has Workflow, Workflow$/, '有工作流'],
+    ['#metrics-filter-results [role="option"]', 'aria-label', /^Has [Ww]orkflow$/, '$&'],
     [
       '#metrics-filter-results [role="option"]',
       'aria-label',

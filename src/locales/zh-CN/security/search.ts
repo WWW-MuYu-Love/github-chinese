@@ -164,7 +164,7 @@ const values: Readonly<Record<string, string>> = {
 const option =
   '.js-navigation-item[role="option"][data-value]:is([data-action*="code-scanning-alert-filter#"], [data-action*="secret-scanning-filter#"], [data-action*="repository-advisories-filter#"])'
 function dynamicValue(source: string): string | undefined {
-  const match = /^(tool|branch):(\S.*)$/.exec(source)
+  const match = /^(tool|branch|rule|tag|language|ecosystem):(\S.*)$/.exec(source)
   if (!match) return undefined
   return qualifiers[match[1] + ':']! + (match[1] === 'tool' && ['"AI Scan"', '"Al Scan"'].includes(match[2]!) ? '“AI 扫描”' : match[2])
 }

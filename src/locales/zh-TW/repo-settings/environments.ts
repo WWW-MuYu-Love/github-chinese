@@ -102,6 +102,10 @@ export default {
     'Environment secrets': '環境機密',
     'Environment variables': '環境變數'
   },
+  inline: [
+    ['Deployment branch rule "{}" saved successfully.', '部署分支規則「{}」已儲存。'],
+    ['Deployment tag rule "{}" removed.', '部署標記規則「{}」已移除。']
+  ],
   regexp: [
     [/^Deployment branch rule "([^"\n]+)" saved successfully\.$/, '部署分支規則「$1」已儲存。'],
     [/^Deployment tag rule "([^"\n]+)" removed\.$/, '部署標記規則「$1」已移除。'],

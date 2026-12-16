@@ -910,7 +910,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
   }
 
-  /** Dependabot 的系统工作流和原生默认分支后缀；其余名称保持原文。 */
+  /** 原生指标筛选建议、Dependabot 系统工作流和默认分支后缀；其余名称保持原文。 */
   function isFixedActionsLabel(element: Element): boolean {
     if (
       !pages.includes('actions') ||
@@ -924,6 +924,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
         .join('')
     )
     const pathname = host.location.pathname
+    if (
+      /^\/[^/]+\/[^/]+\/actions\/metrics\/(?:usage|performance)\/?$/.test(pathname) &&
+      /^(?:Has workflow|Has Workflow)$/.test(source) &&
+      safeMatches(element, '#metrics-filter-results li[data-telemetry-action="shared.filter.select_suggestion"] [class*="displayName__"]')
+    ) {
+      const option = element.closest('li[role="option"]')
+      return !!option && records.attributeSource(option, 'aria-label', option.getAttribute('aria-label')) === 'Has Workflow, Workflow'
+    }
     if (source === 'Dependabot Updates') {
       if (safeMatches(element, 'a[href$="/actions/workflows/dependabot/dependabot-updates"] [data-sidebar-collapse-content]')) return true
       return (
@@ -1365,6 +1373,17 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 文本节点的译文：原生分类只查默认名称，其余在词典未命中时再查区域词条（见 ContextualRule）。 */
   function translateNode(node: Text, source: string): string | undefined {
     const parent = node.parentElement
+    // 指标筛选用提供方区分固定的存在性建议与同名自定义工作流。
+    if (
+      pages.includes('actions') &&
+      /^\/[^/]+\/[^/]+\/actions\/metrics\/(?:usage|performance)\/?$/.test(host.location.pathname) &&
+      /^(?:Has workflow|Has Workflow)$/.test(normalizeText(source)) &&
+      parent &&
+      safeMatches(parent, '#metrics-filter-results li[data-telemetry-action="shared.filter.select_suggestion"] [class*="displayName__"]')
+    ) {
+      contextualNodes.add(node)
+      return isFixedActionsLabel(parent) ? translate(source) : undefined
+    }
     if (parent && isFixedActionsLabel(parent) && /^.+ \(default\)$/.test(normalizeText(source))) {
       contextualNodes.add(node)
       const label = translate('Default')
@@ -1372,9 +1391,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     if (
       pages.includes('security') &&
-      parent?.matches('.js-navigation-item[role="option"][data-value][data-action*="code-scanning-alert-filter#"] > .text-bold')
+      parent?.matches(
+        '.js-navigation-item[role="option"][data-value]:is([data-action*="code-scanning-alert-filter#"], [data-action*="repository-advisories-filter#"]) > .text-bold'
+      )
     ) {
-      const match = /^(tool|branch):(.+)$/.exec(normalizeText(source))
+      const match = /^(tool|branch|rule|tag|language|ecosystem):(\S.*)$/.exec(normalizeText(source))
       if (match) {
         const exact = matcher.contextual(source, pages).find(([selector]) => parent.closest(selector))?.[1]
         const prefix = matcher.contextual(match[1] + ':', pages).find(([selector]) => parent.closest(selector))?.[1]

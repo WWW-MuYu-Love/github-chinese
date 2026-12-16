@@ -5,6 +5,10 @@ import customPatterns from '../secret-patterns'
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default mergeDictionaries(customPatterns, {
   contextual: [
+    [
+      '[role="menuitemradio"][data-telemetry-action="security.push_protection.inherit"] [data-component="ActionList.Item.Label"]',
+      { 'GitHub default': 'GitHub 默认' }
+    ],
     ['#pattern-configs-filter-results [data-component="ActionList.Item.Label"]', { 'GitHub default': 'GitHub 默认' }],
     ['a[data-telemetry-action="security.push_protection.select_native_tab"] [data-component="text"]', { Native: '原生' }],
     ['th[data-component="Table.Header"][role="columnheader"]', { 'GitHub default': 'GitHub 默认' }]

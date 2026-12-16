@@ -210,6 +210,7 @@ export default {
     'Generate security findings for non-CodeQL languages using AI.': '使用 AI 为 CodeQL 不支持的语言生成安全检测结果。',
     'AI Scan for pull requests enablement': '拉取请求 AI 扫描启用状态',
     'AI Scan for repositories': '存储库 AI 扫描',
+    'Weekly scan': '每周扫描',
     'AI Scan for repositories enablement': '存储库 AI 扫描启用状态',
     'Scan this repository with AI for additional security findings. Only scans the default branch.':
       '使用 AI 扫描此存储库，发现更多安全问题。仅扫描默认分支。',
@@ -482,6 +483,10 @@ export default {
     ]
   ],
   inline: [
+    [
+      'Rescan {} on a weekly schedule to find new issues. Each scan uses AI credits.',
+      '每周重新扫描 {}，发现新问题。每次扫描都会消耗 AI 额度。'
+    ],
     [
       'CodeQL will automatically perform the first scan when it detects {} on the default branch.',
       'CodeQL 在默认分支检测到{}后，将自动执行首次扫描。'

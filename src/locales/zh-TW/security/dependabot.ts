@@ -311,6 +311,10 @@ export default {
       '匯出資料時發生錯誤。請稍後再試。如果問題持續發生，請聯絡支援團隊。'
   },
   scoped: {
+    'Prioritize alerts with reachability analysis': '使用可到達性分析決定警示優先順序',
+    'Turn on reachability analysis in your Code Security settings to see which vulnerable dependencies your code actually calls.':
+      '在程式碼安全性設定中啟用可到達性分析，檢視程式碼實際呼叫了哪些存在弱點的相依性。',
+    'Enable reachability': '啟用可到達性分析',
     // 其他区域也出现的同形文字，本区域内单独生效
     'Vulnerability found in your code': '在你的程式碼中發現漏洞',
     'Dependabot security updates': 'Dependabot 安全性更新',

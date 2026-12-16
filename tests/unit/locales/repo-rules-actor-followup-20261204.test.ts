@@ -100,7 +100,7 @@ describe.each([
     expect(description.textContent).toBe('Apps • codecov')
   })
 
-  it.each([RULESET_PATH, POLICY_PATH])('原生参与者删除提示支持动态名称，复用后仍只翻译前缀：%s', path => {
+  it.each([RULESET_PATH, POLICY_PATH])('原生参与者删除提示支持动态名称和内置译名：%s', path => {
     const verb = locale.name === '简体' ? '删除 ' : '刪除 '
     const t = start(deleteControl('Delete Dependabot'), path)
     const label = $('#delete-label')
@@ -108,7 +108,9 @@ describe.each([
     for (const name of ['Copilot cloud agent', 'Copilot CLI', 'Unknown App', 'A custom team']) {
       label.firstChild!.textContent = 'Delete ' + name
       t.flush()
-      expect(label.textContent).toBe(verb + name)
+      expect(label.textContent).toBe(
+        name === 'Copilot cloud agent' ? verb + (locale.name === '简体' ? 'Copilot 云端智能体' : 'Copilot 雲端代理') : verb + name
+      )
     }
     $('#delete').setAttribute('aria-labelledby', 'other-label')
     t.flush()

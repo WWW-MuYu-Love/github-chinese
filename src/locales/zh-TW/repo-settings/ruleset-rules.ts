@@ -394,6 +394,29 @@ export default {
       '工作流程不可空白。請至少新增一個工作流程，或停用此規則。'
   },
   scoped: {
+    'Select Severity': '選取嚴重性',
+    "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.":
+      '選擇哪些嚴重性等級的程式碼品質問題會阻止合併拉取請求。啟用程式碼品質後，須等分析完成才能合併，且必須修正或解除嚴重性達到或超過所選等級的問題。如果儲存庫未啟用程式碼品質，此規則不會生效。',
+    'The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity.':
+      '合併前必須修正或解除的程式碼品質問題的最低嚴重性等級。「全部」也包含未指定嚴重性的問題。',
+    'Require minimum code coverage': '要求最低程式碼涵蓋率',
+    "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.":
+      '如果行涵蓋率低於最低值，或相較於預設分支的降幅超過允許值，就會阻止合併拉取請求。此規則不會等待涵蓋率資料上傳。如果最新的提交沒有涵蓋率資料，就不會阻止合併。若要確保系統評估涵蓋率，請將上傳涵蓋率資料的狀態檢查設為必要。變更必須透過拉取請求合併。',
+    'Require closed secret scanning alerts before merging': '合併前必須關閉機密掃描警示',
+    'Which secret types should block merges.': '哪些機密類型應阻止合併。',
+    'Tag lifecycle': '標籤生命週期',
+    'Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.':
+      '阻止將包含指定檔案和資料夾路徑變更的提交推送至提交圖。這包括含有檔案名稱的絕對路徑。',
+    'Files matching these patterns are allowed even when they also match a restricted path.':
+      '允許符合這些模式的檔案，即使它們同時符合受限路徑。',
+    'Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit graph.':
+      '阻止將檔案路徑超過指定字元數限制的提交推送至提交圖。',
+    'Prevent commits that include files with specified file extensions from being pushed to the commit graph.':
+      '阻止將包含指定副檔名的提交推送至提交圖。',
+    'Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.':
+      '阻止將包含單一檔案大小超過指定限制的提交推送至提交圖。',
+    'Files matching these patterns may exceed the maximum size.': '符合這些模式的檔案可以超過大小上限。',
+    'The file paths that are restricted from being pushed to the commit graph.': '禁止推送至提交圖的檔案路徑。',
     'Commit metadata': '提交中繼資料',
     Merge: '合併',
     Squash: '壓縮',
@@ -425,11 +448,35 @@ export default {
     Supports: '支援'
   },
   regexp: [
+    [
+      /^(?:Provider patterns|Custom patterns|Generic patterns)(?:, (?:Provider patterns|Custom patterns|Generic patterns)){0,2}(?:, Secret types)?$/,
+      (text: string) =>
+        text
+          .split(', ')
+          .map(
+            p =>
+              (
+                ({
+                  'Provider patterns': '提供者模式',
+                  'Custom patterns': '自訂模式',
+                  'Generic patterns': '通用模式',
+                  'Secret types': '機密類型'
+                }) as Record<string, string>
+              )[p]
+          )
+          .join('、')
+    ],
+    [/^Delete (\*\.[\w.*?-]{1,100})$/, '刪除 $1'],
+    [
+      /^(Delete|\u5220\u9664|\u522A\u9664)( include of |\u5305\u542B\u9879 |\u5305\u542B\u9805 )(Default|All branches|All tags)$/,
+      (_, verb: string, middle: string, target: string) =>
+        '刪除包含項 ' + ({ Default: '預設', 'All branches': '所有分支', 'All tags': '所有標籤' } as Record<string, string>)[target]
+    ],
     // 元数据限制说明：Commit message must start with a matching pattern
     [
-      /^(Commit message|Author email|Committer email|Branch name|Tag name) must (not )?(start with a matching pattern|end with a matching pattern|contain a matching pattern|match a given regex pattern)$/,
-      (_, subject: string, not: string, operator: string) =>
-        `${METADATA_SUBJECT[subject] ?? subject}${not ? '不得' : '必須'}${METADATA_OPERATOR[operator] ?? operator}`
+      /^(Commit message|Author email|Committer email|Branch name|Tag name) must (not )?(start with a matching pattern|end with a matching pattern|contain a matching pattern|match a given regex pattern)(?: (.{1,500}))?$/,
+      (_, subject: string, not: string, operator: string, pattern: string) =>
+        `${METADATA_SUBJECT[subject] ?? subject}${not ? '不得' : '必須'}${METADATA_OPERATOR[operator] ?? operator}${pattern ? ` ${pattern}` : ''}`
     ],
     // 允许的合并方式组合：Merge, Squash, Rebase
     [

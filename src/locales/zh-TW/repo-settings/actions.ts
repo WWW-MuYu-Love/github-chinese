@@ -234,6 +234,14 @@ export default {
     'Save subject claim': '儲存主體宣告'
   },
   scoped: {
+    'Allow enterprise actions and reusable workflows': '允許使用企業內部的動作和可重複使用的工作流程',
+    'Allow enterprise, and select non-enterprise, actions and reusable workflows': '允許使用企業內部及選定的外部動作和可重複使用的工作流程',
+    '允许 enterprise 以及选定的非 enterprise 的操作和可复用工作流': '允許使用企業內部及選定的外部動作和可重複使用的工作流程',
+    '允许 enterprise 的操作和可复用工作流': '允許使用企業內部的動作和可重複使用的工作流程',
+    'Any action or reusable workflow defined in a repository within the enterprise can be used.':
+      '可以使用企業內儲存庫中定義的任何動作或可重複使用的工作流程。',
+    'Any action or reusable workflow that matches the specified criteria, plus those defined in a repository within the enterprise, can be used.':
+      '可以使用符合指定條件的動作或可重複使用的工作流程，以及企業內儲存庫中定義的動作或工作流程。',
     'Actions permissions': '動作權限',
     // 「Allow actions by Marketplace」+ <strong>verified creators</strong>
     'verified creators': '已驗證創作者的動作',

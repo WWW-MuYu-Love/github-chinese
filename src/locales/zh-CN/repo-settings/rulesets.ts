@@ -1,4 +1,9 @@
+import { policyActors } from '../enterprise/policies'
+import { policyDeleteLabels } from '../../shared/helpers'
 import type { PageDictionary } from '../../../core/types'
+
+const { Automation: automation, ...actorNames } = policyActors
+const builtins = { ...actorNames, 'github-advanced-security[bot]': 'GitHub 高级安全机器人' }
 
 /** 规则集类型：英文 → 中文 */
 const RULE_KIND: Readonly<Record<string, string>> = {
@@ -440,8 +445,16 @@ export default {
     Unauthorized: '未授权'
   },
   contextual: [
+    ['[role="dialog"] [role="option"] [data-component="ActionList.Description"]', { Automation: automation }],
+    ['h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"]', { Automation: automation }],
+    ['li:has(button[data-telemetry-action="settings.actor_list.remove"]) .wb-break-word + span.fgColor-muted', { Automation: automation }],
+    ['[data-telemetry-action="settings.actor_list.remove"] + [data-component="Tooltip"]', policyDeleteLabels(builtins, '删除')],
+    [
+      '[role="dialog"] [role="option"]:not([data-id^="Team:"]):not([data-id^="BusinessTeam:"]):not([data-id^="User:"]) [data-component="ActionList.Item.Label"], li:has([data-telemetry-action="settings.actor_list.remove"]) .wb-break-word',
+      builtins
+    ],
     ['.ref-selector-button-text-container > [class*="RefSelectorText__"]', { All: '全部' }],
-    // 绕过参与者列表的删除按钮提示；应用名称保持原样。
+    // 其余绕过参与者的删除提示保留自定义名称。
     [
       '[data-telemetry-action="settings.actor_list.remove"] + [data-component="Tooltip"]',
       {
@@ -452,6 +465,8 @@ export default {
     ]
   ],
   regexp: [
+    [/^Enterprise team \u2022 (.{1,100})$/, '企业团队 • $1'],
+    [/^Edit (.{1,100})[\u2019']s file patterns$/, '编辑 $1 的文件模式'],
     // 手动输入参数值与删除数值参数；不匹配任意名称，避免把应用或 glob 名称当作删除命令。
     [/^Add manually: (.{1,200})$/, '手动添加：$1'],
     [/^Delete (\d[\d.,]*)$/, '删除 $1'],

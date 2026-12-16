@@ -56,6 +56,8 @@ export default {
     'Code generation': '代码生成'
   },
   scoped: {
+    'No referring sites data available for this period': '此时段没有来源站点数据',
+    'Data in this table may take several days to appear.': '此表中的数据可能需要几天才会显示。',
     Views: '浏览量',
     Site: '站点',
     Content: '内容',

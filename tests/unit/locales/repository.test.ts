@@ -33,10 +33,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   // 存档横幅（原文两句，译文两句；原文有 repository、repo 两种写法）
   {
     hits: [
-      [
-        'This repo was archived by the owner on Sep 3, 2024. It is now read-only.',
-        '此存储库已由所有者于 2024年9月3日存档。现为只读。'
-      ],
+      ['This repo was archived by the owner on Sep 3, 2024. It is now read-only.', '此存储库已由所有者于 2024年9月3日存档。现为只读。'],
       [
         'This repository was archived by the owner on Mar 3, 2023. It is now read-only.',
         '此存储库已由所有者于 2023年3月3日存档。现为只读。'
@@ -368,6 +365,12 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
 
   // —— 横幅与复刻信息条 ——
+  {
+    hits: [
+      ['37 days left to try out Enterprise and GitHub Advanced Security features.', '企业版和 GitHub 高级安全功能的试用期还剩 37 天。']
+    ],
+    misses: ['days left to try out Enterprise']
+  },
   {
     hits: [
       ['2 commits ahead of', '领先 2 个提交'],

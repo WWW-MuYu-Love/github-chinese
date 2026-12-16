@@ -123,6 +123,24 @@ export default {
     'View warning': '查看警告'
   },
   scoped: {
+    'Bypass Requests': '略過要求',
+    'Filter bypass requests': '篩選略過要求',
+    'Invalid value': '無效的值',
+    'Evaluate status': '評估狀態',
+    'Active rules': '作用中的規則',
+    'Evaluate rules': '評估規則',
+    'All rules': '所有規則',
+    'Repository ruleset bypass requests': '儲存庫規則集繞過請求',
+    'Users may submit bypass requests to perform actions with rule violations. Actors on the bypass list of a ruleset may approve and manage bypass requests from this page.':
+      '使用者可以提交繞過請求，以執行違反規則的操作。規則集繞過清單中的參與者可以在此頁面核准和管理繞過請求。',
+    'No bypass requests found': '未找到繞過請求',
+    'Try adjusting the filters to refine your search.': '請嘗試調整篩選條件以縮小搜尋範圍。',
+    Requester: '請求者',
+    Approver: '核准者',
+    'Request status': '請求狀態',
+    'Last hour': '最近一小時',
+    'Empty value for': '下列限定詞的值為空白',
+    Denied: '已拒絕',
     Bypass: '繞過',
     Pass: '通過',
     Fail: '失敗',
@@ -160,6 +178,7 @@ export default {
     Failed: '失敗'
   },
   regexp: [
+    [/^Filter contains (\d+) issues?:$/, '篩選條件包含 $1 個問題：'],
     // 详细信息对话框标题下的结果：2 rulesets passed and 1 ruleset failed
     [
       /^\d+\+? rulesets? (?:passed|failed|bypassed|skipped)(?:(?:, | and )\d+\+? rulesets? (?:passed|failed|bypassed|skipped)){0,3}$/,

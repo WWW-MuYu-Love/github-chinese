@@ -66,6 +66,9 @@ export default {
     'Check the sidebar for available repository settings.': '请在侧栏中查看可用的存储库设置。'
   },
   scoped: {
+    'This setting is required by the organization.': '组织要求启用此设置。',
+    'Bypass requests': '绕过请求',
+    'License policy': '许可证策略',
     // 侧栏「安全和质量」分组
     'Code quality': '代码质量',
     // 与组织设置、个人设置同名的菜单项

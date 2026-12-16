@@ -13,6 +13,7 @@ export default {
   // 未指定 value 的原生选项会直接提交文字，保持原值。
   ignore: ['select[name*="allowed_events"] option:not([value])'],
   contextual: [
+    ['[role="dialog"] [role="option"] [data-component="ActionList.Description"]', { Automation: automation }],
     ...policyEventRules('form[action*="/settings/policies/actions"]'),
     ['[role="listbox"] [role="option"]:is(' + EVENT_OPTIONS + ')', EVENT_LABELS],
     [
@@ -33,7 +34,7 @@ export default {
     ['li:has(button[data-telemetry-action="settings.actor_list.remove"]) .wb-break-word + span.fgColor-muted', { Automation: automation }],
     [':is(' + selectedEvent + ') > button ~ [data-component="Tooltip"]', DELETE_EVENT_LABELS],
     [
-      ':is([role="listbox"], [role="menu"], [data-component="AnchoredOverlay"]) :is([role="option"], [role="menuitem"], [role="menuitemcheckbox"])',
+      ':is([role="listbox"], [role="menu"], [data-component="AnchoredOverlay"]) :is([role="option"], [role="menuitem"], [role="menuitemcheckbox"]):not([data-id^="Team:"]):not([data-id^="BusinessTeam:"]):not([data-id^="User:"])',
       { ...policyActors, 'github-advanced-security[bot]': 'GitHub 高级安全机器人' }
     ],
     [

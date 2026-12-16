@@ -679,6 +679,10 @@ export default {
     'Could not save your dismissal.': '無法儲存關閉狀態。'
   },
   scoped: {
+    'Expand Automations': '展開自動化',
+    'Open Copilot navigation': '開啟 Copilot 導覽',
+    'Copilot is unavailable for this repository because of organization-specific policies. Admins can update allowed repositories in Organization settings > Copilot > Cloud or in Enterprise Copilot settings.':
+      '由於組織政策，Copilot 無法用於此儲存庫。管理員可以在組織設定 > Copilot > 雲端或企業 Copilot 設定中更新允許的儲存庫。',
     Type: '類型',
     Exclude: '排除',
     Is: '是',

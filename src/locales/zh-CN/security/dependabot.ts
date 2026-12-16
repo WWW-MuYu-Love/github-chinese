@@ -306,6 +306,10 @@ export default {
       '导出数据时出错。请稍后重试。如果问题仍然存在，请联系支持。'
   },
   scoped: {
+    'Prioritize alerts with reachability analysis': '使用可达性分析确定警报优先级',
+    'Turn on reachability analysis in your Code Security settings to see which vulnerable dependencies your code actually calls.':
+      '在代码安全设置中启用可达性分析，查看代码实际调用了哪些存在漏洞的依赖项。',
+    'Enable reachability': '启用可达性分析',
     // 其他区域也出现的同形文字，本区域内单独生效
     'Vulnerability found in your code': '在你的代码中发现漏洞',
     'Dependabot security updates': 'Dependabot 安全更新',

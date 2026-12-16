@@ -270,6 +270,15 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此儲存庫未安裝任何 GitHub 應用程式。'
   },
   scoped: {
+    'is missing a scheme': '缺少通訊協定',
+    'Closure requests for license compliance alerts': '授權條款合規警示關閉要求',
+    'License compliance alert closure request was created, cancelled, or received a response (approved or rejected).':
+      '授權條款遵循警示關閉請求已建立、取消或收到回應（核准或拒絕）。',
+    'Code scanning analyses': '程式碼掃描分析',
+    'Code scanning analysis processing completed. This event is triggered when an uploaded SARIF analysis has finished processing.':
+      '程式碼掃描分析處理完成。上傳的 SARIF 分析處理完畢時觸發此事件。',
+    'Secret scanning custom patterns': '機密掃描自訂模式',
+    'Secret scanning custom pattern bulk dry run completed.': '機密掃描自訂模式的批次試執行已完成。',
     'Webhooks /': 'Web 鉤子 /',
     '/ Add webhook': '/ 新增 Web 鉤子',
     // 列表项 URL 后：「(all events)」
@@ -317,8 +326,12 @@ export default {
     'Developed by': '開發人員'
   },
   regexp: [
+    [/^Invalid HTTP Response: (\d{3})\.$/, '無效的 HTTP 回應：$1。'],
     // 列表：传递失败原因、删除确认（含 URL）
-    [/^Last delivery was not successful\. (.+)$/, '上次傳遞失敗。$1'],
+    [
+      /^Last delivery was not successful\. (.+)$/,
+      (_, reason: string) => '上次傳遞失敗。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '無效的 HTTP 回應：$1。')
+    ],
     [
       /^This action cannot be undone\. Future events will no longer be delivered to this webhook \((\S+)\)(\.?)$/,
       (_, url: string, dot: string) => `此動作無法復原。之後的事件將不再傳遞到此 Web 鉤子 (${url})${dot ? '。' : ''}`

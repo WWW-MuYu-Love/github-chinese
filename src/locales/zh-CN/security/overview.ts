@@ -130,6 +130,18 @@ export default {
     Withdrawn: '已撤回'
   },
   scoped: {
+    Requests: '请求',
+    'Code quality findings •': '代码质量发现 •',
+    'Standard findings': '标准发现',
+    'Enable Code Quality to start identifying and fixing code quality issues in your repository.':
+      '启用代码质量，开始识别并修复存储库中的代码质量问题。',
+    'Did you know? You can see a': '你知道吗？你可以查看',
+    'security overview': '安全概述',
+    'for all repositories in the organization.': '，涵盖组织中的所有存储库。',
+    'Code Quality is not enabled for this repository': '此存储库未启用代码质量',
+    "Code Quality has been disabled for this repository by your organization's policies. Please contact your administrator for more information.":
+      '组织策略已为此存储库禁用代码质量。请联系管理员了解详情。',
+    'Learn more about Code Quality': '详细了解代码质量',
     // 其他区域也出现的同形文字，本区域内单独生效
     'Security overview': '安全概述',
     Reporting: '报告',

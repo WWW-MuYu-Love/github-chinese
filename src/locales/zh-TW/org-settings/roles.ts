@@ -1,7 +1,7 @@
 import type { PageDictionary } from '../../../core/types'
 
 /** 自定义角色可选的存储库附加权限（组织角色与存储库角色共用） */
-const REPOSITORY_PERMISSIONS: Readonly<Record<string, string>> = {
+export const REPOSITORY_PERMISSIONS: Readonly<Record<string, string>> = {
   'Create a discussion category': '建立討論類別',
   'Edit a discussion category': '編輯討論類別',
   'Delete a discussion category': '刪除討論類別',
@@ -121,7 +121,7 @@ const ORGANIZATION_PERMISSIONS: Readonly<Record<string, string>> = {
 }
 
 /** 只在组织角色详情（「• 」开头的权限条目）里出现的存储库 / 组织权限 */
-const ROLE_DETAIL_PERMISSIONS: Readonly<Record<string, string>> = {
+export const ROLE_DETAIL_PERMISSIONS: Readonly<Record<string, string>> = {
   'Create a label': '建立標籤',
   'Edit a label': '編輯標籤',
   'Remove a label': '移除標籤',

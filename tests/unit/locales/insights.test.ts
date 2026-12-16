@@ -33,6 +33,7 @@ interface RegExpCase {
 
 /** 按词典中的正则顺序排列，每条正则至少一个正例、一个反例 */
 const REGEXP_CASES: readonly RegExpCase[] = [
+  { hits: [['Status: 503 Message:', '状态：503 消息：']], misses: ['Status: unknown Message:'] },
   // Pulse
   {
     hits: [

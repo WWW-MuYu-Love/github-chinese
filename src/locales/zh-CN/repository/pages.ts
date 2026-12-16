@@ -11,6 +11,13 @@ const regexp: readonly RegExpRule[] = [
  * 存储库名、议题标题、贡献指南文件路径属于用户内容，不收录。
  */
 export default {
+  scoped: {
+    'Pulse, Contributors, Community, Traffic, Commits, Code frequency, Network,': '脉动、贡献者、社区、流量、提交、代码频率、网络，',
+    'GitHub Pages—': 'GitHub 页面—',
+    'Please choose an owner': '请选择所有者',
+    'New owner must not be blank': '新所有者不能为空',
+    'published GitHub Pages will be disabled': '已发布的 GitHub 页面将被禁用'
+  },
   static: {
     // 已被禁用的存储库（原文只有一个逗号，译文不多加）
     'This repository has been disabled.': '此存储库已被禁用。',

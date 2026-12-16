@@ -29,6 +29,12 @@ const groups: Readonly<Record<string, string>> = {
 /** 企业许可证合规策略、允许列表和许可证选择器。 */
 export default {
   scoped: {
+    'License Policy': '许可证策略',
+    'This policy is a composite of your enterprise policy and amendments granted to your repository. Only amendments specific to your repository can be managed on this page.':
+      '此策略由企业策略和授予此存储库的修订组成。此页面只能管理针对该存储库的修订。',
+    'Dependencies with these licenses can be used without review.': '使用这些许可证的依赖项无需审查即可使用。',
+    'Allowed packages': '允许的软件包',
+    'These packages can be used without review.': '这些软件包无需审查即可使用。',
     'No changes to revert.': '没有可撤销的更改。',
     'No changes made.': '未进行任何更改。',
     'License policy changes have been saved.': '已保存许可证策略更改。',

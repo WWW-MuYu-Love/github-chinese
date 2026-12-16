@@ -287,6 +287,53 @@ export default {
       '這些成員一律可以看到程式碼掃描、Dependabot 和機密掃描警示。'
   },
   scoped: {
+    '(read-only)': '（唯讀）',
+    'Validity checks:': '有效性檢查：',
+    'Extended metadata:': '延伸中繼資料：',
+    'Generic patterns:': '通用模式：',
+    'Push protection:': '推送保護：',
+    'Dependency graph:': '相依性關係圖：',
+    'Dependabot alerts:': 'Dependabot 警示：',
+    'Dependabot security updates:': 'Dependabot 安全性更新：',
+    'extended metadata about a secret': '機密的延伸中繼資料',
+    'Modifications to some settings have been blocked by organization administrators.': '組織管理員已禁止修改部分設定。',
+    'Continuously monitor this repository to prevent secret exposures and protect credentials. Secret Protection features are':
+      '持續監控此儲存庫，防止機密外洩並保護認證。機密保護功能的計費方式為',
+    'across private and internal repositories.': '，涵蓋私有和內部儲存庫。',
+    Automatically: '自動',
+    'verify if a secret is valid': '驗證機密是否有效',
+    'by sending it to the relevant partner.': '，方法是將其傳送給相關合作夥伴。',
+    'Automatically check for': '自動檢查',
+    'extended metadata about a secret by sending': '機密的延伸中繼資料並將',
+    'it to the relevant partner.': '其傳送給相關合作夥伴。',
+    'Scan for generic secrets using deterministic methods, including traditional pattern matching and regular expressions.':
+      '使用確定性方法掃描通用機密，包括傳統模式比對和規則運算式。',
+    'Learn more about generic patterns.': '深入了解通用模式。',
+    'AI-detected secrets': 'AI 偵測到的機密',
+    'Use AI to detect': '使用 AI 偵測',
+    'additional generic secrets': '更多通用機密',
+    'beyond what can be found using regular methods.': '，超出一般方法的偵測範圍。',
+    'Actors must submit requests to dismiss an alert.': '執行者必須提交要求才能解除警示。',
+    'Who can bypass push protection for secret scanning': '誰可以略過機密掃描的推送保護',
+    'Grant specific roles or teams the ability to bypass push protection and review bypass requests. Everyone else will need to submit a request to bypass push protection.':
+      '授予特定角色或團隊略過推送保護及審查略過要求的權限。其他人員需要提交要求才能略過推送保護。',
+    'Learn more about bypass lists': '深入了解略過清單',
+    'Grant approval privileges to at least one actor with custom roles or using the above list.':
+      '請透過自訂角色或上方清單，將核准權限授與至少一位參與者。',
+    'Create custom patterns with AI-generated regular expressions to detect secrets tailored to this repository.':
+      '使用 AI 產生的規則運算式建立自訂模式，偵測此儲存庫特有的機密。',
+    'Learn more about custom patterns': '進一步瞭解自訂模式',
+    'There are no custom patterns for this repository': '此儲存庫沒有自訂模式',
+    'Create a new pattern to scan for potential secrets in your repository': '建立模式以掃描儲存庫中可能存在的機密',
+    'Learn more about Code Security billing.': '深入了解程式碼安全性計費。',
+    'Blocked by organization': '已被組織封鎖',
+    'Reachability analysis': '可達性分析',
+    'Analyze whether vulnerable dependencies are': '分析存在弱點的相依性是否',
+    reachable: '可到達',
+    'and called by your code.': '並被你的程式碼呼叫。',
+    'Alert dismissals require submitting a request to organization owners or security managers.':
+      '關閉警示需要向組織擁有者或安全性管理員提交要求。',
+    'Alert options saved': '警示選項已儲存',
     // 安全性分析頁：AI 掃描說明與 CodeQL 狀態錯誤連結會被元素拆開
     'All features': '所有功能',
     'consume AI credits.': '都會耗用 AI 點數。',
@@ -373,6 +420,11 @@ export default {
       'CVE 遭利用的可能性。>n、<n、>=n、<=n，其中 n 是 0.0 到 1.0 之間的數字'
   },
   regexp: [
+    [/^billed per (\d+)-day active committer$/, '依 $1 天內的活躍提交者計費'],
+    [
+      /^Code Security features are free for public repositories and billed for per (\d+)-day active committer for private and internal repositories\.$/,
+      '程式碼安全性功能對公開儲存庫免費，私有和內部儲存庫則依 $1 天內的活躍提交者計費。'
+    ],
     // 代码扫描：上次扫描 / 下次扫描时间
     [new RegExp(`^Last scan (${TIME_SOURCE})$`), (_, time: string) => atTime(time, '完成上次掃描')],
     [new RegExp(`^Next scan (${TIME_SOURCE})$`), (_, time: string) => atTime(time, '進行下次掃描')],
@@ -393,10 +445,17 @@ export default {
     [
       new RegExp(`^Added (less than a minute ago|${RELATIVE_SOURCE})$`),
       (_, time: string) =>
-        joinCjk(joinCjk('於', time === 'less than a minute ago' ? joinCjk('不到', relativeTime(-1, 'minute')) : translateTime(time)), '新增')
+        joinCjk(
+          joinCjk('於', time === 'less than a minute ago' ? joinCjk('不到', relativeTime(-1, 'minute')) : translateTime(time)),
+          '新增'
+        )
     ]
   ],
   inline: [
+    [
+      'CodeQL will automatically perform the first scan when it detects {} on the default branch.',
+      'CodeQL 在預設分支偵測到{}後，將自動執行首次掃描。'
+    ],
     ['Added {}', '於 {}新增'],
     // 切换预设设定的警告：依次保留加粗的时间组件、进阶设定链接及预设设定的斜体强调。
     [

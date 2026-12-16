@@ -85,6 +85,7 @@ export default {
       '無法新增變數：變數名稱只能包含英數字元 ([a-z], [A-Z], [0-9]) 或底線 (_)。不允許使用空格。必須以字母 ([a-z], [A-Z]) 或底線 (_) 開頭。'
   },
   scoped: {
+    more: '個其他',
     // 与 Actions 部署审查对话框共用（actions 词典可能以 static 收录）
     'Deployment protection rules': '部署保護規則',
     '/ Add': '/ 新增',
@@ -101,6 +102,9 @@ export default {
     'Environment variables': '環境變數'
   },
   regexp: [
+    [/^Configure environment (.{1,100})$/, '設定環境 $1'],
+    [/^The time to wait must be an integer number between (\d+) and (\d+)$/, '等待時間必須為 $1 到 $2 之間的整數'],
+    [/^Environment "([^"\n]{1,100})" updated\.$/, '環境「$1」已更新。'],
     // 环境列表：保护规则 / 机密 / 变量数
     [/^(\d+) protection rules?$/, '$1 個保護規則'],
     [/^(\d+) secrets?$/, '$1 個機密'],

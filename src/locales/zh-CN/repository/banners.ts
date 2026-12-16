@@ -71,6 +71,7 @@ function remaining(qualifier: string, amount: string, unit: string): string {
 }
 
 const regexp: readonly RegExpRule[] = [
+  [/^(\d+) days? left to try out Enterprise and GitHub Advanced Security features\.$/, '企业版和 GitHub 高级安全功能的试用期还剩 $1 天。'],
   // 复刻 / 分支信息条：This branch is <N commits ahead of> and <M commits behind> <base>.
   [new RegExp(`^${COUNT} commits? ahead of$`), '领先 $1 个提交'],
   [new RegExp(`^${COUNT} commits? behind$`), '落后 $1 个提交'],
@@ -227,6 +228,12 @@ export default {
     'Invite a successor': '邀请继任者'
   },
   scoped: {
+    'See suggested tasks': '查看建议的任务',
+    'Talk to us': '联系我们',
+    'Buy Enterprise': '购买企业版',
+    'Tell us how your trial is going': '告诉我们你的试用体验',
+    'We want to make sure it’s been easy for you to set up your Enterprise Account.': '我们希望确保你能轻松设置企业帐户。',
+    'Take our three-minute survey': '填写我们的三分钟问卷',
     // 复刻 / 分支信息条
     'This branch is': '此分支',
     'ahead of': '领先',

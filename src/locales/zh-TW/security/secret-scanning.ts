@@ -93,6 +93,9 @@ export default {
     'closed this as completed in': '在下列提交中關閉了此警示並標示為完成'
   },
   scoped: {
+    'Visit your': '請前往你的',
+    'Advanced Security settings': '進階安全性設定',
+    'to enable additional patterns.': '以啟用更多模式。',
     // 其他区域也出现的同形文字，本区域内单独生效
     'Push protection': '推送保護',
     // 機密掃描進階篩選器：保留 is 等查詢語法，翻譯可讀的限定詞和選項名稱。

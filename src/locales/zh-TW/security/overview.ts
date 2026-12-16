@@ -132,6 +132,18 @@ export default {
     Withdrawn: '已撤回'
   },
   scoped: {
+    Requests: '要求',
+    'Code quality findings •': '程式碼品質發現 •',
+    'Standard findings': '標準發現',
+    'Enable Code Quality to start identifying and fixing code quality issues in your repository.':
+      '啟用程式碼品質，開始辨識並修正儲存庫中的程式碼品質問題。',
+    'Did you know? You can see a': '你知道嗎？你可以檢視',
+    'security overview': '安全性總覽',
+    'for all repositories in the organization.': '，涵蓋組織中的所有儲存庫。',
+    'Code Quality is not enabled for this repository': '此儲存庫未啟用程式碼品質',
+    "Code Quality has been disabled for this repository by your organization's policies. Please contact your administrator for more information.":
+      '組織政策已為此儲存庫停用程式碼品質。請聯絡管理員以取得詳細資訊。',
+    'Learn more about Code Quality': '深入了解程式碼品質',
     // 其他区域也出现的同形文字，本区域内单独生效
     'Security overview': '安全性總覽',
     // 侧栏分组：Reporting › Policy / Advisories（漏洞回报）

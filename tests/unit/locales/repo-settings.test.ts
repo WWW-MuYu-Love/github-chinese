@@ -77,6 +77,15 @@ interface RegExpCase {
 const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   nav: [{ hits: [['Settings: octo-org/hello-world', '设置：octo-org/hello-world']], misses: ['Settings: hello-world'] }],
   general: [
+    {
+      hits: [
+        [
+          'Reference prefix must begin with a letter, Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or .-_+=:/#, and Target URL is missing a <num> token',
+          '引用前缀必须以字母开头，不能以数字结尾，且只能包含字母、数字或 .-_+=:/#；目标 URL 缺少 <num> 令牌'
+        ]
+      ],
+      misses: ['Reference prefix invalid']
+    },
     // 讨论设为组织成员讨论来源时无法禁用；组织策略限制设置
     {
       hits: [
@@ -250,6 +259,16 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   access: [
+    { hits: [['Role: Moderate', '角色：审核']], misses: ['Role: custom'] },
+    { hits: [['37 octo-enterprise members', 'octo-enterprise 的 37 个成员']], misses: ['37 members from octo'] },
+    { hits: [['37 seats left', '剩余 37 个席位']], misses: ['seats left'] },
+    { hits: [['Invite release-team to sample.repo', '邀请 release-team 加入 sample.repo']], misses: ['Invite to repository'] },
+    { hits: [['@/ent:ops • 37 members', '@/ent:ops • 37 个成员']], misses: ['@/ent:ops • members'] },
+    {
+      hits: [['/ent:ops has been granted read on the repository.', '已授予 /ent:ops 此存储库的读取权限。']],
+      misses: ['/ent:ops has been granted unknown on the repository.']
+    },
+    { hits: [['octocat •Invite outside collaborator', 'octocat • 邀请外部协作者']], misses: ['•Future status'] },
     {
       hits: [
         [
@@ -454,6 +473,8 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   rulesets: [
+    { hits: [['Enterprise team • @ops', '企业团队 • @ops']], misses: ['Enterprise team •'] },
+    { hits: [["Edit release-team's file patterns", '编辑 release-team 的文件模式']], misses: ['Edit file patterns'] },
     { hits: [['Add manually: 000', '手动添加：000']], misses: ['Add manual: 000'] },
     { hits: [['Delete 000', '删除 000']], misses: ['Delete utterances', 'Delete main'] },
     {
@@ -615,6 +636,15 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   rulesetRules: [
     {
       hits: [
+        ['Generic patterns, Custom patterns, Provider patterns', '通用模式、自定义模式、提供程序模式'],
+        ['Provider patterns, Secret types', '提供程序模式、机密类型']
+      ],
+      misses: ['Generic patterns, Future patterns']
+    },
+    { hits: [['Delete *.sensitive', '删除 *.sensitive']], misses: ['Drop *.sensitive'] },
+    { hits: [['Delete include of All tags', '删除包含项 所有标签']], misses: ['Drop include of tags'] },
+    {
+      hits: [
         ['Commit message must start with a matching pattern', '提交消息必须以匹配模式开头'],
         ['Author email must not end with a matching pattern', '作者电子邮件不得以匹配模式结尾'],
         ['Committer email must contain a matching pattern', '提交者电子邮件必须包含匹配模式'],
@@ -661,6 +691,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   rulesetInsights: [
+    { hits: [['Filter contains 37 issues:', '筛选条件包含 37 个问题：']], misses: ['Filter contains issues:'] },
     {
       hits: [
         ['3 rulesets passed', '3 个规则集通过'],
@@ -969,8 +1000,13 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   webhooks: [
+    { hits: [['Invalid HTTP Response: 503.', '无效的 HTTP 响应：503。']], misses: ['Invalid HTTP Response: network.'] },
     {
-      hits: [['Last delivery was not successful. Invalid HTTP Response: 404', '最近一次交付失败。Invalid HTTP Response: 404']],
+      hits: [
+        ['Last delivery was not successful. Invalid HTTP Response: 404', '最近一次交付失败。无效的 HTTP 响应：404。'],
+        ['Last delivery was not successful. Invalid HTTP Response: 403.', '最近一次交付失败。无效的 HTTP 响应：403。'],
+        ['Last delivery was not successful. Connection failed', '最近一次交付失败。Connection failed']
+      ],
       misses: ['Last delivery was not successful']
     },
     {
@@ -1005,6 +1041,12 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Developed by octo-org', '开发人员 octo-org']], misses: ['Developed by @octocat'] }
   ],
   environments: [
+    { hits: [['Configure environment Production', '配置环境 Production']], misses: ['Configure environment:'] },
+    {
+      hits: [['The time to wait must be an integer number between 1 and 43200', '等待时间必须为 1 到 43200 之间的整数']],
+      misses: ['The time to wait must be an integer']
+    },
+    { hits: [['Environment "Production" updated.', '环境“Production”已更新。']], misses: ['Environment updated.'] },
     {
       hits: [
         ['3 protection rules', '3 条保护规则'],
@@ -1075,6 +1117,10 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   ],
   pages: [
     {
+      hits: [['Public page will be published on a path at /sample.repo', '公共页面将发布在路径 /sample.repo']],
+      misses: ['Public page will be published on a path']
+    },
+    {
       hits: [['Your site is live at https://octocat.github.io/hello-world/', '你的站点已上线于 https://octocat.github.io/hello-world/']],
       misses: ['Your site is live']
     },
@@ -1126,6 +1172,16 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Unpublish octocat/hello-world', '取消发布 octocat/hello-world']], misses: ['Unpublish hello-world'] }
   ],
   security: [
+    { hits: [['billed per 37-day active committer', '按 37 天内的活跃提交者计费']], misses: ['billed per active committer'] },
+    {
+      hits: [
+        [
+          'Code Security features are free for public repositories and billed for per 37-day active committer for private and internal repositories.',
+          '代码安全功能对公共存储库免费，专用和内部存储库则按 37 天内的活跃提交者计费。'
+        ]
+      ],
+      misses: ['Code Security features are free.']
+    },
     {
       hits: [
         ['Last scan 2 hours ago', '于 2小时前完成上次扫描'],

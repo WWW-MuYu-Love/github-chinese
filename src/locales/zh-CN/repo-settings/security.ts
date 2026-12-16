@@ -266,6 +266,53 @@ export default {
       '这些成员始终可以看到代码扫描、Dependabot 和机密扫描警报。'
   },
   scoped: {
+    '(read-only)': '（只读）',
+    'Validity checks:': '有效性检查：',
+    'Extended metadata:': '扩展元数据：',
+    'Generic patterns:': '通用模式：',
+    'Push protection:': '推送保护：',
+    'Dependency graph:': '依赖关系图：',
+    'Dependabot alerts:': 'Dependabot 警报：',
+    'Dependabot security updates:': 'Dependabot 安全更新：',
+    'extended metadata about a secret': '机密的扩展元数据',
+    'Modifications to some settings have been blocked by organization administrators.': '组织管理员已禁止修改部分设置。',
+    'Continuously monitor this repository to prevent secret exposures and protect credentials. Secret Protection features are':
+      '持续监控此存储库，防止机密泄露并保护凭据。机密保护功能的计费方式为',
+    'across private and internal repositories.': '，覆盖专用和内部存储库。',
+    Automatically: '自动',
+    'verify if a secret is valid': '验证机密是否有效',
+    'by sending it to the relevant partner.': '，方法是将其发送给相关合作伙伴。',
+    'Automatically check for': '自动检查',
+    'extended metadata about a secret by sending': '机密的扩展元数据并将',
+    'it to the relevant partner.': '其发送给相关合作伙伴。',
+    'Scan for generic secrets using deterministic methods, including traditional pattern matching and regular expressions.':
+      '使用确定性方法扫描通用机密，包括传统模式匹配和正则表达式。',
+    'Learn more about generic patterns.': '详细了解通用模式。',
+    'AI-detected secrets': 'AI 检测到的机密',
+    'Use AI to detect': '使用 AI 检测',
+    'additional generic secrets': '更多通用机密',
+    'beyond what can be found using regular methods.': '，超出常规方法的检测范围。',
+    'Actors must submit requests to dismiss an alert.': '参与者必须提交请求才能消除警报。',
+    'Who can bypass push protection for secret scanning': '谁可以绕过机密扫描的推送保护',
+    'Grant specific roles or teams the ability to bypass push protection and review bypass requests. Everyone else will need to submit a request to bypass push protection.':
+      '授予特定角色或团队绕过推送保护及审查绕过请求的权限。其他人员需要提交请求才能绕过推送保护。',
+    'Learn more about bypass lists': '详细了解绕过列表',
+    'Grant approval privileges to at least one actor with custom roles or using the above list.':
+      '请通过自定义角色或上方列表向至少一位参与者授予审批权限。',
+    'Create custom patterns with AI-generated regular expressions to detect secrets tailored to this repository.':
+      '使用 AI 生成的正则表达式创建自定义模式，检测此存储库特有的机密。',
+    'Learn more about custom patterns': '详细了解自定义模式',
+    'There are no custom patterns for this repository': '此存储库没有自定义模式',
+    'Create a new pattern to scan for potential secrets in your repository': '新建模式以扫描存储库中可能存在的机密',
+    'Learn more about Code Security billing.': '详细了解代码安全计费。',
+    'Blocked by organization': '已被组织阻止',
+    'Reachability analysis': '可达性分析',
+    'Analyze whether vulnerable dependencies are': '分析存在漏洞的依赖项是否',
+    reachable: '可达',
+    'and called by your code.': '并被你的代码调用。',
+    'Alert dismissals require submitting a request to organization owners or security managers.':
+      '消除警报需要向组织所有者或安全管理员提交请求。',
+    'Alert options saved': '警报选项已保存',
     // 安全分析页：AI 扫描说明与 CodeQL 状态错误链接被元素拆开
     'All features': '所有功能',
     'consume AI credits.': '都会消耗 AI 额度。',
@@ -350,6 +397,11 @@ export default {
       'CVE 被利用的可能性。>n、<n、>=n、<=n，其中 n 是 0.0 到 1.0 之间的数字'
   },
   regexp: [
+    [/^billed per (\d+)-day active committer$/, '按 $1 天内的活跃提交者计费'],
+    [
+      /^Code Security features are free for public repositories and billed for per (\d+)-day active committer for private and internal repositories\.$/,
+      '代码安全功能对公共存储库免费，专用和内部存储库则按 $1 天内的活跃提交者计费。'
+    ],
     // 代码扫描：上次扫描 / 下次扫描时间
     [new RegExp(`^Last scan (${TIME_SOURCE})$`), (_, time: string) => atTime(time, '完成上次扫描')],
     [new RegExp(`^Next scan (${TIME_SOURCE})$`), (_, time: string) => atTime(time, '进行下次扫描')],
@@ -370,10 +422,17 @@ export default {
     [
       new RegExp(`^Added (less than a minute ago|${RELATIVE_SOURCE})$`),
       (_, time: string) =>
-        joinCjk(joinCjk('于', time === 'less than a minute ago' ? joinCjk('不到', relativeTime(-1, 'minute')) : translateTime(time)), '添加')
+        joinCjk(
+          joinCjk('于', time === 'less than a minute ago' ? joinCjk('不到', relativeTime(-1, 'minute')) : translateTime(time)),
+          '添加'
+        )
     ]
   ],
   inline: [
+    [
+      'CodeQL will automatically perform the first scan when it detects {} on the default branch.',
+      'CodeQL 在默认分支检测到{}后，将自动执行首次扫描。'
+    ],
     ['Added {}', '于 {}添加'],
     // 切换默认设置的警告：依次保留加粗的时间组件、高级设置链接及默认设置的斜体强调。
     [

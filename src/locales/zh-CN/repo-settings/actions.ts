@@ -228,6 +228,14 @@ export default {
     'Save subject claim': '保存主题声明'
   },
   scoped: {
+    'Allow enterprise actions and reusable workflows': '允许使用企业内部的操作和可复用工作流',
+    'Allow enterprise, and select non-enterprise, actions and reusable workflows': '允许使用企业内部及选定的外部操作和可复用工作流',
+    '允许 enterprise 以及选定的非 enterprise 的操作和可复用工作流': '允许使用企业内部及选定的外部操作和可复用工作流',
+    '允许 enterprise 的操作和可复用工作流': '允许使用企业内部的操作和可复用工作流',
+    'Any action or reusable workflow defined in a repository within the enterprise can be used.':
+      '可以使用企业内存储库中定义的任何操作或可复用工作流。',
+    'Any action or reusable workflow that matches the specified criteria, plus those defined in a repository within the enterprise, can be used.':
+      '可以使用符合指定条件的操作或可复用工作流，以及企业内存储库中定义的操作或工作流。',
     'Actions permissions': '操作权限',
     // 「Allow actions by Marketplace」+ <strong>verified creators</strong>
     'verified creators': '已验证创建者的操作',

@@ -284,6 +284,15 @@ export default {
     'Repository Dreaming requires a Copilot Pro, Pro+ or Max plan.': '儲存庫夢境需要 Copilot 專業版、專業增強版或 Max 方案。'
   },
   scoped: {
+    'Copilot review for default branch': '預設分支的 Copilot 審查',
+    'Rule to add': '要新增的規則',
+    "Copilot isn't enabled for this repository's organization, but these settings still apply to people who have access to Copilot code review.":
+      '此儲存庫所屬的組織未啟用 Copilot，但這些設定仍適用於有權使用 Copilot 程式碼審查的人員。',
+    'Inherit the GitHub default review effort level': '繼承 GitHub 預設審查強度',
+    'Custom allowlist for Copilot in the cloud': '雲端版 Copilot 的自訂允許清單',
+    'Add items to the allowlist to enable Copilot in the cloud to access specific domains, IP addresses, or URLs.':
+      '將項目新增至允許清單，讓雲端版 Copilot 能存取指定的網域、IP 位址或網址。',
+    'Contact an organization owner to manage this setting.': '請聯絡組織擁有者管理此設定。',
     Adaptive: '自適應',
     // 「With」+ 链接「Copilot in the cloud」+「, developers can …」（与 new.ts 的 With 同译「透過」）
     With: '透過',

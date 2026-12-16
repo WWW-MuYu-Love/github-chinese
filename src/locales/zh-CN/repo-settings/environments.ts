@@ -83,6 +83,7 @@ export default {
       '无法添加变量：变量名称只能包含字母数字字符 ([a-z], [A-Z], [0-9]) 或下划线 (_)。不允许空格。必须以字母 ([a-z], [A-Z]) 或下划线 (_) 开头。'
   },
   scoped: {
+    more: '个其他',
     // 与 Actions 部署审查对话框共用（actions 词典可能以 static 收录）
     'Deployment protection rules': '部署保护规则',
     '/ Add': '/ 添加',
@@ -98,6 +99,9 @@ export default {
     'Environment variables': '环境变量'
   },
   regexp: [
+    [/^Configure environment (.{1,100})$/, '配置环境 $1'],
+    [/^The time to wait must be an integer number between (\d+) and (\d+)$/, '等待时间必须为 $1 到 $2 之间的整数'],
+    [/^Environment "([^"\n]{1,100})" updated\.$/, '环境“$1”已更新。'],
     // 环境列表：保护规则 / 机密 / 变量数
     [/^(\d+) protection rules?$/, '$1 条保护规则'],
     [/^(\d+) secrets?$/, '$1 个机密'],

@@ -317,6 +317,7 @@ export default {
     'Invalid item type': '无效的项类型'
   },
   scoped: {
+    'on the default branch.': '后自动执行首次扫描。',
     'in configuration': '位于配置',
     'configuration was deleted in branch': '配置已删除于分支',
     mitigated: '已缓解',
@@ -471,7 +472,8 @@ export default {
     [/^Errors detected in ([\d,]+) configurations?\.$/, '检测到 $1 个配置存在错误。'],
     [
       /^At (\d{1,2}:\d{2}), only on (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/,
-      (_, time: string, day: string) => `仅在${{ Monday: '周一', Tuesday: '周二', Wednesday: '周三', Thursday: '周四', Friday: '周五', Saturday: '周六', Sunday: '周日' }[day]} ${time}`
+      (_, time: string, day: string) =>
+        `仅在${{ Monday: '周一', Tuesday: '周二', Wednesday: '周三', Thursday: '周四', Friday: '周五', Saturday: '周六', Sunday: '周日' }[day]} ${time}`
     ],
     [/^([\d,]+) warnings?$/, '$1 条警告'],
     [/^([\d,]+) errors?$/, '$1 个错误'],
@@ -534,6 +536,10 @@ export default {
   ],
   // 被元素拆开的整句（结构见 code-scanning-shared、code-scanning-development-section 组件源码）
   inline: [
+    [
+      'CodeQL will automatically perform the first scan when it detects {} on the default branch.',
+      'CodeQL 在默认分支检测到{}后，将自动执行首次扫描。'
+    ],
     // CodeQL 的文件路径与检查命令可能分别位于代码或链接节点中，保留这些节点。
     [
       'A parse error occurred while processing {}, and as a result this file could not be analyzed. Check the syntax of the file using the {} command and correct any invalid syntax.',

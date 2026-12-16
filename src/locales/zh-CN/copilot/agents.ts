@@ -674,6 +674,10 @@ export default {
     'Could not save your dismissal.': '无法保存关闭操作。'
   },
   scoped: {
+    'Expand Automations': '展开自动化',
+    'Open Copilot navigation': '打开 Copilot 导航',
+    'Copilot is unavailable for this repository because of organization-specific policies. Admins can update allowed repositories in Organization settings > Copilot > Cloud or in Enterprise Copilot settings.':
+      '由于组织策略，Copilot 无法用于此存储库。管理员可以在组织设置 > Copilot > 云端或企业 Copilot 设置中更新允许的存储库。',
     Type: '类型',
     Exclude: '排除',
     Is: '是',

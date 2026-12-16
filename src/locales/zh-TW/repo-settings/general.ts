@@ -253,6 +253,13 @@ export default {
     'I understand, update the default branch.': '我瞭解，更新預設分支。'
   },
   scoped: {
+    'Reset options': '重設選項',
+    'Reset to the last used value': '重設為上次使用的值',
+    'No change to undo': '沒有可復原的變更',
+    'Properties updated successfully.': '屬性已成功更新。',
+    'An organization or enterprise policy prevents changing the Code Quality setting.': '組織或企業政策禁止變更程式碼品質設定。',
+    'Inherit the value defined by the organization': '繼承組織定義的值',
+    'Inherit the value defined by the': '繼承下列組織定義的值',
     'Repository name': '儲存庫名稱',
     'Repository Name': '儲存庫名稱',
     'Renaming…': '重新命名中…',
@@ -283,6 +290,18 @@ export default {
     feedback: '意見回饋'
   },
   regexp: [
+    [
+      /^Reference prefix must begin with a letter, Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or \.-_\+=:\/#, and Target URL (must be an absolute URL|must not contain white space|is missing a <num> token)$/,
+      (_, problem: string) =>
+        '參考前綴必須以字母開頭，不可以數字結尾，且只能包含字母、數字或 .-_+=:/#；' +
+        (
+          {
+            'must be an absolute URL': '目標 URL 必須為絕對 URL',
+            'must not contain white space': '目標 URL 不可包含空白',
+            'is missing a <num> token': '目標 URL 缺少 <num> 權杖'
+          } as Record<string, string>
+        )[problem]
+    ],
     // 讨论设为组织成员讨论来源时无法禁用；组织策略限制设置
     [
       /^Discussions cannot be disabled because they are set as the source for the ([\w.-]+) organization[’']s member discussions\.$/,

@@ -125,6 +125,7 @@ export function fallbackTitle(pathname: string): string | undefined {
     return ENTERPRISE_TITLES.get(path)
   }
   if (repositoryName(pathname)) {
+    if (path === 'invite_member') return 'Invite collaborator'
     if (path === 'wiki') return 'Wiki pages'
     if (path === 'graphs/traffic') return 'Traffic'
     if (path === 'network/dependencies') return 'Dependencies'

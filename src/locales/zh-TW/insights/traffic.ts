@@ -56,6 +56,8 @@ export default {
     'Code generation': '程式碼產生'
   },
   scoped: {
+    'No referring sites data available for this period': '此時段沒有來源網站資料',
+    'Data in this table may take several days to appear.': '此表中的資料可能需要幾天才會顯示。',
     Views: '瀏覽次數',
     Site: '網站',
     Content: '內容',

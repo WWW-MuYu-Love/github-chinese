@@ -101,6 +101,17 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '瞭解 GitHub 頁面網站的可見度。'
   },
   scoped: {
+    'By GitHub Actions': '由 GitHub Actions 提供',
+    'Package a Hugo site.': '封裝 Hugo 網站。',
+    'Static HTML': '靜態 HTML',
+    'Control who can view and access your site.': '控制誰可以檢視和存取你的網站。',
+    'Only people with access to this repository can see this page.': '只有擁有此儲存庫存取權的人員才能檢視此頁面。',
+    'Select visibility': '選擇可見度',
+    'Anyone on the internet can see this page.': '網際網路上的任何人都可以檢視此頁面。',
+    'Page Visibility': '頁面可見度',
+    'The subdomain will be reset when switched to public visibility': '切換為公開可見時將重設子網域',
+    'Please update the site to use the public path': '請更新網站以使用公開路徑',
+    'I understand, make this Page public': '我已了解，將此頁面設為公開',
     'create your own': '建立自己的工作流程',
     'Learn how to': '瞭解如何',
     // Last deployed <时间>：上次部署於 3 天前（与 actions/deployments.ts 一致）
@@ -120,6 +131,7 @@ export default {
     'GitHub Enterprise': 'GitHub 企業版'
   },
   regexp: [
+    [/^Public page will be published on a path at (\/[\w./-]{1,200})$/, '公開頁面將發佈於路徑 $1'],
     // 站点状态
     [/^Your site is live at (\S+)$/, '你的網站已上線於 $1'],
     [/^Your site is (?:ready to be )?published at (\S+)$/, '你的網站發布於 $1'],

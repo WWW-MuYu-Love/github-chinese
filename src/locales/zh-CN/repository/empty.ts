@@ -85,6 +85,8 @@ export default {
     'Search for people using their GitHub username or email address.': '使用 GitHub 用户名或电子邮件地址搜索用户。'
   },
   scoped: {
+    'Give access to the people you work with': '授予协作人员访问权限',
+    'Ensure the right people and teams have access to this repository.': '确保合适的人员和团队拥有此存储库的访问权限。',
     // 快速设置：README、LICENSE，以及 .gitignore（逗号无英文，不翻译）
     ', and': '，以及',
     'Invite collaborators': '邀请协作者'

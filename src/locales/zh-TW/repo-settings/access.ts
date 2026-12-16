@@ -1,5 +1,22 @@
 import type { PageDictionary } from '../../../core/types'
 
+import { REPOSITORY_PERMISSIONS, ROLE_DETAIL_PERMISSIONS } from '../org-settings/roles'
+
+const ROLES: Readonly<Record<string, string>> = {
+  read: '讀取',
+  Read: '讀取',
+  Triage: '分類',
+  triage: '分類',
+  Moderate: '審核',
+  moderate: '審核',
+  Write: '寫入',
+  write: '寫入',
+  Maintain: '維護',
+  maintain: '維護',
+  admin: '管理員',
+  Admin: '管理員'
+}
+
 const USER = '([\\w-]+)'
 const NAME = '([\\w.-]+)'
 const FULL_REPO = '([\\w.-]+/[\\w.-]+)'
@@ -181,6 +198,55 @@ export default {
     "There aren't any resolved content reports for this repository.": '此儲存庫沒有已解決的內容檢舉。'
   },
   scoped: {
+    Moderate: '審核',
+    ...REPOSITORY_PERMISSIONS,
+    ...ROLE_DETAIL_PERMISSIONS,
+    'Issue and Pull Request': '議題和拉取請求',
+    'Pull Request': '拉取請求',
+    'Merge Queue': '合併佇列',
+    'can access this repository through the organization.': '可以透過組織存取此儲存庫。',
+    'Choose role': '選擇角色',
+    'Can read and clone this repository. Can also open and comment on issues and pull requests.':
+      '可以讀取和複製此儲存庫，也可以建立和評論議題及拉取請求。',
+    'Can read and clone this repository. Can also manage issues and pull requests.': '可以讀取和複製此儲存庫，也可以管理議題和拉取請求。',
+    'Can read, clone, and push to this repository. Can also manage issues and pull requests.':
+      '可以讀取、複製和推送至此儲存庫，也可以管理議題和拉取請求。',
+    'Can read, clone, and push to this repository. They can also manage issues, pull requests, and some repository settings.':
+      '可以讀取、複製和推送至此儲存庫，也可以管理議題、拉取請求和部分儲存庫設定。',
+    'Can read, clone, and push to this repository. Can also manage issues, pull requests, and repository settings, including adding collaborators.':
+      '可以讀取、複製和推送至此儲存庫，也可以管理議題、拉取請求和儲存庫設定，包括新增協作者。',
+    'Enterprise access': '企業存取權',
+    'No people or teams have enterprise-based access to this repository': '沒有人員或團隊透過企業取得此儲存庫的存取權',
+    'Assigned individuals and teams will appear here once an enterprise admin grants them access':
+      '企業管理員授予存取權後所指派的個人和團隊將顯示於此處',
+    'Buy More': '購買更多名額',
+    'Invite outside collaborator': '邀請外部協作者',
+    'Recommended for non-code contributors who want to view or discuss your project.': '適合希望檢視或討論專案的非程式碼貢獻者。',
+    'Recommended for contributors who need to manage issues and pull requests without write access.':
+      '適合無需寫入權限但需要管理議題和拉取請求的貢獻者。',
+    'Recommended for contributors who need to moderate and edit issues and manage pull requests without write access.':
+      '適合無需寫入權限但需要審核、編輯議題及管理拉取請求的貢獻者。',
+    'Recommended for contributors who actively push to your project and collaborate on issues and pull requests.':
+      '適合積極向專案推送程式碼，並協作處理議題和拉取請求的貢獻者。',
+    'Recommended for project managers who need to manage the repository without access to sensitive or destructive actions.':
+      '適合需要管理儲存庫但無需執行敏感或破壞性操作的專案經理。',
+    'Recommended for people who need full access to the project, including sensitive and destructive actions like managing security or deleting a repository.':
+      '適合需要專案完整存取權的人員，包括管理安全性或刪除儲存庫等敏感和破壞性操作。',
+    'Repository role details': '儲存庫角色詳細資料',
+    'Role details': '角色詳細資料',
+    'Listed below are all the available roles that can be granted to members and teams in this organization. Expand a role to view the details of the permissions included.':
+      '下方列出可授予此組織成員和團隊的所有角色。展開角色即可檢視所含權限的詳細資料。',
+    'Issue and Pull': '議題和拉取',
+    'These roles are created and managed by organization administrators.': '這些角色由組織管理員建立和管理。',
+    'There are no custom roles yet!': '尚無自訂角色！',
+    'Learn more about custom roles': '深入了解自訂角色',
+    'Copilot cloud agent does not have access to this repository. Enrollment policies are read-only.':
+      'Copilot 雲端代理沒有此儲存庫的存取權。啟用政策為唯讀。',
+    'Pull request policies': '拉取請求政策',
+    'No pull request policies yet': '尚無拉取請求政策',
+    'Create a policy to automatically enroll matching pull requests in Agent merge.': '建立政策，自動為符合條件的拉取請求啟用代理合併。',
+    'Already has access to this repository': '已擁有此儲存庫的存取權',
+    'View role details': '檢視角色詳細資料',
     'Once canceled,': '取消後，',
     'Once removed,': '移除後，',
     'Who has access': '誰有存取權',
@@ -220,6 +286,25 @@ export default {
     'Type:': '類型：'
   },
   regexp: [
+    [
+      /^Role: (read|Read|triage|Triage|moderate|Moderate|write|Write|maintain|Maintain|admin|Admin)$/,
+      (_, role: string) => '角色：' + ROLES[role]
+    ],
+    [/^(\d[\d,]*) (.{1,100}) members?$/, '$2 的 $1 位成員'],
+    [/^(\d[\d,]*) seats? left$/, '剩餘 $1 個名額'],
+    [/^Invite (.{1,100}) to ([\w.-]+)$/, '邀請 $1 加入 $2'],
+    [/^(@?\/?[\w.:-]+(?:\/[\w.:-]+)?) \u2022 (\d[\d,]*) members?$/, '$1 • $2 位成員'],
+    [
+      /^(\/?[\w.:-]+(?:\/[\w.:-]+)?) has been granted (read|triage|moderate|write|maintain|admin) on the repository\.$/,
+      (_, name: string, role: string) => '已授予 ' + name + ' 此儲存庫的' + ROLES[role] + '權限。'
+    ],
+    [
+      /^(?:[\w-]+\s*)?\u2022\s*(Already has access to this repository|Invite outside collaborator)$/,
+      (match: string, state: string) =>
+        match.slice(0, match.indexOf('\u2022')).trimEnd() +
+        ' \u2022 ' +
+        (state.startsWith('Already') ? '已擁有此儲存庫的存取權' : '邀請外部協作者')
+    ],
     // 谁有访问权限：数量与文字可能被 <strong> 拆开（片段由 static 匹配）
     [
       /^(\d+) collaborators? ha(?:s|ve) access to this repository\. Only you can contribute to this repository\.$/,

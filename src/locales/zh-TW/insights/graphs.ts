@@ -92,6 +92,7 @@ export default {
     'over time': '趨勢'
   },
   regexp: [
+    [/^Status: (\d{3}) Message:$/, '狀態：$1 訊息：'],
     // 无障碍标题与页面标题
     [new RegExp(`^Insights: ${REPO}$`), '洞察：$1'],
     [new RegExp(`^Contributors to ${REPO}$`), '$1 的貢獻者'],

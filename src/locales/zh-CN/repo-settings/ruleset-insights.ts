@@ -120,6 +120,24 @@ export default {
     'View warning': '查看警告'
   },
   scoped: {
+    'Bypass Requests': '绕过请求',
+    'Filter bypass requests': '筛选绕过请求',
+    'Invalid value': '无效值',
+    'Evaluate status': '评估状态',
+    'Active rules': '活动规则',
+    'Evaluate rules': '评估规则',
+    'All rules': '所有规则',
+    'Repository ruleset bypass requests': '存储库规则集绕过请求',
+    'Users may submit bypass requests to perform actions with rule violations. Actors on the bypass list of a ruleset may approve and manage bypass requests from this page.':
+      '用户可以提交绕过请求，以执行违反规则的操作。规则集绕过列表中的参与者可以在此页面批准和管理绕过请求。',
+    'No bypass requests found': '未找到绕过请求',
+    'Try adjusting the filters to refine your search.': '请尝试调整筛选条件以缩小搜索范围。',
+    Requester: '请求者',
+    Approver: '批准者',
+    'Request status': '请求状态',
+    'Last hour': '最近一小时',
+    'Empty value for': '以下限定符的值为空',
+    Denied: '已拒绝',
     Bypass: '绕过',
     Pass: '通过',
     Fail: '失败',
@@ -157,6 +175,7 @@ export default {
     Failed: '失败'
   },
   regexp: [
+    [/^Filter contains (\d+) issues?:$/, '筛选条件包含 $1 个问题：'],
     // 详细信息对话框标题下的结果：2 rulesets passed and 1 ruleset failed
     [
       /^\d+\+? rulesets? (?:passed|failed|bypassed|skipped)(?:(?:, | and )\d+\+? rulesets? (?:passed|failed|bypassed|skipped)){0,3}$/,

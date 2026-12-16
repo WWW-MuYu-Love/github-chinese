@@ -51,7 +51,10 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['$29.50/active committer.', '每位活跃提交者 $29.50。'],
-      ['Free for public repositories and billed per 35-day active committer for private and internal repositories.', '公共存储库免费，专用和内部存储库按过去 35 天内的活跃提交者人数计费。'],
+      [
+        'Free for public repositories and billed per 35-day active committer for private and internal repositories.',
+        '公共存储库免费，专用和内部存储库按过去 35 天内的活跃提交者人数计费。'
+      ],
       ['with Pattern configurations under Additional Settings.', '，请使用“其他设置”下的“模式配置”。'],
       ['Enable GitHub Secret Protection features for this configuration.', '为此配置启用 GitHub 机密保护功能。'],
       ['Disable GitHub Secret Protection features for this configuration.', '为此配置禁用 GitHub 机密保护功能。'],
@@ -1996,6 +1999,12 @@ interface MergedCase {
 
 /** 合并自存储库设置的规则集正则（rulesets、ruleset-rules、ruleset-insights、ruleset-import），按合并顺序排列 */
 const MERGED_CASES: readonly MergedCase[] = [
+  { inputs: ['Enterprise team • @ops'], misses: ['Enterprise team •'] },
+  { inputs: ["Edit release-team's file patterns"], misses: ['Edit file patterns'] },
+  { inputs: ['Generic patterns, Custom patterns, Provider patterns'], misses: ['Generic patterns, Future patterns'] },
+  { inputs: ['Delete *.sensitive'], misses: ['Drop *.sensitive'] },
+  { inputs: ['删除包含项 All tags'], misses: ['Drop include of tags'] },
+  { inputs: ['Filter contains 37 issues:'], misses: ['Filter contains issues:'] },
   {
     inputs: ['6 branch rules', '6 branch rules • targeting 5 repositories', '2 push rules • targeting all pushes'],
     misses: ['Some branch rules', '6 branch rules targeting 1 branch']

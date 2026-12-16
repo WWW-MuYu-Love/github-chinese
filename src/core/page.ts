@@ -135,6 +135,7 @@ const REPO_SECTION: Readonly<Record<string, readonly PageKey[]>> = {
   generate: ['new'],
   import: ['new'],
   invitations: ['new'],
+  invite_member: ['repo-settings'],
   transfer: ['new'],
   codespaces: ['codespaces'],
   copilot: ['copilot'],
@@ -451,7 +452,7 @@ export function detectPages(url: UrlLike): PageKey[] {
     first === 'apps' &&
     second &&
     third === 'installations' &&
-    ((parts.length === 3) ||
+    (parts.length === 3 ||
       (parts.length === 4 && (parts[3] === 'new' || parts[3] === 'select_target')) ||
       (parts.length === 5 && parts[3] === 'new' && parts[4] === 'permissions'))
   ) {
@@ -468,6 +469,7 @@ export function detectPages(url: UrlLike): PageKey[] {
   const subpage = own(REPO_SUBPAGE, `${third}/${parts[4] ?? ''}`)
   const keys: PageKey[] = ['common', 'repository', ...(subpage ?? own(REPO_SECTION, third) ?? [])]
   if (third === 'community' && COMMUNITY_FILES.has(parts[3] ?? '')) keys.push('code')
+  if (third === 'settings' && parts[3] === 'license_policy') keys.push('license-policy')
   return withProjectPane(unique(keys), parts, url.search)
 }
 

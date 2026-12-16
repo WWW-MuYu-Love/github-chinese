@@ -282,6 +282,15 @@ export default {
     'Repository Dreaming requires a Copilot Pro, Pro+ or Max plan.': '存储库梦境需要 Copilot 专业版、专业增强版或 Max 计划。'
   },
   scoped: {
+    'Copilot review for default branch': '默认分支的 Copilot 审查',
+    'Rule to add': '要添加的规则',
+    "Copilot isn't enabled for this repository's organization, but these settings still apply to people who have access to Copilot code review.":
+      '此存储库所属的组织未启用 Copilot，但这些设置仍适用于有权使用 Copilot 代码审查的人员。',
+    'Inherit the GitHub default review effort level': '继承 GitHub 默认审查力度',
+    'Custom allowlist for Copilot in the cloud': 'Copilot 云端自定义允许列表',
+    'Add items to the allowlist to enable Copilot in the cloud to access specific domains, IP addresses, or URLs.':
+      '将项目添加到允许列表，以允许 Copilot 云端访问指定域名、IP 地址或 URL。',
+    'Contact an organization owner to manage this setting.': '请联系组织所有者管理此设置。',
     Adaptive: '自适应',
     // 「With」+ 链接「Copilot in the cloud」+「, developers can …」
     With: '借助',

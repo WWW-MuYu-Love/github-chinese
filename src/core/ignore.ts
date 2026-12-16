@@ -90,6 +90,10 @@ export const LABEL_NAME_SELECTORS: readonly string[] = [
   '[class*="labelRowDescription__"] a[aria-label]',
   // 标签选择器（议题与拉取请求侧栏、新建议题、批量操作、关注设置）中的标签名
   '[class*="labelNameText__"]',
+  '[role="option"][data-id^="LA_"] [data-component="ActionList.Item.Label"]',
+  // 讨论页的经典标签菜单及搜索建议。建议类型由引擎判断，作者与自定义类别保持原文。
+  '.label-select-menu-item .ActionListItem-label',
+  '#discussions-search-combobox-results [data-type="filter-item"] .ActionListItem-label',
   // 经典比较页 / 拉取请求侧栏的复选框标签菜单；只处理名称，保留提交给表单的原始值
   '.label-select-menu-item .js-label-name-html'
 ]
@@ -104,7 +108,9 @@ export const LABEL_DESCRIPTION_SELECTORS: readonly string[] = [
   'tool-tip[for^="label-"]',
   '[class*="labelDescriptionTooltip__"]',
   '[class*="labelLink__"] > .sr-only',
-  '[class*="labelRowDescriptionItemDescription__"]'
+  '[class*="labelRowDescriptionItemDescription__"]',
+  '.label-select-menu-item .ActionListItem-description',
+  '[role="option"][data-id^="LA_"] [data-component="ActionList.Description"]'
 ]
 
 /**
@@ -131,6 +137,7 @@ export const ISSUE_TYPE_NAME_SELECTORS: readonly string[] = [
   // 经典悬浮卡片（包括发行版等页面）：类型徽章紧随原生 State 组件，正文摘要仍按用户内容保护。
   '.js-hovercard-content .State[data-view-component] + span.d-inline-flex[data-view-component]',
   '[class*="issueTypeTokenContainer__"] [class*="prc-Token-TokenTextContainer-"]',
+  '[data-testid="issue-type-container"] [class*="prc-Token-TokenTextContainer-"]',
   '[class*="smallMetadataRow__"] > [class*="smallToken__"]',
   // 侧栏、创建弹窗与项目面板共用的类型选择器；不依赖会被翻译的 aria-label。
   '[role="option"][data-id^="IT_"] [data-component="ActionList.Item.Label"]',

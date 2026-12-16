@@ -4125,13 +4125,24 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 不命中时写回原文（写过译文、原文后来变了，或解析器在译文后追加了文字）。不记未翻译
    */
   function translateLabelText(node: Text): void {
+    // 讨论自动补全里的作者、类别可与默认标签或状态同名。只读取原生说明确定类型，不改查询值。
+    const discussionSuggestion = pages.includes('discussions')
+      ? node.parentElement?.closest('#discussions-search-combobox-results [data-type="filter-item"]')
+      : null
+    const suggestionKind = discussionSuggestion
+      ? /, autocomplete this (label|state)$/.exec(discussionSuggestion.getAttribute('aria-label') ?? '')?.[1]
+      : undefined
+    const stateTranslation =
+      suggestionKind === 'state'
+        ? matcher.contextual(records.peekText(node), pages).find(([selector]) => node.parentElement?.closest(selector))?.[1]
+        : undefined
     // 公告数据库使用 IssueLabel 渲染官方状态，普通仓库中的同名自定义标签仍只查默认标签表。
     const advisoryStatus =
       /^\/advisories(?:\/|$)/.test(host.location.pathname) &&
       Boolean(node.parentElement?.closest('.IssueLabel')) &&
       ['Unreviewed', 'withdrawn'].includes(normalizeText(records.peekText(node)))
     // 没有记录时只看当前文字，名称、说明、列表名都不命中就不取原文（取原文有副作用，见 sourceOf），也不判断区域种类
-    if (!records.hasText(node) && !advisoryStatus && !isLabelText(node.data)) return
+    if (!records.hasText(node) && !advisoryStatus && stateTranslation === undefined && !isLabelText(node.data)) return
     const part = labelPartOf(node)
     let source = sourceOf(node)
     if (source === CONTESTED) {
@@ -4140,7 +4151,13 @@ export function createTranslator(options: TranslatorOptions): Translator {
       if (!records.ownText(node)) return
       source = records.peekText(node)
     }
-    const translated = advisoryStatus && part === 'name' ? translate(source) : matcher.translateLabel(source, part)
+    const translated = discussionSuggestion
+      ? suggestionKind === 'label'
+        ? matcher.translateLabel(source, 'name')
+        : stateTranslation
+      : advisoryStatus && part === 'name'
+        ? translate(source)
+        : matcher.translateLabel(source, part)
     if (translated === undefined) restoreSource(node, source)
     else writeTranslation(node, source, translated)
   }
@@ -4544,6 +4561,17 @@ export function createTranslator(options: TranslatorOptions): Translator {
   function processAttributeChanges(changed: ReadonlyMap<Element, ReadonlySet<string>>, roots: ReadonlySet<Element>): void {
     for (const [element, names] of changed) {
       if (!element.isConnected) continue
+      // 讨论搜索复用建议节点时，标签与作者可同名；类型改变后先还原旧标签，再按新结构判断。
+      if (
+        pages.includes('discussions') &&
+        names.has('aria-label') &&
+        safeMatches(element, '#discussions-search-combobox-results [data-type="filter-item"]')
+      ) {
+        for (const label of element.querySelectorAll('.ActionListItem-label')) {
+          restoreIfWritten(label)
+          walkTree(label, 'translate')
+        }
+      }
       if (element.localName === 'clipboard-copy') translatePackageCopyControl(element)
       // 退出标记变化：元素因此进入忽略区域时还原其中的译文（离开忽略区域不补译）。
       // 元素在同一批里被移动、插入（自身或祖先是变动根节点）时同样要还原：遍历变动根节点时命中忽略规则只拒绝、不还原

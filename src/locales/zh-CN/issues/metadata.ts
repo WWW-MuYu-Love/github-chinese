@@ -198,6 +198,7 @@ export default {
     'Manage this item': '管理此条目'
   },
   scoped: {
+    'Group assignees': '分组受理人',
     // 分区标题与空状态
     Assignees: '受理人',
     Assignee: '受理人',

@@ -3,6 +3,7 @@ import categories from './discussions/categories'
 import compose from './discussions/compose'
 import list from './discussions/list'
 import viewer from './discussions/viewer'
+import search from './discussions/search'
 import { mergeDictionaries } from './helpers'
 
 /**
@@ -12,4 +13,4 @@ import { mergeDictionaries } from './helpers'
  * 自定义类别名所在元素由 categories 的 ignore 排除。
  * 正则按合并顺序匹配：list 中的评论数链接规则须排在通用计数规则之前（同一文件内已排好）。
  */
-export default mergeDictionaries(list, viewer, compose, categories) satisfies PageDictionary
+export default mergeDictionaries(list, viewer, compose, categories, search) satisfies PageDictionary

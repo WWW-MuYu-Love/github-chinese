@@ -199,6 +199,7 @@ export default {
     'Manage this item': '管理此項目'
   },
   scoped: {
+    'Group assignees': '分組負責人',
     // 分区标题与空状态
     Assignees: '負責人',
     Assignee: '負責人',

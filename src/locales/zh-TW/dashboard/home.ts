@@ -235,6 +235,9 @@ export default {
     'Member statuses': '成員狀態'
   },
   scoped: {
+    'Download GitHub Enterprise Server licenses with the REST API': '透過 REST API 下載 GitHub 企業伺服器授權',
+    'New IP ranges for GitHub Enterprise Importer': 'GitHub 企業匯入工具的新 IP 位址範圍',
+    'MCP Apps in the GitHub Copilot app': 'GitHub Copilot 應用程式中的 MCP 應用程式',
     'On-demand secret scanning expands to VS Code Chat': '隨選機密掃描擴展至 VS Code 聊天',
     'Secret scanning adds detectors for Datadog and Siemens': '機密掃描新增 Datadog 與 Siemens 偵測器',
     'Weekly scheduled AI scans for repositories': '為儲存庫安排每週定期 AI 掃描',

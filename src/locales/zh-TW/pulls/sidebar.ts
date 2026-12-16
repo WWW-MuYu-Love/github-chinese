@@ -118,6 +118,11 @@ export default {
     'Apply labels to this pull request': '為此拉取請求套用標籤'
   },
   scoped: {
+    'No labels were found': '找不到標籤',
+    'No assignees were found': '找不到負責人',
+    'Try searching for a different name for results.': '請嘗試搜尋其他名稱。',
+    'You are out of monthly free usage or have exceeded your budget for Codespaces. Increase your budget to continue using Codespaces.':
+      '你的程式碼空間每月免費用量已用完，或已超出預算。請增加預算以繼續使用程式碼空間。',
     // 分区标题与空状态（与议题侧栏同译）
     Reviewers: '審查者',
     'Select reviewers': '選取審查者',

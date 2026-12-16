@@ -118,6 +118,11 @@ export default {
     'Apply labels to this pull request': '为此拉取请求应用标签'
   },
   scoped: {
+    'No labels were found': '未找到标签',
+    'No assignees were found': '未找到受理人',
+    'Try searching for a different name for results.': '请尝试搜索其他名称。',
+    'You are out of monthly free usage or have exceeded your budget for Codespaces. Increase your budget to continue using Codespaces.':
+      '你的代码空间每月免费用量已用完，或已超出预算。请增加预算以继续使用代码空间。',
     // 分区标题与空状态（与议题侧栏同译）
     Reviewers: '审查者',
     'Select reviewers': '选择审查者',

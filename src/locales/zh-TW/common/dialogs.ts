@@ -99,6 +99,13 @@ function hintParens(hint: string): string | undefined {
 /** 用户状态、功能预览、外观（对比度）、键盘快捷方式对话框、sudo 确认；Never / Today 等通用时间词归 common-ui */
 export default {
   static: {
+    'Pull Request Artifacts': '拉取請求附件',
+    'Pull requests now have an Artifacts tab, a dedicated place for people, apps, and agents to attach analysis, demos, and other kinds of interactive evidence about a change.':
+      '拉取請求現在有了附件分頁，讓使用者、應用程式和代理程式附上分析、示範及其他互動資料，協助審查者瞭解變更。',
+    'Artifacts are Markdown or HTML attachments that live on a pull request. Use them to share walkthrough videos, before and after screenshots, architecture diagrams, analysis of test failures, and other evidence helping reviewers understand a change. Each artifact can be tied to a specific commit, so reviewers know exactly which version of the PR it describes.':
+      '附件是附加在拉取請求上的 Markdown 或 HTML 檔案。你可以分享操作示範影片、變更前後的螢幕擷取畫面、架構圖、測試失敗分析等資料，協助審查者瞭解變更。每個附件都可以連結至特定提交，讓審查者清楚知道它對應拉取請求的哪個版本。',
+    'People, CI workflows, and agents can publish artifacts. It’s a platform for creating what works for your team, with room for new kinds of interactive artifacts we haven’t imagined yet.':
+      '使用者、CI 工作流程和代理程式都可以發佈附件。你可以依團隊需求建立附件，也能探索我們尚未想到的互動附件形式。',
     // Copilot 停靠聊天面板可在任意页面打开。
     'Upgrade plan': '升級方案',
     // 用户状态对话框。必填提示由链接拆成：Either an + Emoji + or a + Status + is required.

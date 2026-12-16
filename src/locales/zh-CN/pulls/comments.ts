@@ -147,6 +147,14 @@ export default {
     'Select an artifact from the sidebar': '从侧栏中选择一个附件'
   },
   scoped: {
+    'Artifacts shared with this pull request will be available in this section.': '此处将显示与此拉取请求共享的附件。',
+    'Learn how to create your first artifact': '了解如何创建首个附件',
+    'Add context to your code review': '为代码审查提供上下文',
+    'Reports, diagrams, and other supporting material help reviewers understand your changes.':
+      '报告、图表等辅助材料有助于审查者理解你的更改。',
+    'Publish an artifact to this pull request from your tools or workflows to see it here.':
+      '通过工具或工作流向此拉取请求发布附件，即可在此查看。',
+    'Learn more about artifacts': '详细了解附件',
     'No comments yet': '暂无评论',
     'Newest first': '最新优先',
     'Oldest first': '最早优先',

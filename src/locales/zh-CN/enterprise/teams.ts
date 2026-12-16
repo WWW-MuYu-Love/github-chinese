@@ -32,6 +32,16 @@ export default {
     'You can assign multiple enterprise roles to your team.': '你可以为团队分配多个企业角色。',
     "This action cannot be undone and will remove this team's configuration, including its membership list and permission settings. This operation may take time depending on the number of users, organizations, and roles associated.":
       '此操作无法撤销，且会移除此团队的配置，包括成员列表和权限设置。所需时间取决于关联的用户、组织和角色数量。',
+    'Edit team': '编辑团队',
+    'Team picture': '团队头像',
+    "You're about to delete": '你即将删除',
+    'You’re about to delete': '你即将删除',
+    'Please type': '请输入',
+    'to confirm': '以确认',
+    'This operation may take time depending on the number of users, organizations, and roles associated.':
+      '此操作可能需要一些时间，具体取决于关联的用户、组织和角色数量。',
+    "This action cannot be undone and will remove this team's configuration, including its membership list and permission settings. Any access grants through the team will also be removed.":
+      '此操作无法撤销，将移除此团队的配置，包括成员列表和权限设置。通过此团队授予的所有访问权限也将被撤销。',
     'Update team': '更新团队',
     'Team organizations': '团队组织',
     'Team roles': '团队角色',
@@ -39,10 +49,21 @@ export default {
     'Edit enterprise team': '编辑企业团队',
     'New enterprise team': '新建企业团队'
   },
+  mergeText: [
+    '.blankslate-heading, .blankslate-description, .blankslate > :is(h2, h3, p)',
+    '[data-component="Blankslate.Heading"], [data-component="Blankslate.Description"], [class*="Blankslate-Heading"], [class*="Blankslate-Description"]'
+  ],
   regexp: [
+    [/^(\d[\d,]*) enterprise teams?$/, '$1 个企业团队'],
+    [/^You['’]re about to delete (\d[\d,]*) enterprise teams?$/, '你即将删除 $1 个企业团队'],
+    [/^Please type (.+?) to confirm$/, '请输入 $1 以确认'],
     [/^Select no more than (\d[\d,]*) members? per operation\.$/, '每次操作最多选择 $1 位成员。'],
     [/^You['’]re about to remove (.+?) from the (.+?) team\.$/, '你即将从 $2 团队中移除 $1。']
   ],
-  inline: [[/^You['’]re about to remove\{\}from the\{\}team\.$/, '你即将取消 {} 在 {} 团队中的成员资格。']],
+  inline: [
+    [/^You['’]re about to delete\{#\}enterprise teams?$/, '你即将删除 {#} 个企业团队'],
+    ['Please type {} to confirm', '请输入 {} 以确认'],
+    [/^You['’]re about to remove\{\}from the\{\}team\.$/, '你即将取消 {} 在 {} 团队中的成员资格。']
+  ],
   contextual: [['dialog, [role="dialog"]', { "You're about to remove": '你即将取消', 'from the': '在', 'team.': '团队中的成员资格。' }]]
 } satisfies PageDictionary

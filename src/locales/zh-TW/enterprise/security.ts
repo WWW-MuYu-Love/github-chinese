@@ -4,6 +4,36 @@ import type { PageDictionary } from '../../../core/types'
 const dismissalReasons =
   '無暇修正 (no-bandwidth)、風險可容忍 (tolerable-risk)、不準確 (inaccurate)、未使用 (not-used)、已修正 (fixed)、已自動解除 (auto-dismissed)'
 
+export const epssHints = {
+  'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n.n, where n is a number from 0.0 to 1.0 (New)':
+    'CVE 遭利用的可能性。輸入 n、>n、<n、>=n、<=n 或範圍 n.n，其中 n 為 0.0 到 1.0 之間的數字（新增）',
+  'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n..n, where n is a number from 0.0 to 1.0 (New)':
+    'CVE 遭利用的可能性。輸入 n、>n、<n、>=n、<=n 或範圍 n..n，其中 n 為 0.0 到 1.0 之間的數字（新增）'
+}
+
+export const alertFilterDescriptions: Readonly<Record<string, string>> = {
+  ...epssHints,
+  'fix-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed': '已開始修正 (fix-started)、' + dismissalReasons,
+  'fx-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed': '已開始修正 (fx-started)、' + dismissalReasons,
+  'critical, high, moderate, low': '重大 (critical)、高 (high)、中 (moderate)、低 (low)',
+  'package-name': '套件名稱',
+  'ecosystem-name': '生態系統名稱',
+  'most-important, newest, oldest, severity, manifest-path, package-name, epss-percentage':
+    '最重要 (most-important)、最新 (newest)、最早 (oldest)、嚴重性 (severity)、資訊清單路徑 (manifest-path)、套件名稱 (package-name)、EPSS 百分比 (epss-percentage)',
+  'open, closed': '未解決 (open)、已關閉 (closed)',
+  'patch, deployment': '修補程式 (patch)、部署 (deployment)',
+  'runtime, development': '執行階段 (runtime)、開發 (development)',
+  'direct, transitive': '直接相依 (direct)、間接相依 (transitive)',
+  'team-name': '團隊名稱',
+  'topic-name': '主題名稱',
+  'open_source, innersource': '開放原始碼 (open_source)、內部開源 (innersource)',
+  'org-name': '組織名稱',
+  'repo-name': '儲存庫名稱',
+  'artifact-registry-url': '成品登錄庫網址',
+  'artifact-registry': '成品登錄庫',
+  'runtime-risk': '執行階段風險'
+}
+
 /** 企业安全概览、扫描指标、覆盖范围和风险。 */
 export default {
   scoped: {
@@ -145,33 +175,7 @@ export default {
     [
       ':is([role="listbox"] [role="option"], [data-target="query-builder.resultsList"] [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]) ' +
         ':is([data-component="ActionList.Description"], [data-component="ActionList.Item.Description"], .QueryBuilder-ListItem-trailing, .ActionListItem-description, [class*="description__"])',
-      {
-        'fix-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed':
-          '已開始修正 (fix-started)、' + dismissalReasons,
-        'fx-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed':
-          '已開始修正 (fx-started)、' + dismissalReasons,
-        'critical, high, moderate, low': '嚴重性：重大 (critical)、高 (high)、中 (moderate)、低 (low)',
-        'package-name': '套件名稱',
-        'ecosystem-name': '生態系統名稱',
-        'most-important, newest, oldest, severity, manifest-path, package-name, epss-percentage':
-          '最重要 (most-important)、最新 (newest)、最早 (oldest)、嚴重性 (severity)、資訊清單路徑 (manifest-path)、套件名稱 (package-name)、EPSS 百分比 (epss-percentage)',
-        'open, closed': '未解決 (open)、已關閉 (closed)',
-        'patch, deployment': '修補程式 (patch)、部署 (deployment)',
-        'runtime, development': '執行階段 (runtime)、開發 (development)',
-        'direct, transitive': '直接相依 (direct)、間接相依 (transitive)',
-        'team-name': '團隊名稱',
-        'topic-name': '主題名稱',
-        'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n.n, where n is a number from 0.0 to 1.0 (New)':
-          'CVE 遭利用的可能性。輸入 n、>n、<n、>=n、<=n 或範圍 n.n，其中 n 為 0.0 到 1.0 之間的數字（新增）',
-        'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n..n, where n is a number from 0.0 to 1.0 (New)':
-          'CVE 遭利用的可能性。輸入 n、>n、<n、>=n、<=n 或範圍 n..n，其中 n 為 0.0 到 1.0 之間的數字（新增）',
-        'open_source, innersource': '開放原始碼 (open_source)、內部開源 (innersource)',
-        'org-name': '組織名稱',
-        'repo-name': '儲存庫名稱',
-        'artifact-registry-url': '成品登錄庫網址',
-        'artifact-registry': '成品登錄庫',
-        'runtime-risk': '執行階段風險'
-      }
+      alertFilterDescriptions
     ],
     [
       'th, [role="columnheader"], [role="grid"], [class*="DayOfWeek"], [class*="Weekday"]',

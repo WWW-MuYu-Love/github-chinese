@@ -15,6 +15,13 @@ export default {
     'Failed to create IP allow list entry.': '無法建立 IP 允許清單項目。',
     '/ New IP allow list entry': '/ 新增 IP 允許清單項目',
     'New IP allow list entry': '新增 IP 允許清單項目',
+    'IP address': 'IP 位址',
+    'Allow list value must be a valid IP address or range of addresses in CIDR notation':
+      '允許清單的值必須是有效的 IP 位址或以 CIDR 表示的位址範圍',
+    'IP allow list configuration for installed GitHub Apps enabled.': '已為安裝的 GitHub 應用程式啟用 IP 允許清單設定。',
+    'Enabling an IP allow list would prevent you from accessing the account from your current IP address.':
+      '啟用 IP 允許清單後，你將無法從目前的 IP 位址存取此帳號。',
+    'is permitted by the following IP allow list entries:': '已獲下列 IP 允許清單項目許可：',
     'Allow list value': '允許清單的值',
     "Allow list value can't be blank": '允許清單的值不得空白',
     'An IP address or range of addresses in CIDR notation': 'IP 位址或以 CIDR 表示的位址範圍',
@@ -50,6 +57,10 @@ export default {
     'Organizations that have restricted email notifications to eligible domain emails.': '僅將電子郵件通知寄到合格網域電子郵件地址的組織。',
     'Organizations that have not restricted email notifications to eligible domain emails.':
       '未將電子郵件通知限制在合格網域電子郵件地址的組織。',
+    'Users will be required to set up two-factor authentication using a secure method in order to access organizations.':
+      '使用者必須使用安全的方式設定雙重驗證，才能存取組織。',
+    'Two-factor authentication must be enabled on your personal account to modify it for the enterprise account.':
+      '必須先為個人帳號啟用雙重驗證，才能修改企業帳號的雙重驗證設定。',
     'Enabling two-factor authentication adds another level of security for your enterprise and organizations.':
       '啟用雙重驗證可為企業和組織多提供一層安全防護。',
     'Learn more about enforcing policies for security settings': '進一步瞭解如何強制執行安全性設定政策',
@@ -70,6 +81,16 @@ export default {
     Configured: '已設定',
     'Organizations with SAML single sign-on configured but not enforced.': '已設定但未強制使用 SAML 單一登入的組織。',
     'Organizations with SAML single sign-on unconfigured.': '未設定 SAML 單一登入的組織。',
+    'New SSH certificate authority': '新增 SSH 憑證授權單位',
+    '/ Add new': '/ 新增',
+    'Add CA': '新增憑證授權單位',
+    '添加 CA': '新增憑證授權單位',
+    '新增 CA': '新增憑證授權單位',
+    'New CA': '新增憑證授權單位',
+    "Begins with 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'sk-ecdsa-sha2-nistp256@openssh.com', 'ssh-ed25519', or 'sk-ssh-ed25519@openssh.com'":
+      '以「ssh-rsa」、「ecdsa-sha2-nistp256」、「ecdsa-sha2-nistp384」、「ecdsa-sha2-nistp521」、「sk-ecdsa-sha2-nistp256@openssh.com」、「ssh-ed25519」或「sk-ssh-ed25519@openssh.com」開頭',
+    "Openssh public key can't be blank and Openssh public key is invalid": 'OpenSSH 公開金鑰不可空白，且必須是有效的公開金鑰',
+    'Openssh public key is invalid': 'OpenSSH 公開金鑰無效',
     'New certificate authority': '新增憑證授權單位',
     'There are no SSH certificate authorities associated with this enterprise.': '沒有與此企業關聯的 SSH 憑證授權單位。',
     'An IP allow list lets your enterprise limit access based on the IP address a person is accessing from.':
@@ -112,6 +133,11 @@ export default {
   },
   inline: [
     [
+      'Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in {}?',
+      '確定要強制 {} 中的所有組織啟用雙重驗證，並且只允許使用安全的驗證方式嗎？'
+    ],
+    ['{} is permitted by the following IP allow list entries:', '{} 已獲下列 IP 允許清單項目許可：'],
+    [
       'Email notifications will be restricted to only verified or approved domain emails in this enterprise. The following members will not receive {} email notifications unless they add an email address from an eligible domain.',
       '此企業只會將通知寄到已驗證或已核准網域的電子郵件地址。下列成員必須新增合格網域的電子郵件地址，才能收到 {} 的電子郵件通知。'
     ],
@@ -125,6 +151,11 @@ export default {
     ]
   ],
   regexp: [
+    [
+      /^Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in (.+?)\?$/,
+      '確定要強制 $1 中的所有組織啟用雙重驗證，並且只允許使用安全的驗證方式嗎？'
+    ],
+    [/^([\da-fA-F:.]+) is permitted by the following IP allow list entries:$/, '$1 已獲下列 IP 允許清單項目許可：'],
     [/^Please note that the code will expire in (\d[\d,]*) days?\.$/, '請注意，驗證碼將於 $1 天後到期。'],
     [/^Confirm approval of ([\w-]+(?:\.[\w-]+)+)$/, '確認核准網域 $1'],
     [/^Are you sure you want to approve the domain ([\w-]+(?:\.[\w-]+)+)\?$/, '確定要核准網域 $1 嗎？'],

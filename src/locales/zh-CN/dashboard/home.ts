@@ -234,6 +234,8 @@ export default {
     'Member statuses': '成员状态'
   },
   scoped: {
+    'Package firewall now supports Python packages': '软件包防火墙现已支持 Python 软件包',
+    'npm to end direct publishing with bypass-2FA tokens': 'npm 将停止支持使用 bypass-2FA 令牌直接发布',
     // 组织仪表板的所有者提示
     'You’re an owner of the': '你是以下组织的所有者',
     'Here are some quick tips for an organization owner:': '以下是给组织所有者的一些快速提示：',

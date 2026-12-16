@@ -1,4 +1,5 @@
 import type { PageDictionary } from '../../core/types'
+import { alertFilterDescriptions, epssHints } from './enterprise/security'
 
 const groupLabels = {
   'code scanning alerts': '代码扫描警报',
@@ -12,8 +13,55 @@ const groupLabels = {
   'secret scanning': '机密扫描'
 }
 
+// 自动补全的限定符与说明分开匹配，避免把同名的软件包、团队或仓库当成提示。
+const qualifierLabels: Readonly<Record<string, string>> = {
+  'resolution:': '解决方式：',
+  'severity:': '严重性：',
+  'package:': '软件包：',
+  'ecosystem:': '生态系统：',
+  'has:': '包含：',
+  'scope:': '依赖项范围：',
+  'relationship:': '依赖关系：',
+  'assignee:': '受理人：',
+  'epss_percentage:': 'EPSS 百分比：',
+  'vulnerability_scope:': '漏洞范围：',
+  'org:': '组织：',
+  'artifact-registry-url:': '构件注册表网址：',
+  'artifact-registry:': '构件注册表：',
+  'runtime-risk:': '运行时风险：',
+  'repo:': '存储库：',
+  'team:': '团队：',
+  'topic:': '主题：',
+  'sort:': '排序：'
+}
+const legacySuggestion = ':is(.js-navigation-item, [role="option"])[data-value$=":"]'
+const alertQualifiers: Readonly<Record<string, string>> = { ...qualifierLabels, 'is:': '状态：' }
+
 export default {
+  // 比较符可能将 EPSS 说明分成多个相邻文本节点，整句匹配时也要能查到。
+  scoped: epssHints,
+  attributeRules: [
+    [
+      legacySuggestion,
+      'aria-label',
+      /^([a-z_-]+:)(?: (.+))?$/,
+      (_, key, description) => {
+        if (!Object.hasOwn(alertQualifiers, key)) return undefined
+        if (!description) return alertQualifiers[key]
+        return Object.hasOwn(alertFilterDescriptions, description)
+          ? alertQualifiers[key]! + alertFilterDescriptions[description]!
+          : undefined
+      }
+    ]
+  ],
   contextual: [
+    [legacySuggestion + ', .js-navigation-item:has(.autocomplete-text-qualifier)', alertQualifiers],
+    [
+      ':is([role="option"], .js-navigation-item, [data-value]) .autocomplete-text-qualifier, ' +
+        legacySuggestion +
+        ' > .text-bold + .color-fg-muted',
+      alertFilterDescriptions
+    ],
     [
       'h1, h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"], .QueryBuilder-sectionTitle, .ActionList-sectionDivider-title, [class*="ActionList-GroupHeading"]',
       groupLabels
@@ -23,6 +71,7 @@ export default {
       ':is([role="listbox"], [data-target="query-builder.resultsList"]) [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]',
       {
         ...groupLabels,
+        ...qualifierLabels,
         true: '是',
         'Show Archived Repos': '显示已存档的存储库',
         'archived:': '存档状态：',
@@ -43,7 +92,6 @@ export default {
         'Include by repository visibility': '按存储库可见性包含',
         '-is:': '排除可见性：',
         'Exclude by repository visibility': '按存储库可见性排除',
-        'repo:': '存储库：',
         'Include by repository name': '按存储库名称包含',
         '-repo:': '排除存储库：',
         'Exclude by repository name': '按存储库名称排除',
@@ -55,12 +103,9 @@ export default {
         'Filter by secret scanning alerts enablement': '按机密扫描警报的启用状态筛选',
         'secret-scanning-push-protection:': '机密扫描推送保护：',
         'Filter by secret scanning push protection enablement': '按机密扫描推送保护的启用状态筛选',
-        'sort:': '排序：',
-        'team:': '团队：',
         'Include by team name': '按团队名称包含',
         '-team:': '排除团队：',
         'Exclude by team name': '按团队名称排除',
-        'topic:': '主题：',
         'Include by repository topic': '按存储库主题包含',
         '-topic:': '排除主题：',
         'Exclude by repository topic': '按存储库主题排除',

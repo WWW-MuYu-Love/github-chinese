@@ -1,4 +1,5 @@
 import type { PageDictionary } from '../../core/types'
+import { alertFilterDescriptions, epssHints } from './enterprise/security'
 
 const groupLabels = {
   'code scanning alerts': '程式碼掃描警示',
@@ -12,8 +13,55 @@ const groupLabels = {
   'secret scanning': '機密掃描'
 }
 
+// 自动补全的限定符与说明分开匹配，避免把同名的软件包、团队或仓库当成提示。
+const qualifierLabels: Readonly<Record<string, string>> = {
+  'resolution:': '解決方式：',
+  'severity:': '嚴重性：',
+  'package:': '套件：',
+  'ecosystem:': '生態系統：',
+  'has:': '包含：',
+  'scope:': '相依性範圍：',
+  'relationship:': '相依關係：',
+  'assignee:': '負責人：',
+  'epss_percentage:': 'EPSS 百分比：',
+  'vulnerability_scope:': '弱點範圍：',
+  'org:': '組織：',
+  'artifact-registry-url:': '成品登錄庫網址：',
+  'artifact-registry:': '成品登錄庫：',
+  'runtime-risk:': '執行階段風險：',
+  'repo:': '儲存庫：',
+  'team:': '團隊：',
+  'topic:': '主題：',
+  'sort:': '排序：'
+}
+const legacySuggestion = ':is(.js-navigation-item, [role="option"])[data-value$=":"]'
+const alertQualifiers: Readonly<Record<string, string>> = { ...qualifierLabels, 'is:': '狀態：' }
+
 export default {
+  // 比较符可能将 EPSS 说明分成多个相邻文本节点，整句匹配时也要能查到。
+  scoped: epssHints,
+  attributeRules: [
+    [
+      legacySuggestion,
+      'aria-label',
+      /^([a-z_-]+:)(?: (.+))?$/,
+      (_, key, description) => {
+        if (!Object.hasOwn(alertQualifiers, key)) return undefined
+        if (!description) return alertQualifiers[key]
+        return Object.hasOwn(alertFilterDescriptions, description)
+          ? alertQualifiers[key]! + alertFilterDescriptions[description]!
+          : undefined
+      }
+    ]
+  ],
   contextual: [
+    [legacySuggestion + ', .js-navigation-item:has(.autocomplete-text-qualifier)', alertQualifiers],
+    [
+      ':is([role="option"], .js-navigation-item, [data-value]) .autocomplete-text-qualifier, ' +
+        legacySuggestion +
+        ' > .text-bold + .color-fg-muted',
+      alertFilterDescriptions
+    ],
     [
       'h1, h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"], .QueryBuilder-sectionTitle, .ActionList-sectionDivider-title, [class*="ActionList-GroupHeading"]',
       groupLabels
@@ -23,6 +71,7 @@ export default {
       ':is([role="listbox"], [data-target="query-builder.resultsList"]) [role="option"], [data-telemetry-action="shared.filter.select_suggestion"]',
       {
         ...groupLabels,
+        ...qualifierLabels,
         true: '是',
         'Show Archived Repos': '顯示已封存的儲存庫',
         'archived:': '封存狀態：',
@@ -43,7 +92,6 @@ export default {
         'Include by repository visibility': '依儲存庫可見度納入',
         '-is:': '排除可見度：',
         'Exclude by repository visibility': '依儲存庫可見度排除',
-        'repo:': '儲存庫：',
         'Include by repository name': '依儲存庫名稱納入',
         '-repo:': '排除儲存庫：',
         'Exclude by repository name': '依儲存庫名稱排除',
@@ -55,12 +103,9 @@ export default {
         'Filter by secret scanning alerts enablement': '依機密掃描警示的啟用狀態篩選',
         'secret-scanning-push-protection:': '機密掃描推送保護：',
         'Filter by secret scanning push protection enablement': '依機密掃描推送保護的啟用狀態篩選',
-        'sort:': '排序：',
-        'team:': '團隊：',
         'Include by team name': '依團隊名稱納入',
         '-team:': '排除團隊：',
         'Exclude by team name': '依團隊名稱排除',
-        'topic:': '主題：',
         'Include by repository topic': '依儲存庫主題納入',
         '-topic:': '排除主題：',
         'Exclude by repository topic': '依儲存庫主題排除',

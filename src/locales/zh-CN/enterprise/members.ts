@@ -7,6 +7,7 @@ export default {
     'less than a minute ago': '不到 1 分钟前',
     'This will be your organization name on https://github.com/': '这将是你在 https://github.com/ 上的组织名称',
     'Pending organizations': '待处理的组织',
+    'Pending Organizations': '待处理的组织',
     'Invite sent': '已发送邀请',
     'An organization administrator must accept the invitation.': '必须由组织管理员接受邀请。',
     'No invitations': '没有邀请',
@@ -131,6 +132,8 @@ export default {
     [/^(\d[\d,]*) owners? in (.+)$/, '企业 $2：$1 位所有者'],
     [/^(\d[\d,]*) billing managers? in (.+)$/, '企业 $2：$1 位计费管理员'],
     [/^(\d[\d,]*) administrators? with membership in ([\w.-]+) in (.+)$/, '企业 $3 中有 $1 位管理员是 $2 的成员'],
+    [/^(\d[\d,]*) owners? with membership in ([\w.-]+) in (.+)$/, '企业 $3 中有 $1 位所有者是 $2 的成员'],
+    [/^(\d[\d,]*) billing managers? with membership in ([\w.-]+) in (.+)$/, '企业 $3 中有 $1 位计费管理员是 $2 的成员'],
     [/^There aren[’']t any administrators in this enterprise matching ['‘](.+)['’]\.$/, '此企业中没有符合“$1”的管理员。'],
     [/^There aren[’']t any members in this enterprise matching ['‘](.+)['’]\.$/, '此企业中没有符合“$1”的成员。'],
     [
@@ -165,6 +168,10 @@ export default {
     ]
   ],
   inline: [
+    [/^\{#\}owners? with membership in ([\w.-]+) in (.+)$/, '{#} 位所有者是 $1 的成员，所属企业为 $2'],
+    [/^\{#\}billing managers? with membership in ([\w.-]+) in (.+)$/, '{#} 位计费管理员是 $1 的成员，所属企业为 $2'],
+    [/^\{#\}owners? with membership in\{\}in\{\}$/, '{#} 位所有者是 {} 的成员，所属企业为 {}'],
+    [/^\{#\}billing managers? with membership in\{\}in\{\}$/, '{#} 位计费管理员是 {} 的成员，所属企业为 {}'],
     [
       /^You['’]ve invited\{\}organization to join\{\}! The organization['’]s administrators will be receiving an email shortly\. You can check the pending tab to manage the invitation\.$/,
       '你已邀请组织 {} 加入 {}！组织管理员很快就会收到电子邮件。你可以在“待处理”选项卡中管理此邀请。'

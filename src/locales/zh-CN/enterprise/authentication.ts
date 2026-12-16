@@ -15,6 +15,13 @@ export default {
     'Failed to create IP allow list entry.': '创建 IP 允许列表条目失败。',
     '/ New IP allow list entry': '/ 新建 IP 允许列表条目',
     'New IP allow list entry': '新建 IP 允许列表条目',
+    'IP address': 'IP 地址',
+    'Allow list value must be a valid IP address or range of addresses in CIDR notation':
+      '允许列表值必须是有效的 IP 地址或以 CIDR 表示的地址范围',
+    'IP allow list configuration for installed GitHub Apps enabled.': '已为安装的 GitHub 应用启用 IP 允许列表配置。',
+    'Enabling an IP allow list would prevent you from accessing the account from your current IP address.':
+      '启用 IP 允许列表后，你将无法从当前 IP 地址访问此帐户。',
+    'is permitted by the following IP allow list entries:': '已获以下 IP 允许列表条目许可：',
     'Allow list value': '允许列表值',
     "Allow list value can't be blank": '允许列表值不能为空',
     'An IP address or range of addresses in CIDR notation': 'IP 地址或用 CIDR 表示的地址范围',
@@ -49,6 +56,10 @@ export default {
       '下方显示各组织的当前设置。启用企业通知限制后，企业设置将覆盖以下设置。',
     'Organizations that have restricted email notifications to eligible domain emails.': '仅向合格域名邮箱发送邮件通知的组织。',
     'Organizations that have not restricted email notifications to eligible domain emails.': '未将邮件通知限制在合格域名邮箱内的组织。',
+    'Users will be required to set up two-factor authentication using a secure method in order to access organizations.':
+      '用户必须使用安全的方式设置双因素身份验证，才能访问组织。',
+    'Two-factor authentication must be enabled on your personal account to modify it for the enterprise account.':
+      '必须先为个人帐户启用双因素身份验证，才能修改企业帐户的双因素身份验证设置。',
     'Enabling two-factor authentication adds another level of security for your enterprise and organizations.':
       '启用双因素身份验证可为企业和组织增加一层安全保障。',
     'Learn more about enforcing policies for security settings': '详细了解如何强制执行安全设置策略',
@@ -70,6 +81,16 @@ export default {
     Configured: '已配置',
     'Organizations with SAML single sign-on configured but not enforced.': '已配置但未强制使用 SAML 单一登录的组织。',
     'Organizations with SAML single sign-on unconfigured.': '未配置 SAML 单一登录的组织。',
+    'New SSH certificate authority': '新建 SSH 证书颁发机构',
+    '/ Add new': '/ 新增',
+    'Add CA': '添加证书颁发机构',
+    '添加 CA': '添加证书颁发机构',
+    '新增 CA': '添加证书颁发机构',
+    'New CA': '新建证书颁发机构',
+    "Begins with 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'sk-ecdsa-sha2-nistp256@openssh.com', 'ssh-ed25519', or 'sk-ssh-ed25519@openssh.com'":
+      "以 'ssh-rsa'、'ecdsa-sha2-nistp256'、'ecdsa-sha2-nistp384'、'ecdsa-sha2-nistp521'、'sk-ecdsa-sha2-nistp256@openssh.com'、'ssh-ed25519' 或 'sk-ssh-ed25519@openssh.com' 开头",
+    "Openssh public key can't be blank and Openssh public key is invalid": 'OpenSSH 公钥不能为空，且必须是有效的公钥',
+    'Openssh public key is invalid': 'OpenSSH 公钥无效',
     'New certificate authority': '新建证书颁发机构',
     'There are no SSH certificate authorities associated with this enterprise.': '没有与此企业关联的 SSH 证书颁发机构。',
     'An IP allow list lets your enterprise limit access based on the IP address a person is accessing from.':
@@ -111,6 +132,11 @@ export default {
   },
   inline: [
     [
+      'Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in {}?',
+      '确定要强制 {} 中的所有组织启用双因素身份验证，并且只允许使用安全的验证方式吗？'
+    ],
+    ['{} is permitted by the following IP allow list entries:', '{} 已获以下 IP 允许列表条目许可：'],
+    [
       'Email notifications will be restricted to only verified or approved domain emails in this enterprise. The following members will not receive {} email notifications unless they add an email address from an eligible domain.',
       '此企业只会向已验证或已批准域名下的邮箱发送通知。以下成员必须添加合格域名下的电子邮件地址，才能收到 {} 的邮件通知。'
     ],
@@ -124,6 +150,11 @@ export default {
     ]
   ],
   regexp: [
+    [
+      /^Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in (.+?)\?$/,
+      '确定要强制 $1 中的所有组织启用双因素身份验证，并且只允许使用安全的验证方式吗？'
+    ],
+    [/^([\da-fA-F:.]+) is permitted by the following IP allow list entries:$/, '$1 已获以下 IP 允许列表条目许可：'],
     [/^Please note that the code will expire in (\d[\d,]*) days?\.$/, '请注意，验证码将在 $1 天后过期。'],
     [/^Confirm approval of ([\w-]+(?:\.[\w-]+)+)$/, '确认批准域名 $1'],
     [/^Are you sure you want to approve the domain ([\w-]+(?:\.[\w-]+)+)\?$/, '确定要批准域名 $1 吗？'],

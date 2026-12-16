@@ -32,6 +32,7 @@ const events = [
   ['pull_request', '拉取请求', '拉取請求'],
   ['pull_request_review', '拉取请求审查', '拉取請求審查'],
   ['pull_request_review_comment', '拉取请求审查评论', '拉取請求審查留言'],
+  ['push', '推送', '推送'],
   ['registry_package', '注册表软件包', '登錄庫套件'],
   ['release', '发行版', '發行版本'],
   ['repository_dispatch', '存储库调度', '儲存庫分派'],
@@ -161,6 +162,40 @@ describe.each([
     t.stop()
     expect($('#event-workflow_run').textContent).toBe('workflow_run')
     expect($('[data-id="workflow_run"]').textContent).toBe('workflow_run')
+  })
+
+  it('企业新建策略兼容无事件标识、数字标识和嵌套选项，只改内置显示文字', () => {
+    const html =
+      '<h3 data-component="ActionList.GroupHeading">Automation</h3><div data-testid="item-picker-root" role="listbox">' +
+      events
+        .map(
+          ([key], i) =>
+            '<div role="option"' + (i % 2 ? ' data-id="' + i + '"' : '') + '><span class="ActionListItem-label">' + key + '</span></div>'
+        )
+        .join('') +
+      '<div role="option" data-id="actor-8">workflow_run</div><div role="option"><code>future_event</code></div></div>' +
+      '<div data-testid="event-picker"><div role="menuitemcheckbox"><code>check_run</code></div></div>' +
+      '<label><input type="checkbox" name="rule[allowed_events][]" value="deployment"><span><span data-filterable-item-text="">deployment</span></span></label>' +
+      '<select name="allowed_events[]"><option value="schedule">schedule</option><option>label</option></select>' +
+      '<div data-testid="allowed-events"><div role="option"><code translate="no">workflow_run</code><pre><code>check_run</code></pre></div></div>' +
+      '<p>Automation</p><code id="other">workflow_run</code>'
+    const t = start(html, '/enterprises/octo/settings/policies/actions/new?target=actions&enforcement=disabled')
+    expect($('h3').textContent).toBe(locale.column === 1 ? '自动化' : '自動化')
+    expect([...document.querySelectorAll('.ActionListItem-label')].map(item => item.textContent)).toEqual(eventIds.map(expected))
+    expect($('[data-id="actor-8"]').textContent).toBe('workflow_run')
+    expect($('[role="listbox"] code').textContent).toBe('future_event')
+    expect($('[role="menuitemcheckbox"] code').textContent).toBe(expected('check_run'))
+    expect($('[data-filterable-item-text]').textContent).toBe(expected('deployment'))
+    expect(($('input') as HTMLInputElement).value).toBe('deployment')
+    expect($('option[value]').textContent).toBe(expected('schedule'))
+    expect(($('select') as HTMLSelectElement).value).toBe('schedule')
+    expect($('option:not([value])').textContent).toBe('label')
+    expect($('code[translate]').textContent).toBe('workflow_run')
+    expect($('pre code').textContent).toBe('check_run')
+    expect($('p').textContent).toBe('Automation')
+    expect($('#other').textContent).toBe('workflow_run')
+    t.stop()
+    expect(document.body.innerHTML).toBe(html)
   })
 
   it('企业事件的移除提示兼容仅有动词已汉化的动态内容', () => {

@@ -47,6 +47,11 @@ export default {
     runnerSteps
   ],
   scoped: {
+    'Provider patterns': '提供者模式',
+    'Provider patterns, Generic patterns': '提供者模式、通用模式',
+    'Provider patterns, Generic patterns, Custom patterns': '提供者模式、通用模式、自訂模式',
+    'Generic patterns, Provider patterns': '通用模式、提供者模式',
+    'Generic patterns, Custom patterns, Provider patterns': '通用模式、自訂模式、提供者模式',
     'Generic patterns, Provider patterns, Custom patterns': '通用模式、提供者模式、自訂模式',
     'Generic patterns, Custom patterns': '通用模式、自訂模式',
     'Custom patterns, Generic patterns, Provider patterns': '自訂模式、通用模式、提供者模式',

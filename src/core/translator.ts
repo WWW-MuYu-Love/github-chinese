@@ -968,6 +968,20 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 只放行详情页中可确认的固定形态；正文、代码行和动态分支名仍按忽略规则处理。
    */
   function isFixedUiCodeLabel(element: Element): boolean {
+    // 操作策略有时把内置事件包在 code 或过滤标签内。只放行本页词典确认的原生选项，源码和参与者名称仍跳过。
+    if (
+      pages.includes('enterprise-actions-policy') &&
+      (element.localName === 'code' || element.hasAttribute('data-filterable-item-text')) &&
+      element.children.length === 0 &&
+      !safeMatches(element, EXIT_SELECTOR) &&
+      !element.parentElement?.closest('.markdown-body, .comment-body, ' + HARD_SKIP_SELECTOR)
+    ) {
+      const label = normalizeText(sourceTextOf(element))
+      return (
+        /^(?:[a-z_]+|Automation)$/.test(label) &&
+        matcher.contextual(label, ['enterprise-actions-policy']).some(([selector]) => element.closest(selector))
+      )
+    }
     if (
       pages.includes('issues') &&
       element.localName === 'code' &&

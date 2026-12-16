@@ -71,6 +71,7 @@ const ENTERPRISE_TITLES = new Map([
   ['settings/profile', 'General'],
   ['settings/security', 'Authentication security'],
   ['settings/ip_allowlist_entries', 'New IP allow list entry'],
+  ['settings/ssh_certificate_authorities/new', 'New SSH certificate authority'],
   ['settings/saml_provider', 'Authentication security'],
   ['settings/security_analysis', 'GitHub Advanced Security'],
   ['settings/security_analysis/configurations/new', 'New configuration'],

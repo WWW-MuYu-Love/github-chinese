@@ -166,7 +166,9 @@ export const IGNORE_SELECTORS: readonly string[] = [
   // 组织合规页报告说明 .f5.color-fg-muted.mt-2 也是 GitHub 生成的文字，由词典逐段收录）
   '.markdown-body:not(#sponsors-custom-amount-message):not(.Box-body.overflow-auto):not(.f5.color-fg-muted.mt-2)',
   '.markdown-title',
-  '.comment-body:not(#sponsors-custom-amount-message)',
+  '.comment-body:not(#sponsors-custom-amount-message):not(.readme-body)',
+  // 企业自述文件外层含原生编辑按钮，正文仍由 .markdown-body 忽略；结构条件只检查自述文件，避免普通评论反复还原。
+  '.comment-body.readme-body:not(:has(> .Box > ul > li > div > button.js-comment-edit-button))',
   // Copilot 代码块语言名不属于界面操作；Code 等名字也可能与通用词条相同。
   'figure[aria-labelledby] > div[class*="header__"] > span[class*="languageName__"]',
 

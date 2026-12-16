@@ -676,6 +676,7 @@ export default {
     // 付款方式「Sign in to <PayPal 标志>」：Sign in to 由 auth 的全站 static 收录
   },
   regexp: [
+    [/^(\d[\d,]*) days? left on trial$/, '試用期還剩 $1 天'],
     [
       /^On GitHub Team, each seat costs (\$\d[\d,]*(?:\.\d{1,2})?) per year\. Your organization is currently$/,
       'GitHub 團隊版每個席次每年收費 $1。你的組織'

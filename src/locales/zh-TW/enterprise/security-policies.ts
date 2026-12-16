@@ -3,9 +3,13 @@ import type { PageDictionary } from '../../../core/types'
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default {
   scoped: {
+    'Show configuration': '檢視設定',
+    'Pattern configuration': '模式設定',
+    'Table selector navigation': '表格選擇器導覽',
     'Set organization permissions': '設定組織權限',
     'Code Security only': '僅限程式碼安全性',
-    'Organization can only enable Code Security features and consume Code Security licenses.': '組織只能啟用程式碼安全性功能並使用程式碼安全性授權。',
+    'Organization can only enable Code Security features and consume Code Security licenses.':
+      '組織只能啟用程式碼安全性功能並使用程式碼安全性授權。',
     'Select organizations (': '選取組織 (',
     'All plans': '所有方案',
     'Organization can enable all Advanced Security features and consume Secret Protection and Code Security licenses.':

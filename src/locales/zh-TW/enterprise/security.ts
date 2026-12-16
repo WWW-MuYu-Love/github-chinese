@@ -42,6 +42,23 @@ export const alertFilterDescriptions: Readonly<Record<string, string>> = {
 /** 企业安全概览、扫描指标、覆盖范围和风险。 */
 export default {
   scoped: {
+    'Net resolve rate': '淨解決率',
+    'Alert activity': '警示活動',
+    'CodeQL alerts on pull requests': '拉取請求中的 CodeQL 警示',
+    'CodeQL alerts fixed in pull requests': '在拉取請求中修正的 CodeQL 警示',
+    'CodeQL pull request alerts fixed with autofix suggestions': '透過自動修正建議修正的 CodeQL 拉取請求警示',
+    'AI Scan findings on pull requests': 'AI 掃描在拉取請求中發現的問題',
+    'AI Scan findings': 'AI 掃描發現的問題',
+    'AI Scan findings resolved': '已解決的 AI 掃描問題',
+    'AI Scan findings with accepted autofix': '已採用自動修正的 AI 掃描問題',
+    'Security center views navigation': '安全中心檢視導覽',
+    Chart: '圖表',
+    'Age of alerts': '警示存在時間',
+    'Reopened alerts': '重新開啟的警示',
+    'Secrets bypassed': '已略過的機密',
+    'Impact analysis': '影響分析',
+    'No code scanning alerts found': '找不到程式碼掃描警示',
+    'There aren’t any secrets found yet': '尚未發現任何機密',
     'Search all repository coverages': '搜尋所有儲存庫的涵蓋範圍',
     'Search all repository risks': '搜尋所有儲存庫的風險',
     'Code scanning pull requests': '拉取請求程式碼掃描',
@@ -196,6 +213,7 @@ export default {
     ]
   ],
   regexp: [
+    [/^(\d+(?:\.\d+)?%) enabled$/, '已啟用 $1'],
     [/^(\d+(?:\.\d+)?%) of pull request alerts have an autofix suggestion$/, '拉取請求中有 $1 的警示有自動修正建議'],
     [/^(\d+(?:\.\d+)?%) of alerts detected in pull requests were fixed$/, '拉取請求中偵測到的警示有 $1 已修復'],
     [/^of (\d[\d,]*)$/, '共 $1 項'],

@@ -46,6 +46,9 @@ export default {
     'Team organizations': '團隊組織',
     'Team roles': '團隊角色',
     'Enterprise team roles': '企業團隊角色',
+    'Enterprise team members': '企業團隊成員',
+    'Enterprise team organizations': '企業團隊組織',
+    'Enterprise team details navigation': '企業團隊詳細資料導覽',
     'Create enterprise team': '建立企業團隊',
     'Edit enterprise team': '編輯企業團隊',
     'Edit Enterprise team': '編輯企業團隊',
@@ -57,6 +60,7 @@ export default {
   ],
   attributeRules: [[':is(dialog, [role="dialog"]) [role="region"]', 'aria-label', /^Time warning$/, '耗時提醒']],
   regexp: [
+    [/^Your team has access to all organizations in (.+?)\.$/, '你的團隊可存取 $1 中的所有組織。'],
     [/^(\d[\d,]*) enterprise teams?$/, '$1 個企業團隊'],
     [/^You['’]re about to delete (\d[\d,]*) enterprise teams?$/, '你即將刪除 $1 個企業團隊'],
     [/^Please type (.+?) to confirm$/, '請輸入 $1 以確認'],

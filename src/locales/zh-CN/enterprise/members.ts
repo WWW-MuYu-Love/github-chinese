@@ -4,6 +4,9 @@ import { TIME_SOURCE, translateTime } from '../helpers'
 /** 企业的组织创建、管理员邀请、成员详情与团队访问范围。 */
 export default {
   scoped: {
+    'enterprise team.': '企业团队。',
+    'Access to': '可访问',
+    'Team managed by the enterprise': '由企业管理的团队',
     'less than a minute ago': '不到 1 分钟前',
     'This will be your organization name on https://github.com/': '这将是你在 https://github.com/ 上的组织名称',
     'Pending organizations': '待处理的组织',

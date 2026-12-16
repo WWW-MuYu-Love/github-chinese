@@ -7,6 +7,7 @@ const selectedEvent =
   ':is(li, .Box-row, [role="listitem"], label):has(input[name*="allowed_events"]), li:has(button[data-telemetry-action="repo.ruleset_form.delete_option"])'
 const eventPicker =
   ':is([data-testid="item-picker-root"], [data-id="item-picker-root-id"], [data-testid*="event-picker"], [data-testid*="allowed-events"])'
+const { Automation: automation, ...actorNames } = policyActors
 
 export default {
   // 未指定 value 的原生选项会直接提交文字，保持原值。
@@ -27,13 +28,17 @@ export default {
     ],
     [
       'h2, h3, h4, [role="heading"], [data-component="ActionList.GroupHeading"], .ActionList-sectionDivider-title, [class*="ActionList-GroupHeading"]',
-      { Automation: policyActors.Automation }
+      { Automation: automation }
     ],
+    ['li:has(button[data-telemetry-action="settings.actor_list.remove"]) .wb-break-word + span.fgColor-muted', { Automation: automation }],
     [':is(' + selectedEvent + ') > button ~ [data-component="Tooltip"]', DELETE_EVENT_LABELS],
     [
-      ':is([role="listbox"], [role="menu"], [data-component="AnchoredOverlay"]) :is([role="option"], [role="menuitem"], [role="menuitemcheckbox"]), ' +
-        'li:has([data-telemetry-action="settings.actor_list.remove"]) :is(.wb-break-word, [data-component="ActionList.Item.Label"])',
+      ':is([role="listbox"], [role="menu"], [data-component="AnchoredOverlay"]) :is([role="option"], [role="menuitem"], [role="menuitemcheckbox"])',
       { ...policyActors, 'github-advanced-security[bot]': 'GitHub 進階安全性機器人' }
+    ],
+    [
+      'li:has([data-telemetry-action="settings.actor_list.remove"]) :is(.wb-break-word, [data-component="ActionList.Item.Label"])',
+      { ...actorNames, 'github-advanced-security[bot]': 'GitHub 進階安全性機器人' }
     ]
   ]
 } satisfies PageDictionary

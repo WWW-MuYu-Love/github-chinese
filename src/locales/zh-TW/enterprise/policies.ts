@@ -47,6 +47,14 @@ export default {
     runnerSteps
   ],
   scoped: {
+    'New pull request policy': '新增拉取請求政策',
+    'Your account does not have an eligible Copilot license. You can still manage enrollment policies for eligible pull request authors.':
+      '你的帳號沒有符合資格的 Copilot 授權。你仍可為符合資格的拉取請求作者管理啟用政策。',
+    'Pull request policies': '拉取請求政策',
+    'Create runner group': '建立執行器群組',
+    'New Runner Group': '新增執行器群組',
+    'Update Runner Group': '更新執行器群組',
+    'No pull request policies yet': '尚無拉取請求政策',
     'Provider patterns': '提供者模式',
     'Provider patterns, Generic patterns': '提供者模式、通用模式',
     'Provider patterns, Generic patterns, Custom patterns': '提供者模式、通用模式、自訂模式',
@@ -367,6 +375,7 @@ export default {
     'Has organization': '具有組織'
   },
   regexp: [
+    [/^Manage runner group (.+)$/, '管理執行器群組 $1'],
     [/^(.+?)['’]s default branch name is already (\S+)\.$/, '$1 的預設分支名稱已是 $2。'],
     [/^(\d[\d,]*) organizations? selected$/, '已選取 $1 個組織'],
     [

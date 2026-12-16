@@ -234,6 +234,9 @@ export default {
     'Member statuses': '成员状态'
   },
   scoped: {
+    'On-demand secret scanning expands to VS Code Chat': '按需机密扫描扩展至 VS Code 聊天',
+    'Secret scanning adds detectors for Datadog and Siemens': '机密扫描新增 Datadog 和 Siemens 检测器',
+    'Weekly scheduled AI scans for repositories': '为存储库安排每周定期 AI 扫描',
     'Package firewall now supports Python packages': '软件包防火墙现已支持 Python 软件包',
     'npm to end direct publishing with bypass-2FA tokens': 'npm 将停止支持使用 bypass-2FA 令牌直接发布',
     // 组织仪表板的所有者提示

@@ -61,6 +61,7 @@ const permissions: Readonly<Record<string, string>> = {
 /** 企业自定义角色与权限名称。 */
 export default {
   scoped: {
+    'View permissions navigation': '查看权限导航',
     'Action unavailable: You can only add repository permissions once a base repository role is selected.':
       '此操作不可用。选择基础存储库角色后，才能添加存储库权限。',
     ...permissions,

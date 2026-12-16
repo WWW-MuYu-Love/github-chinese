@@ -464,6 +464,14 @@ const REGEXP_CASES: readonly RegExpCase[] = [
 
   // 许可、付款、其他计费详细信息、教育福利
   {
+    hits: [
+      ['0 days left on trial', '试用期还剩 0 天'],
+      ['1 day left on trial', '试用期还剩 1 天'],
+      ['1,234 days left on trial', '试用期还剩 1,234 天']
+    ],
+    misses: ['many days left on trial', '-1 day left on trial']
+  },
+  {
     hits: [['On GitHub Team, each seat costs $48 per year. Your organization is currently', 'GitHub 团队版每个席位每年收费 $48。你的组织']],
     misses: ['On GitHub Team, each seat costs $48 per month. Your organization is currently']
   },

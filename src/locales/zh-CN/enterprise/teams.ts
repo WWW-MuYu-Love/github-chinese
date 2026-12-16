@@ -46,6 +46,9 @@ export default {
     'Team organizations': '团队组织',
     'Team roles': '团队角色',
     'Enterprise team roles': '企业团队角色',
+    'Enterprise team members': '企业团队成员',
+    'Enterprise team organizations': '企业团队组织',
+    'Enterprise team details navigation': '企业团队详情导航',
     'Create enterprise team': '创建企业团队',
     'Edit enterprise team': '编辑企业团队',
     'Edit Enterprise team': '编辑企业团队',
@@ -57,6 +60,7 @@ export default {
   ],
   attributeRules: [[':is(dialog, [role="dialog"]) [role="region"]', 'aria-label', /^Time warning$/, '耗时提醒']],
   regexp: [
+    [/^Your team has access to all organizations in (.+?)\.$/, '你的团队可访问 $1 中的所有组织。'],
     [/^(\d[\d,]*) enterprise teams?$/, '$1 个企业团队'],
     [/^You['’]re about to delete (\d[\d,]*) enterprise teams?$/, '你即将删除 $1 个企业团队'],
     [/^Please type (.+?) to confirm$/, '请输入 $1 以确认'],

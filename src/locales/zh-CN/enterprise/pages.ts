@@ -3,6 +3,12 @@ import type { PageDictionary } from '../../../core/types'
 /** 企业账户首页、成员与组织列表、邀请和结算流程。 */
 export default {
   scoped: {
+    'Tell us how your trial is going': '告诉我们你的试用体验',
+    'We want to make sure it’s been easy for you to set up your Enterprise Account.': '我们希望确认你在设置企业帐户时是否顺利。',
+    'Take our three-minute survey': '填写我们的三分钟问卷',
+    'You tried Secret Scanning': '你已试用机密扫描',
+    'You tried Code Security': '你已试用代码安全',
+    'Create an organization for your enterprise': '为企业创建组织',
     'This enterprise has no README yet': '此企业还没有自述文件',
     'About GitHub Enterprise Cloud': '关于 GitHub 企业云',
     'Enterprise overview': '企业概览',
@@ -174,6 +180,8 @@ export default {
   },
   contextual: [['nav a[href$="/getting-started"]', { 'Getting started': '入门指南' }]],
   regexp: [
+    [/^Check back in (\d[\d,]*) days? to check if any secrets have been leaked\.$/, '$1 天后回来检查是否有机密泄露。'],
+    [/^Check back in (\d[\d,]*) days? to make sure your code is fully secure\.$/, '$1 天后回来确认代码是否完全安全。'],
     [
       /^(\d+) days? left to try out Enterprise and GitHub Advanced Security features\.$/,
       '企业版和 GitHub 高级安全功能的试用期还剩 $1 天。'

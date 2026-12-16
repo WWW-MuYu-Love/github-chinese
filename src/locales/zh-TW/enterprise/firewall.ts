@@ -3,6 +3,7 @@ import type { PageDictionary } from '../../../core/types'
 /** 软件包防火墙、注册表配置和允许或阻止的软件包。 */
 export default {
   scoped: {
+    'Request a Package Firewall bypass': '要求略過套件防火牆',
     'Delete from allowed packages': '從允許的套件中刪除',
     'from allowed packages means that future installations of this package may be blocked by other firewall rules.':
       '從允許的套件中刪除後，其他防火牆規則可能會阻擋日後安裝此套件。',

@@ -3,6 +3,19 @@ import type { PageDictionary } from '../../core/types'
 /** 企业与存储库机密扫描的自定义模式表单。输入中的正则表达式和示例保持原值。 */
 export default {
   scoped: {
+    'Update pattern': '更新模式',
+    'No dry runs queued': '没有排队中的试运行',
+    'Nothing to display yet. Queue a dry run to see results': '暂无内容可显示。将试运行加入队列以查看结果',
+    'Delete this pattern': '删除此模式',
+    'Once you delete this pattern, it will stop scanning repositories.': '删除此模式后，将停止使用它扫描存储库。',
+    'Unpublish this pattern?': '取消发布此模式？',
+    "A dry run unpublishes this pattern. Until you publish it again, push protection won't block its matches and secret scanning won't surface its alerts.":
+      '试运行会取消发布此模式。重新发布前，推送保护不会阻止匹配项，机密扫描也不会显示相关警报。',
+    'Unpublish and dry run': '取消发布并试运行',
+    "Pattern saved. The dry run is in progress, you'll get an email when results are available.":
+      '模式已保存。试运行正在进行，结果可用时会通过电子邮件通知你。',
+    'Cancel dry run': '取消试运行',
+    'Cancelling...': '正在取消...',
     'New custom pattern': '新建自定义模式',
     'Pattern name *': '模式名称 *',
     'Pattern name': '模式名称',

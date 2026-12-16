@@ -94,6 +94,7 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '了解 GitHub 页面站点的可见性。'
   },
   scoped: {
+    'GitHub Page visibility is private': 'GitHub 页面可见性为专用',
     'Your page would be published at': '你的页面将发布在',
     'Private pages are hosted on a dedicated subdomain.': '专用页面托管在专属子域名上。',
     "If you'd like to personalize the domain name, check out our documentation on": '如需自定义域名，请参阅文档',

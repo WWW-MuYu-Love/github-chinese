@@ -263,6 +263,20 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['The chart has many X axes displaying Time.']
   },
   // 依赖项关系图
+  { hits: [['Version update 123456789', '版本更新 123456789']], misses: ['Version update abc'] },
+  {
+    hits: [['The open pull request limit has been exceeded. The current limit is: 17.', '已超出打开的拉取请求上限。当前上限为 17。']],
+    misses: ['The open pull request limit has been exceeded. The current limit is: several.']
+  },
+  {
+    hits: [
+      [
+        'Errored with the message "Dependabot cannot open any more pull requests" and 7 other errors',
+        '出错并显示消息“Dependabot 无法再创建更多拉取请求”，另有 7 个错误'
+      ]
+    ],
+    misses: ['Errored with the message "Dependabot cannot open any more pull requests" and many other errors']
+  },
   {
     hits: [['Detected by dependabot on Nov 25, 2026', `Dependabot 于 ${day(2026, 11, 25)}检测到`]],
     misses: ['Detected by dependabot on tomorrow']

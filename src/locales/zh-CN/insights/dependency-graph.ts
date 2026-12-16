@@ -136,6 +136,9 @@ export default {
     'Errored with the message "Dependabot cannot open any more pull requests"': '出错并显示消息“Dependabot 无法再创建更多拉取请求”'
   },
   scoped: {
+    'Dependabot will open new pull requests once you merge or close the already open pull requests. You can also update this limit in the config file.':
+      '合并或关闭现有拉取请求后，Dependabot 将创建新的拉取请求。也可以在配置文件中修改此上限。',
+    'Troubleshoot Dependabot errors': '排查 Dependabot 错误',
     // 检查状态异步加载，提交哈希由独立链接承载；未知结构按片段兜底
     'Dependency file check in progress for commit': '正在检查以下提交的依赖文件',
     'for commit': '对应提交',
@@ -152,6 +155,8 @@ export default {
     Finished: '已完成',
     'Running now': '正在运行',
     'Version update': '版本更新',
+    'Update jobs': '更新作业',
+    'Update details': '更新详情',
     Affected: '受影响',
     'Logs are': '日志会',
     retained: '保留',
@@ -161,6 +166,7 @@ export default {
     'GitHub Actions': 'GitHub 操作'
   },
   inline: [
+    [/^Errored with the message "\{\}" and (\d+) other errors?$/, '出错并显示消息“{}”，另有 $1 个错误'],
     ['{} Dependency files checked {} for commit {}', '{} 于 {}检查了依赖文件 · 对应提交 {}'],
     ['Dependency files checked {} for commit {}', '于 {}检查了依赖文件 · 对应提交 {}'],
     // 保留策略说明中的 retained 是独立链接，译文将链接放在句末。
@@ -176,7 +182,16 @@ export default {
     ['Dependency file check in progress for commit {}…', '正在检查提交 {} 的依赖文件…']
   ],
   regexp: [
-    [new RegExp(`^Detected by dependabot on (${DATE_SOURCE})$`), (_, date) => joinCjk(joinCjk('Dependabot 于', translateTime(date)), '检测到')],
+    [/^Version update (\d+)$/, '版本更新 $1'],
+    [/^The open pull request limit has been exceeded\. The current limit is: (\d+)\.$/, '已超出打开的拉取请求上限。当前上限为 $1。'],
+    [
+      /^Errored with the message "Dependabot cannot open any more pull requests" and (\d+) other errors?$/,
+      '出错并显示消息“Dependabot 无法再创建更多拉取请求”，另有 $1 个错误'
+    ],
+    [
+      new RegExp(`^Detected by dependabot on (${DATE_SOURCE})$`),
+      (_, date) => joinCjk(joinCjk('Dependabot 于', translateTime(date)), '检测到')
+    ],
     [/^Dependency file checks? (?:has|have) ([\d,]+) errors?\.$/, '依赖文件检查发现 $1 个错误。'],
     [/^([\d,]+) errors?$/, '$1 个错误'],
     [

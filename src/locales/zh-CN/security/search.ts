@@ -1,6 +1,13 @@
 import type { PageDictionary } from '../../../core/types'
 
 const qualifiers: Readonly<Record<string, string>> = {
+  'branch:': '分支：',
+  'pr:': '拉取请求：',
+  'ref:': '引用：',
+  'path:': '路径：',
+  'language:': '语言：',
+  'ecosystem:': '生态系统：',
+  'package:': '软件包：',
   'is:': '状态：',
   'tool:': '工具：',
   'rule:': '规则：',
@@ -27,6 +34,25 @@ const qualifiers: Readonly<Record<string, string>> = {
   'severity:': '严重性：'
 }
 const descriptions: Readonly<Record<string, string>> = {
+  'filter by open/closed state': '按未解决或已关闭状态筛选',
+  'filter by tool': '按工具筛选',
+  'filter by branch name': '按分支名称筛选',
+  'filter by pr number': '按拉取请求编号筛选',
+  'filter by ref (e.g. branches/tags)': '按引用筛选（如分支或标签）',
+  'filter by rule': '按规则筛选',
+  'filter by rule tag': '按规则标签筛选',
+  'filter by severity': '按严重性筛选',
+  'sort by': '排序方式',
+  'only show alerts in application code': '仅显示应用程序代码中的警报',
+  'filter by closure reason': '按关闭原因筛选',
+  'filter by file path (e.g. lib/crypto or *_test.js)': '按文件路径筛选（如 lib/crypto 或 *_test.js）',
+  'filter by language': '按语言筛选',
+  'filter by assignee': '按受理人筛选',
+  'filter by presence of a property': '按属性是否存在筛选',
+  'filter by absence of a property': '按缺少的属性筛选',
+  'critical, high, moderate, low': '严重、高、中、低',
+  'filter by package name': '按软件包名称筛选',
+  'newest, oldest, severity': '最新、最早、严重性',
   'All dismissed': '所有已消除',
   'False positive': '误报',
   'Used in tests': '用于测试',
@@ -59,6 +85,16 @@ const descriptions: Readonly<Record<string, string>> = {
     '存储库 (repository)、提交元数据 (commit-metadata)、提交评论 (commit-comments)、议题 (issues)、拉取请求 (pull-requests)、讨论 (discussions)、Wiki (wiki)、操作日志 (actions-logs)'
 }
 const values: Readonly<Record<string, string>> = {
+  'has:deployment': '包含：部署',
+  'severity:critical': '严重性：严重',
+  'severity:high': '严重性：高',
+  'severity:moderate': '严重性：中',
+  'severity:low': '严重性：低',
+  'sort:newest': '排序：最新',
+  'sort:oldest': '排序：最早',
+  'sort:severity': '排序：严重性',
+  'sort:created-asc:': '排序：创建时间升序',
+  'sort:updated-asc:': '排序：更新时间升序',
   'is:open': '状态：未解决',
   'is:closed': '状态：已关闭',
   'is:publicly-leaked': '状态：已公开泄露',
@@ -124,7 +160,7 @@ const values: Readonly<Record<string, string>> = {
   'runtime-risk:lateral-movement': '运行时风险：横向移动'
 }
 const option =
-  '.js-navigation-item[role="option"][data-value]:is([data-action*="code-scanning-alert-filter#"], [data-action*="secret-scanning-filter#"])'
+  '.js-navigation-item[role="option"][data-value]:is([data-action*="code-scanning-alert-filter#"], [data-action*="secret-scanning-filter#"], [data-action*="repository-advisories-filter#"])'
 
 /** 只改建议中的显示文字与读屏名称，不改 data-value、输入或自定义查询值。 */
 export default {
@@ -155,8 +191,8 @@ export default {
           return values[valueWithDescription[1]!]! + '，' + descriptions[valueWithDescription[2]!]!
         }
         const split = /^(\S+:) (.+)$/.exec(source)
-        if (!split || !Object.hasOwn(qualifiers, split[1]!) || !Object.hasOwn(descriptions, split[2]!)) return undefined
-        return qualifiers[split[1]!]! + descriptions[split[2]!]!
+        if (!split || !Object.hasOwn(qualifiers, split[1]!)) return undefined
+        return qualifiers[split[1]!]! + (Object.hasOwn(descriptions, split[2]!) ? descriptions[split[2]!]! : split[2]!)
       }
     ]
   ]

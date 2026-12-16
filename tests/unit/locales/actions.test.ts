@@ -631,7 +631,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['Deployment, Workflow', 'Deployment，工作流'],
-      ['issue_comment, Event', 'issue_comment，事件'],
+      ['issue_comment, Event', '议题评论，事件'],
       ['Action required, Status', '需要操作，状态'],
       ['Pending, Status', '挂起，状态'],
       ['trunk (default), Branch', 'trunk（默认），分支'],
@@ -1356,11 +1356,9 @@ describe('actions 忽略选择器', () => {
       'size-report',
       'fix: Release notes',
       'Deployment',
-      'fork',
       'octocat',
       'The Octocat',
       'octo-org',
-      'label',
       'hello-world',
       'docs/Release',
       'Run tests: Success',

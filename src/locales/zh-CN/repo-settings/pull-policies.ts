@@ -1,0 +1,45 @@
+import type { PageDictionary } from '../../../core/types'
+
+/** 拉取请求自动加入策略。 */
+const actions: Readonly<Record<string, string>> = {
+  'Fix failing checks': '修复失败的检查',
+  'Resolve merge conflicts': '解决合并冲突',
+  'Respond to reviewers': '回应审查者',
+  'Respond to Copilot code reviews': '回应 Copilot 代码审查',
+  'Address security review comments': '处理安全审查评论'
+}
+
+export default {
+  regexp: [
+    [/^(\d+) pull request polic(?:y|ies)$/, '$1 条拉取请求策略'],
+    [/^Policy menu for (.+)$/, '$1 的策略菜单'],
+    [/^Initial actions ?(?:\(required\)|（必填）)$/, '初始操作（必填）'],
+    [
+      /^Delete (Fix failing checks|Resolve merge conflicts|Respond to reviewers|Respond to Copilot code reviews|Address security review comments)$/,
+      (_, action: string) => '删除' + actions[action]
+    ]
+  ],
+  scoped: {
+    'New pull request policy': '新建拉取请求策略',
+    '/ New pull request policy': '/ 新建拉取请求策略',
+    'Policy status': '策略状态',
+    'Delete policy?': '删除策略？',
+    'Are you sure you want to delete this policy? This action cannot be undone.': '确定要删除此策略吗？此操作无法撤销。',
+    'Your account does not have an eligible Copilot license. You can still manage enrollment policies for eligible pull request authors.':
+      '你的账户没有符合条件的 Copilot 许可证。仍可为符合条件的拉取请求作者管理自动加入策略。',
+    'Automatically enroll pull requests in Copilot Agent Merge': '自动将拉取请求加入 Copilot 智能体合并',
+    'Start Agent merge with the selected actions on eligible pull requests.': '对符合条件的拉取请求启动智能体合并，执行选定操作。',
+    'Include drafts': '包括草稿',
+    'Enroll draft pull requests before they are marked ready for review.': '在草稿拉取请求标记为可供审查前将其加入。',
+    'Initial actions': '初始操作',
+    'Fix failing checks': '修复失败的检查',
+    'Resolve merge conflicts': '解决合并冲突',
+    'Respond to reviewers': '回应审查者',
+    'Respond to Copilot code reviews': '回应 Copilot 代码审查',
+    'Respond to Copilot codereviews': '回应 Copilot 代码审查',
+    'Address security review comments': '处理安全审查评论',
+    'Address security reviewcomments': '处理安全审查评论',
+    'Apply this policy to matching pull requests': '将此策略应用于匹配的拉取请求',
+    'Do not apply this policy to pull requests': '不将此策略应用于拉取请求'
+  }
+} satisfies PageDictionary

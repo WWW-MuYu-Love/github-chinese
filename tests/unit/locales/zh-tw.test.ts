@@ -219,7 +219,7 @@ describe('动作并列', () => {
 describe('动作页的筛选面板', () => {
   const actionsIgnore = zhTW.filter(([page]) => page === 'actions').flatMap(([, dict]) => dict.ignore ?? [])
 
-  it.each(['workflow', 'event', 'branch', 'actor'])('Filter %s options：选择器按繁体译文识别输入框', key => {
+  it.each(['workflow', 'branch', 'actor'])('Filter %s options：选择器按繁体译文识别输入框', key => {
     const label = matcher.translate(`Filter ${key} options`, ACTIONS)
     expect(label).toBeDefined()
     expect(actionsIgnore.some(selector => selector.includes(`[aria-label="${label}"]`))).toBe(true)

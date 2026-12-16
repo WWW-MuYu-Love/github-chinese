@@ -99,6 +99,10 @@ export default {
     'Environment variables': '环境变量'
   },
   regexp: [
+    [/^(\d+) branch(?:es)? and (\d+) tags? allowed$/, '允许 $1 个分支和 $2 个标签'],
+    [/^Deployment tag rule "([^"\n]+)" saved successfully\.$/, '部署标签规则“$1”已保存。'],
+    [/^Currently applies to (\d+) tags?$/, '当前适用于 $1 个标签'],
+    [/^Copy value of (.+)$/, '复制 $1 的值'],
     [/^Configure environment (.{1,100})$/, '配置环境 $1'],
     [/^The time to wait must be an integer number between (\d+) and (\d+)$/, '等待时间必须为 $1 到 $2 之间的整数'],
     [/^Environment "([^"\n]{1,100})" updated\.$/, '环境“$1”已更新。'],

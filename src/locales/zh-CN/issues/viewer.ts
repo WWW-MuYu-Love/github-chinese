@@ -64,9 +64,10 @@ const STATUS_OPTION_SELECTOR =
   'li:is([data-telemetry-action="issues.lifecycle.select_status"], [data-telemetry-action="issues.create.select_status"]) [data-component="ActionList.Item.Label"]'
 const STATUS_PICKER_TITLE_SELECTOR =
   '[class*="pickerContentContainer__"]:has(> [class*="leadingIconContainer__"] > svg.octicon:is([class*="open__"], [class*="done__"], [class*="muted__"])) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]' +
-  ', [class*="SharedPicker-module_"][class*="_pickerContentContainer"]:has(> [class*="SharedPicker-module_"][class*="_leadingIconContainer"] > svg.octicon:is(.octicon-issue-opened, .octicon-issue-closed, .octicon-issue-draft, .octicon-issue-tracked-by)) > [class*="SharedPicker-module_"][class*="_title"] > [class*="prc-Truncate-Truncate-"]'
+  ', [class*="SharedPicker-module_"][class*="_pickerContentContainer"]:has(> [class*="SharedPicker-module_"][class*="_leadingIconContainer"] > svg.octicon:is(.octicon-issue-opened, .octicon-issue-closed, .octicon-issue-draft, .octicon-issue-tracked-by, [class*="IssueStatusIcon-module_"])) > [class*="SharedPicker-module_"][class*="_title"] > [class*="prc-Truncate-Truncate-"]'
 /** 详情页主标题与吸顶标题共用的状态名，不依赖会被翻译的按钮 aria-label。 */
 const STATUS_HEADER_NAME_SELECTOR = '[data-testid="header-state"][data-component="StateLabel"] > span'
+const ISSUE_PICKER_STATUS_SELECTOR = '[role="option"][class*="IssuePicker-module_"][class*="_issueItem"]'
 
 /** 前缀 + 状态名：状态名是界面文字或组织自定义名称，原文无引号，译文不加；与中文之间按 joinName 留空格 */
 function withStatus(prefix: string, name: string): string {
@@ -467,9 +468,20 @@ export default {
     ],
     [STATUS_OPTION_SELECTOR, STATUS_NAME],
     [STATUS_PICKER_TITLE_SELECTOR, STATUS_NAME],
-    [STATUS_HEADER_NAME_SELECTOR + ', [data-testid="nested-list-item-state-icon"] > [class*="LeadingVisual-"] > span.sr-only', STATUS_NAME]
+    [
+      ISSUE_PICKER_STATUS_SELECTOR + ' [data-component="ActionList.Item.Label"] > span[class*="prc-VisuallyHidden-VisuallyHidden-"]',
+      Object.fromEntries(Object.entries(STATUS_NAME).map(([name, translated]) => [name + ':', translated + '：']))
+    ],
+    [
+      STATUS_HEADER_NAME_SELECTOR +
+        ', [data-testid="nested-list-item-state-icon"] > :is([class*="LeadingVisual-"], [class*="LeadingVisual-module_"][class*="_visualContainer"]) > span.sr-only, .js-hovercard-content .State[data-view-component]',
+      STATUS_NAME
+    ]
   ],
-  attributeRules: [[STATUS_PICKER_TITLE_SELECTOR, 'title', /^(.+)$/, (_, name: string) => statusName(name)]],
+  attributeRules: [
+    [STATUS_PICKER_TITLE_SELECTOR, 'title', /^(.+)$/, (_, name: string) => statusName(name)],
+    [ISSUE_PICKER_STATUS_SELECTOR + ' svg[class*="IssueStatusIcon-module_"]', 'aria-label', /^(.+)$/, (_, name: string) => statusName(name)]
+  ],
   regexp: [
     // 标签页标题片段：Issue #123
     [/^Issue #(\d+)$/, '议题 #$1'],

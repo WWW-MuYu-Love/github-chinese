@@ -452,12 +452,13 @@ export const REENTRY_CONTAINER_CLASS = 'js-suggested-changes-blob'
 /** 子议题树的原生操作提示；只放行按钮关联的固定提示，不翻译整块用户标题。 */
 export const SUB_ISSUE_ACTION_TOOLTIP_SELECTOR =
   '[role="tree"] [role="treeitem"] .PRIVATE_TreeView-item-content-text ' +
-  '[class*="actionBar__"] > button[data-component="IconButton"][aria-haspopup="true"][aria-labelledby] + ' +
-  'span[data-component="Tooltip"][popover]'
+  ':is([class*="actionBar__"], [class*="SubIssuesActionBar-module_"][class*="_actionBar"]) > button[data-component="IconButton"][aria-haspopup="true"][aria-labelledby] + ' +
+  'span[data-component="Tooltip"][popover], ' +
+  '[class*="TaskListItem-module_"][class*="_TaskListItemActionsContainer"] > button[data-telemetry-action="shared.task_list.open_options_menu"][aria-describedby] + span[data-component="Tooltip"][popover]'
 
 /** 子议题树中的原生状态图标说明；相邻的议题标题仍受保护。 */
 export const SUB_ISSUE_STATUS_SELECTOR =
-  '.PRIVATE_TreeView-item-content-text [data-testid="nested-list-item-state-icon"] > [class*="LeadingVisual-"] > span.sr-only'
+  '.PRIVATE_TreeView-item-content-text [data-testid="nested-list-item-state-icon"] > :is([class*="LeadingVisual-"], [class*="LeadingVisual-module_"][class*="_visualContainer"]) > span.sr-only'
 
 /** 代码扫描将诊断界面插入代码表格；只重入警报说明，代码行仍整块跳过 */
 export const SCANNING_REENTRY_CLASS = 'code-scanning-alert-warning-message'

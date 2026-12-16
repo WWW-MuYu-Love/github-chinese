@@ -29,6 +29,21 @@ function period(text: string): string {
 const SCOPES: Readonly<Record<string, string>> = { organization: '此组织', repository: '此存储库' }
 
 const USAGE_METRICS: Readonly<Record<string, string>> = { minutes: '总分钟数', 'job runs': '作业运行总数' }
+const METRIC_FILTER_FIELDS: Readonly<Record<string, string>> = {
+  Job: '作业',
+  Jobs: '作业',
+  'Job runs': '作业运行',
+  Workflow: '工作流',
+  Workflows: '工作流',
+  'Workflow runs': '工作流运行',
+  'Runtime OS': '运行时操作系统',
+  'Avg queue time minutes': '平均排队分钟数',
+  'Avg run time minutes': '平均运行分钟数',
+  'Failure rate': '失败率',
+  'Runner type': '运行器类型',
+  'Runner labels': '运行器标签',
+  'Total minutes': '总分钟数'
+}
 
 /** 性能指标说明：主语与指标 */
 const PERFORMANCE_METRICS: Readonly<Record<string, string>> = {
@@ -184,6 +199,15 @@ export default {
   },
 
   scoped: {
+    'Has Workflow': '有工作流',
+    'Has Runtime OS': '有运行时操作系统',
+    'Has Job': '有作业',
+    'Has workflow': '有工作流',
+    'Has runtime os': '有运行时操作系统',
+    'Has job': '有作业',
+    'Exclude workflow_file_name': '排除工作流',
+    'Exclude runner_runtime': '排除运行时操作系统',
+    'Exclude job_name': '排除作业',
     Key: '键',
     'Find a branch': '查找分支',
     'Recently used': '最近使用',
@@ -234,6 +258,18 @@ export default {
     ', ascending': '，升序'
   },
 
+  attributeRules: [
+    [
+      '#metrics-filter-results [role="option"]',
+      'aria-label',
+      /^(.+), (Has|No|Filter)$/,
+      (_, name: string, kind: string) => {
+        const field = pick(METRIC_FILTER_FIELDS, name)
+        if (!field) return undefined
+        return kind === 'Filter' ? field + '，筛选器' : (kind === 'Has' ? '有' : '无') + field
+      }
+    ]
+  ],
   regexp: [
     [/^Invalid value for (.+)$/, '无效值 $1'],
     [

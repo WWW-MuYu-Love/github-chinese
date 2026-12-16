@@ -104,6 +104,9 @@ const STATUS_CHECK_STATE: Readonly<Record<string, string>> = {
  * 筛选框与议题列表是同一组件，建议列表、高级筛选与校验提示的词条和规则取自 issues/filter.ts。
  */
 export default {
+  contextual: [
+    ['li[role="option"] [class*="displayName__"], [role="listbox"] [data-component="ActionList.Item.Label"]', { AND: '且', OR: '或' }]
+  ],
   static: {
     'You approved this pull request': '你已核准此拉取請求',
     // 列表头部

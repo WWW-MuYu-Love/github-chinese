@@ -287,6 +287,8 @@ export default {
       '這些成員一律可以看到程式碼掃描、Dependabot 和機密掃描警示。'
   },
   scoped: {
+    'Edit pattern': '編輯模式',
+    'Delete pattern': '刪除模式',
     Unpublished: '未發佈',
     'Repository settings updated. This might take a while because CodeQL will perform a full scan of the repository.':
       '已更新儲存庫設定。CodeQL 將完整掃描儲存庫，因此可能需要一些時間。',

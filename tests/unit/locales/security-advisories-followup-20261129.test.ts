@@ -146,7 +146,7 @@ describe.each([
     expect(matcher.translate(row[0], SCOPE)).toBe(row[locale.index])
   })
 
-  it('动态筛选建议仅翻说明与ARIA，保留语法、生态名称、输入值和选择值', async () => {
+  it('动态筛选建议译出显示语法与ARIA，保留机器语法、生态名称、输入值和选择值', async () => {
     const t = start(
       `<input id="query"><div class="QueryBuilder-StyledInputContent">${QUERY}</div><div id="suggestions"></div><div class="markdown-body">${suggestionList()}</div>`,
       LIST_PATH
@@ -160,10 +160,13 @@ describe.each([
     await settle()
     SUGGESTIONS.forEach(([value, original, cn, tw], index) => {
       const description = (locale.index === 1 ? cn : tw) ?? original
+      const display = (
+        locale.index === 1 ? ['严重性：', '生态系统：', '软件包：', '排序：'] : ['嚴重性：', '生態系統：', '套件：', '排序：']
+      )[index]!
       expect(labels[index]?.textContent?.trim()).toBe(description)
-      expect(rows[index]?.getAttribute('aria-label')).toBe(`${value} ${description}`)
+      expect(rows[index]?.getAttribute('aria-label')).toBe(`${display}${description}`)
       expect(rows[index]?.getAttribute('data-value')).toBe(value)
-      expect(rows[index]?.querySelector('.text-bold')?.textContent).toBe(value)
+      expect(rows[index]?.querySelector('.text-bold')?.textContent).toBe(display)
       rows[index]?.addEventListener('click', () => (input.value = value), { once: true })
     })
     expect(input.value).toBe(QUERY)

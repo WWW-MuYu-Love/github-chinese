@@ -64,7 +64,10 @@ export default {
     [/^Delete include of (.+)$/, '刪除包含項目 $1'],
     [/^Delete exclude of (.+)$/, '刪除排除項目 $1']
   ],
-  contextual: policyEventRules('form[action*="/settings/actions/rules/"]'),
+  contextual: [
+    ['[data-component="Flash"] > code', { pull_request_target: '拉取請求目標' }],
+    ...policyEventRules('form[action*="/settings/actions/rules/"]')
+  ],
   inline: [
     [
       'GitHub restricts {} on public repositories by default. To allow the event trigger, configure an Actions policy.',

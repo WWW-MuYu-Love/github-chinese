@@ -16,6 +16,7 @@ import environments from '../../../src/locales/zh-CN/repo-settings/environments'
 import general from '../../../src/locales/zh-CN/repo-settings/general'
 import nav from '../../../src/locales/zh-CN/repo-settings/nav'
 import pages from '../../../src/locales/zh-CN/repo-settings/pages'
+import pullPolicies from '../../../src/locales/zh-CN/repo-settings/pull-policies'
 import rulesetImport from '../../../src/locales/zh-CN/repo-settings/ruleset-import'
 import rulesetInsights from '../../../src/locales/zh-CN/repo-settings/ruleset-insights'
 import rulesetRules from '../../../src/locales/zh-CN/repo-settings/ruleset-rules'
@@ -46,6 +47,7 @@ const PART_MODULES = {
   environments,
   codespaces,
   pages,
+  pullPolicies,
   security,
   secrets,
   copilot
@@ -1066,6 +1068,19 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Developed by octo-org', '开发人员 octo-org']], misses: ['Developed by @octocat'] }
   ],
   environments: [
+    {
+      hits: [
+        ['0 branches and 0 tags allowed', '允许 0 个分支和 0 个标签'],
+        ['1 branch and 1 tag allowed', '允许 1 个分支和 1 个标签']
+      ],
+      misses: ['many branches and 0 tags allowed']
+    },
+    {
+      hits: [['Deployment tag rule "v*" saved successfully.', '部署标签规则“v*”已保存。']],
+      misses: ['Deployment tag rule "" saved successfully.']
+    },
+    { hits: [['Currently applies to 12 tags', '当前适用于 12 个标签']], misses: ['Currently applies to many tags'] },
+    { hits: [['Copy value of EXAMPLE', '复制 EXAMPLE 的值']], misses: ['Copy value of'] },
     { hits: [['Configure environment Production', '配置环境 Production']], misses: ['Configure environment:'] },
     {
       hits: [['The time to wait must be an integer number between 1 and 43200', '等待时间必须为 1 到 43200 之间的整数']],
@@ -1195,6 +1210,30 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       misses: ['Custom domains allow you to serve your site from another domain']
     },
     { hits: [['Unpublish octocat/hello-world', '取消发布 octocat/hello-world']], misses: ['Unpublish hello-world'] }
+  ],
+  pullPolicies: [
+    {
+      hits: [
+        ['0 pull request policies', '0 条拉取请求策略'],
+        ['1 pull request policy', '1 条拉取请求策略']
+      ],
+      misses: ['many pull request policies']
+    },
+    { hits: [['Policy menu for Example', 'Example 的策略菜单']], misses: ['Policy menu for'] },
+    {
+      hits: [
+        ['Initial actions (required)', '初始操作（必填）'],
+        ['Initial actions（必填）', '初始操作（必填）']
+      ],
+      misses: ['Initial actions optional']
+    },
+    {
+      hits: [
+        ['Delete Fix failing checks', '删除修复失败的检查'],
+        ['Delete Respond to Copilot code reviews', '删除回应 Copilot 代码审查']
+      ],
+      misses: ['Delete Unknown action']
+    }
   ],
   security: [
     {

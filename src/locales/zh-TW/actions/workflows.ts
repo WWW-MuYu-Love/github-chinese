@@ -1,5 +1,5 @@
 import type { PageDictionary } from '../../../core/types'
-import { DURATION_SOURCE, formatDuration, RUN_STATUS, RUN_STATUS_LABEL_SOURCE, RUN_STATUS_LABELS } from './format'
+import { DURATION_SOURCE, formatDuration, RUN_STATUS, RUN_STATUS_LABEL_SOURCE, RUN_STATUS_LABELS, TRIGGER_EVENTS } from './format'
 
 /**
  * Actions 标签页：侧栏、工作流运行列表、筛选栏、单个工作流页（菜单、状态徽章、禁用 / 启用、横幅）、
@@ -21,6 +21,10 @@ const FILTER_KEYS: Readonly<Record<string, string>> = {
   actor: '執行者'
 }
 
+const EVENT_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(TRIGGER_EVENTS).map(([key, value]) => [key.replaceAll(' ', '_'), value])
+)
+
 const FILTER_KEY_SOURCE = Object.keys(FILTER_KEYS).join('|')
 
 /** 筛选建议的提供方名称（建议项 aria-label 末尾：ci, Workflow） */
@@ -36,8 +40,8 @@ const FILTER_PROVIDERS: Readonly<Record<string, string>> = {
 const EXCLUDE_KEYS: Readonly<Record<string, string>> = { ...FILTER_KEYS, is: '狀態', key: '鍵' }
 
 /** 取值为用户内容的提供方：筛选框建议项（按 aria-label 原文或译文识别）与表头筛选面板（按输入框 aria-label 识别） */
-const USER_VALUE_PROVIDERS = ['Workflow', 'Event', 'Branch', 'Actor']
-const USER_VALUE_FILTERS = ['workflow', 'event', 'branch', 'actor']
+const USER_VALUE_PROVIDERS = ['Workflow', 'Branch', 'Actor']
+const USER_VALUE_FILTERS = ['workflow', 'branch', 'actor']
 
 // 译文写法须与 suggestionLabel 的输出（ci，工作流程）、static 的 Filter workflow options → 篩選工作流程選項 逐字一致
 const SUGGESTION_VALUE_IGNORE =
@@ -54,6 +58,7 @@ const HEADER_FILTER_VALUE_IGNORE =
 
 /** 筛选建议项的 aria-label：ci, Workflow；Success, Status；main (default), Branch */
 function suggestionLabel(value: string, provider: string): string {
+  if (provider === 'Event') return `${pick(EVENT_NAMES, value) ?? value}，${pick(FILTER_PROVIDERS, provider)}`
   const text = provider === 'Status' ? (pick(RUN_STATUS, value) ?? value) : value.replace(/ \(default\)$/, '（預設）')
   return `${text}，${pick(FILTER_PROVIDERS, provider)}`
 }
@@ -427,6 +432,10 @@ export default {
   },
 
   contextual: [
+    [
+      'li[role="option"][aria-label$=", Event"] [class*="displayName__"], li[role="option"][aria-label$="，事件"] [class*="displayName__"], [data-component="SelectPanel"]:has(input:is([aria-label="Filter event options"], [aria-label="篩選事件選項"])) [role="option"][data-id] [data-component="ActionList.Item.Label"]',
+      EVENT_NAMES
+    ],
     [
       'a[href$="/actions/workflows/dependabot/dependabot-updates"] [data-sidebar-collapse-content], body:has(a[aria-current="page"][href$="/actions/workflows/dependabot/dependabot-updates"]) :is([data-component="PH_Title"], [class*="MainContent__"] strong)',
       { 'Dependabot Updates': 'Dependabot 更新' }

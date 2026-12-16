@@ -31,7 +31,7 @@ const SORT: Readonly<Record<string, string>> = {
   'Least recently updated': '最久未更新'
 }
 
-/** 自动补全显示说明；data-value 和加粗的筛选语法仍保持原文。 */
+/** 自动补全显示说明；只翻译显示文字，data-value 保持原文。 */
 const FILTER_SUGGESTION = '[role="option"][data-action*="repository-advisories-filter#"]'
 
 /** 「octocat, monalisa, and hubot」→「octocat、monalisa 和 hubot」 */
@@ -47,16 +47,6 @@ function joinNames(names: string): string {
  * 全局 GitHub Advisory Database（/advisories）。
  */
 export default {
-  attributeRules: [
-    [
-      `${FILTER_SUGGESTION}[data-value="severity:"]`,
-      'aria-label',
-      /^severity: critical, high, moderate, low$/,
-      'severity: 严重、高、中、低'
-    ],
-    [`${FILTER_SUGGESTION}[data-value="package:"]`, 'aria-label', /^package: filter by package name$/, 'package: 按软件包名称筛选'],
-    [`${FILTER_SUGGESTION}[data-value="sort:"]`, 'aria-label', /^sort: newest, oldest, severity$/, 'sort: 最新、最早、严重性']
-  ],
   static: {
     // 存储库安全公告列表
     'View known security vulnerabilities and report new vulnerabilities privately to maintainers.':

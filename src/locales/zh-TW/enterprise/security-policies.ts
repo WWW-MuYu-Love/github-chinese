@@ -4,7 +4,23 @@ import customPatterns from '../secret-patterns'
 
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default mergeDictionaries(customPatterns, {
+  contextual: [
+    ['a[data-telemetry-action="security.push_protection.select_native_tab"] [data-component="text"]', { Native: '原生' }],
+    ['th[data-component="Table.Header"][role="columnheader"]', { 'GitHub default': 'GitHub 預設' }]
+  ],
   scoped: {
+    'Exclude name': '排除名稱',
+    'Exclude github-default': '排除 GitHub 預設',
+    'Exclude organization-setting': '排除組織設定',
+    'Advanced security': '進階安全性',
+    'Configure push protection enablement by pattern. Passwords detected with AI are not supported.':
+      '依模式設定推送保護的啟用狀態。不支援 AI 偵測到的密碼。',
+    'Alert total': '警示總數',
+    'False positives': '誤判',
+    'Bypass rate': '略過率',
+    "This state may changebased on GitHub's recommendations": '此狀態可能會依據 GitHub 的建議變更',
+    "This state may change based on GitHub's recommendations": '此狀態可能會依據 GitHub 的建議變更',
+    'Apply changes': '套用變更',
     'Show configuration': '檢視設定',
     'Pattern configuration': '模式設定',
     'Table selector navigation': '表格選擇器導覽',

@@ -250,6 +250,8 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此存储库未安装任何 GitHub 应用。'
   },
   scoped: {
+    'Reference prefix must not end with a number and Reference prefix must only contain letters, numbers, or .-_+=:/#':
+      '引用前缀不得以数字结尾，且只能包含字母、数字或 .-_+=:/#',
     'Reference prefix has already been taken': '引用前缀已被使用',
     '/ Manage webhook': '/ 管理 Web 钩子',
     Webhook: 'Web 钩子',

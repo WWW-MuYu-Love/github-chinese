@@ -422,6 +422,9 @@ export const FILTER_BAR_INLINE: readonly InlineRule[] = [
  * 筛选按钮（作者 / 标签 / 项目 / 里程碑 / 受理人 / 类型）的选择器对话框、排序取值。
  */
 export default {
+  contextual: [
+    ['li[role="option"] [class*="displayName__"], [role="listbox"] [data-component="ActionList.Item.Label"]', { AND: '且', OR: '或' }]
+  ],
   static: {
     // 搜索框
     'Search or filter': '搜索或筛选',

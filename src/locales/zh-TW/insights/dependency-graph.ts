@@ -141,6 +141,9 @@ export default {
     'Errored with the message "Dependabot cannot open any more pull requests"': '發生錯誤並顯示訊息「Dependabot 無法再建立更多拉取請求」'
   },
   scoped: {
+    'Dependabot will open new pull requests once you merge or close the already open pull requests. You can also update this limit in the config file.':
+      '合併或關閉現有拉取請求後，Dependabot 將建立新的拉取請求。也可以在設定檔中修改此上限。',
+    'Troubleshoot Dependabot errors': '排解 Dependabot 錯誤',
     // 检查状态异步加载，提交哈希由独立链接承载；未知结构按片段兜底
     'Dependency file check in progress for commit': '正在檢查以下提交的相依性檔案',
     'for commit': '對應提交',
@@ -158,6 +161,8 @@ export default {
     Finished: '已完成',
     'Running now': '正在執行',
     'Version update': '版本更新',
+    'Update jobs': '更新作業',
+    'Update details': '更新詳細資料',
     Affected: '受影響',
     'Logs are': '記錄會',
     retained: '保留',
@@ -167,6 +172,7 @@ export default {
     'GitHub Actions': 'GitHub 動作'
   },
   inline: [
+    [/^Errored with the message "\{\}" and (\d+) other errors?$/, '錯誤訊息為「{}」，另有 $1 個錯誤'],
     ['{} Dependency files checked {} for commit {}', '{} 於 {}檢查了相依性檔案 · 對應提交 {}'],
     ['Dependency files checked {} for commit {}', '於 {}檢查了相依性檔案 · 對應提交 {}'],
     // 保留策略说明中的 retained 是独立链接，译文将链接放在句末。
@@ -182,7 +188,16 @@ export default {
     ['Dependency file check in progress for commit {}…', '正在檢查提交 {} 的相依性檔案…']
   ],
   regexp: [
-    [new RegExp(`^Detected by dependabot on (${DATE_SOURCE})$`), (_, date) => joinCjk(joinCjk('Dependabot 於', translateTime(date)), '偵測到')],
+    [/^Version update (\d+)$/, '版本更新 $1'],
+    [/^The open pull request limit has been exceeded\. The current limit is: (\d+)\.$/, '已超過開啟的拉取請求上限。目前上限為 $1。'],
+    [
+      /^Errored with the message "Dependabot cannot open any more pull requests" and (\d+) other errors?$/,
+      '錯誤訊息為「Dependabot 無法再建立更多拉取請求」，另有 $1 個錯誤'
+    ],
+    [
+      new RegExp(`^Detected by dependabot on (${DATE_SOURCE})$`),
+      (_, date) => joinCjk(joinCjk('Dependabot 於', translateTime(date)), '偵測到')
+    ],
     [/^Dependency file checks? (?:has|have) ([\d,]+) errors?\.$/, '相依性檔案檢查發現 $1 個錯誤。'],
     [/^([\d,]+) errors?$/, '$1 個錯誤'],
     [

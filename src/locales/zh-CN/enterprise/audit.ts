@@ -2,6 +2,10 @@ import type { PageDictionary } from '../../../core/types'
 
 /** 企业审核日志、流式传输和事件保留期限。 */
 export default {
+  ignore: [
+    '.audit-log-details-cont > .actor-and-action + div a',
+    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
+  ],
   scoped: {
     'Log streaming': '日志流式传输',
     'Configure audit log streaming': '配置审核日志流式传输',
@@ -12,16 +16,136 @@ export default {
     'Azure Event Hubs': 'Azure 事件中心',
     'Google Cloud Storage': 'Google 云存储',
     "Enabling will allow you to view IP addresses of current members for enterprise and organization audit log events. As this feature makes your users' IP addresses automatically available, you should review this change with your legal team to determine whether any user notification is required.":
-      '启用后，你可以在企业和组织的审核日志事件中查看当前成员的 IP 地址。由于此功能会自动提供用户的 IP 地址，请与法务团队评估此更改，确定是否需要通知用户。',
+      '启用后 你可以在企业和组织的审核日志事件中查看当前成员的 IP 地址。由于此功能会自动提供用户的 IP 地址 请与法务团队评估此更改 确定是否需要通知用户。',
     'API Requests': 'API 请求',
     'Enable API Request Events': '启用 API 请求事件'
   },
   contextual: [
     [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Arepo.change_merge_setting"]) > .actor-and-action + div > span.context',
+      { 'a merge setting': '一项合并设置' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Apublic_key.verification_failure"]) > .actor-and-action + div > p strong',
+      { Fingerprint: '指纹' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Abusiness.update_member_repository_creation_permission"])) > .actor-and-action + div > span.context:first-child',
+      { Allowed: '允许', Prevented: '禁止' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"])) > .actor-and-action + div > span.context',
+      {
+        write: '写入',
+        read: '读取',
+        maintain: '维护',
+        moderate: '调解',
+        triage: '分类',
+        enterprise: '企业',
+        default: '默认',
+        extended: '扩展',
+        remote: '远程',
+        remote_and_local: '远程和本地',
+        mixed: '混合',
+        'custom-pattern-backfill': '自定义模式回填',
+        MemexProject: '项目',
+        stay_in_enterprise: '保留在企业中',
+        remove_from_enterprise: '从企业中移除',
+        all: '全部',
+        none: '无',
+        code_security_only: '仅代码安全',
+        secret_protection_only: '仅机密保护',
+        admin: '管理员'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Aip_allow_list_entry.create"], [href*="action%3Aip_allow_list_entry.destroy"], [href*="action%3Aip_allow_list_entry.update"])) > .actor-and-action + div > span.context:last-child > code',
+      { active: '已启用', inactive: '已禁用' }
+    ],
+    [
       '.audit-log-details-cont > .actor-and-action + div',
       {
-        'Updated Advanced Security access policy to allow access for all child entities for':
-          '已允许所有下级实体使用高级安全功能的企业为',
+        'Enabled the push protection for the repo-level custom pattern': '已启用存储库级自定义模式的推送保护',
+        'Disabled the push protection for the repo-level custom pattern': '已禁用存储库级自定义模式的推送保护',
+        'Published the repo-level custom pattern': '已发布存储库级自定义模式',
+        'Modified the repo-level custom pattern': '已修改存储库级自定义模式',
+        'Created the repo-level custom pattern': '已创建存储库级自定义模式',
+        'A secret scanning scan was completed for': '已完成机密扫描 存储库为',
+        'Updated default setup configuration for code scanning on': '已更新代码扫描的默认设置 存储库为',
+        'Updated authorized users and teams for Dependabot alerts on': '已更新 Dependabot 警报的授权用户和团队 存储库为',
+        'Enabled protected alert dismissal of code scanning alerts on': '已启用代码扫描警报的受保护消除 存储库为',
+        'Disabled protected alert dismissal of code scanning alerts on': '已禁用代码扫描警报的受保护消除 存储库为',
+        'Enabled secret scanning push protection delegated bypass for': '已启用机密扫描推送保护的委派绕过 存储库为',
+        'Disabled secret scanning push protection delegated bypass for': '已禁用机密扫描推送保护的委派绕过 存储库为',
+        'Enabled secret scanning AI detection for': '已启用机密扫描 AI 检测 存储库为',
+        'Disabled secret scanning AI detection for': '已禁用机密扫描 AI 检测 存储库为',
+        'Enabled default setup for code scanning on': '已启用代码扫描的默认设置 存储库为',
+        'Enabled code security for': '已启用代码安全 存储库为',
+        'Enabled secret scanning non-provider patterns for': '已启用机密扫描的非提供程序模式 存储库为',
+        'Enabled secret scanning extended metadata for': '已启用机密扫描扩展元数据 存储库为',
+        'Enabled secret scanning automatic validity checks for': '已启用机密扫描自动有效性检查 存储库为',
+        'Enabled Dependabot security updates for': '已启用 Dependabot 安全更新 存储库为',
+        'Enabled Dependabot Vulnerability alerts for': '已启用 Dependabot 漏洞警报 存储库为',
+        'Enabled dependency graph for': '已启用依赖关系图 存储库为',
+        'Enabled secret scanning push protection for': '已启用机密扫描推送保护 存储库为',
+        'Enabled secret scanning for': '已启用机密扫描 存储库为',
+        'Changed GitHub Pages visibility to private': '已将 GitHub Pages 可见性改为专用 存储库为',
+        'Changed GitHub Pages visibility to public': '已将 GitHub Pages 可见性改为公共 存储库为',
+        'Updated AI Scan policy to allowed for': '已将 AI 扫描策略设为允许 企业为',
+        'Updated Advanced Security access policy to allow access for': '已将高级安全策略设为允许访问 适用对象为',
+        'Updated Advanced Security access policy to deny access for': '已将高级安全策略设为拒绝访问 适用对象为',
+        'The base repository permission setting has been cleared for the': '已清除存储库基本权限设置 企业为',
+        'The setting for "Members can create repositories" has been cleared for the': '已清除“成员可创建存储库”设置 企业为',
+        'The setting for "Members can no longer delete or transfer repositories" has been cleared for the':
+          '已清除“成员不能删除或转移存储库”设置 企业为',
+        'The setting for "Members can no longer delete issues" has been cleared for the': '已清除“成员不能删除议题”设置 企业为',
+        'Members can no longer delete issues in any organizations in the': '成员不能在任何组织中删除议题 企业为',
+        'Members can now delete issues in all the organizations in the': '成员现在可以在所有组织中删除议题 企业为',
+        'The "Allow forking of private repositories" setting has been cleared on the': '已清除“允许复刻专用存储库”设置 企业为',
+        'Enabled forking of private repositories in all organizations in the': '已允许所有组织复刻专用存储库 企业为',
+        'Set value of custom property': '已设置自定义属性值',
+        'Removed value of custom property': '已移除自定义属性值',
+        'Updated Advanced Security access policy to': '已将高级安全访问策略更新为',
+        'Verify public key failed for': '公钥验证失败 公钥为',
+        'key is invalid. You must supply a key in OpenSSH public key format in': '密钥无效。必须提供 OpenSSH 公钥格式的密钥 存储库为',
+        'permission for': '的权限 存储库为',
+        from: '从',
+        'team to the': '团队到组织',
+        'from the': '从团队',
+        'to the': '到',
+        'repository with admin permission': '存储库 授予管理员权限',
+        'repository with admin permission.': '存储库 授予管理员权限。',
+        'a merge setting': '一项合并设置',
+        team: '团队',
+        for: '适用对象为',
+        in: '位于',
+        on: '所在存储库为',
+        the: '企业',
+        'with value': '值为',
+        'and state': '状态为',
+        'Created an IP allow list entry for the': '已创建 IP 允许列表条目 企业为',
+        'Updated an IP allow list entry for the': '已更新 IP 允许列表条目 企业为',
+        'Deleted an IP allow list entry for the': '已删除 IP 允许列表条目 企业为',
+        'Enabled IP allow list configuration for GitHub Apps installed on organizations in':
+          '已为以下企业组织中安装的 GitHub 应用启用 IP 允许列表配置',
+        'Changed the base repository permission setting from': '已将存储库基本权限从',
+        'for all organizations in the': '适用于所有组织 所属企业为',
+        'enterprise from': '企业 原策略为',
+        Removed: '已移除',
+        'from being a billing manager of the': '的账单管理员身份 所属企业为',
+        'as a billing manager of the': '为账单管理员 所属企业为',
+        'Updated Codespaces Enterprise Account policy to be enabled for all organizations': '已将代码空间企业账户策略设为对所有组织启用',
+        'Updated Codespaces Enterprise Account policy to be disabled for all organizations': '已将代码空间企业账户策略设为对所有组织禁用',
+        'the creation of public, private, and internal repositories by organization members in the':
+          '组织成员创建公共、专用和内部存储库 所属企业为',
+        'the creation of only private and internal repositories by organization members in the':
+          '组织成员创建仅专用和内部存储库 所属企业为',
+        'the creation of only public and internal repositories by organization members in the': '组织成员创建仅公共和内部存储库 所属企业为',
+        'the creation of only public and private repositories by organization members in the': '组织成员创建仅公共和专用存储库 所属企业为',
+        'the creation of only public repositories by organization members in the': '组织成员创建仅公共存储库 所属企业为',
+        'the creation of only private repositories by organization members in the': '组织成员创建仅专用存储库 所属企业为',
+        'the creation of only internal repositories by organization members in the': '组织成员创建仅内部存储库 所属企业为',
+        'Updated Advanced Security access policy to allow access for all child entities for': '已允许所有下级实体使用高级安全功能的企业为',
         'Updated Advanced Security access policy to allow access for selected child entities for':
           '已允许选定的下级实体使用高级安全功能的企业为',
         'Members can now create and use deploy keys to repositories in all the organizations in the':
@@ -48,18 +172,179 @@ export default {
     [
       '.entry-details-table th',
       {
+        custom_pattern: '自定义模式',
+        completed_at: '完成时间',
+        custom_pattern_name: '自定义模式名称',
+        custom_pattern_scope: '自定义模式范围',
+        source: '来源',
+        started_at: '开始时间',
+        type: '类型',
+        query_suite: '查询套件',
+        threat_model: '威胁模型',
+        active: '已启用',
+        project_id: '项目 ID',
+        project_kind: '项目种类',
+        project_name: '项目名称',
+        public_project: '公共项目',
+        fingerprint: '指纹',
+        read_only: '只读',
+        title: '标题',
+        environment_id: '环境 ID',
+        new_value: '新值',
+        old_value: '旧值',
+        value: '值',
+        new_repo_base_role: '新的存储库基本角色',
+        new_repo_permission: '新的存储库权限',
+        old_permissions: '原权限',
+        old_repo_base_role: '原存储库基本角色',
+        old_repo_permission: '原存储库权限',
+        team: '团队',
+        team_type: '团队类型',
+        repository_security_configuration_failure_reason: '存储库安全配置失败原因',
+        repository_security_configuration_state: '存储库安全配置状态',
+        remove_existing_unaffiliated_users: '移除现有未关联用户',
+        users_removed_count: '已移除的用户数',
+        ip_allow_list_entry: 'IP 允许列表条目',
+        actor_is_agent: '参与者是智能体',
         organization_upgrade: '组织升级'
       }
     ],
     [
       '.entry-details-table td',
       {
+        maintain: '维护',
+        moderate: '调解',
+        triage: '分类',
+        enterprise: '企业',
+        default: '默认',
+        extended: '扩展',
+        remote: '远程',
+        remote_and_local: '远程和本地',
+        mixed: '混合',
+        'custom-pattern-backfill': '自定义模式回填',
+        MemexProject: '项目',
+        stay_in_enterprise: '保留在企业中',
+        remove_from_enterprise: '从企业中移除',
+        all: '全部',
+        none: '无',
+        code_security_only: '仅代码安全',
+        secret_protection_only: '仅机密保护',
         read: '读取',
         write: '写入'
       }
     ]
   ],
   inline: [
+    ['Added {} team to the {} organization', '已将团队 {} 添加到组织 {}'],
+    ['Blocked {} on the {} repository', '已阻止 {} 所属存储库为 {}'],
+    [
+      'Enabled IP allow list configuration for GitHub Apps installed on organizations in {}',
+      '已为 {} 组织中安装的 GitHub 应用启用 IP 允许列表配置'
+    ],
+    ['Created an IP allow list entry for the {} with value {} and state {}', '已创建 IP 允许列表条目 适用于 {} 值为 {} 状态为 {}'],
+    ['Updated an IP allow list entry for the {} with value {} and state {}', '已更新 IP 允许列表条目 适用于 {} 值为 {} 状态为 {}'],
+    ['Deleted an IP allow list entry for the {} with value {} and state {}', '已删除 IP 允许列表条目 适用于 {} 值为 {} 状态为 {}'],
+    ['the {} enterprise', '企业 {}'],
+    ['{} enterprise', '企业 {}'],
+    ['Enabled the push protection for the repo-level custom pattern {} in {}', '已启用存储库级自定义模式的推送保护 {} 所属存储库为 {}'],
+    ['Disabled the push protection for the repo-level custom pattern {} in {}', '已禁用存储库级自定义模式的推送保护 {} 所属存储库为 {}'],
+    ['Published the repo-level custom pattern {} in {}', '已发布存储库级自定义模式 {} 所属存储库为 {}'],
+    ['Modified the repo-level custom pattern {} in {}', '已修改存储库级自定义模式 {} 所属存储库为 {}'],
+    ['Created the repo-level custom pattern {} in {}', '已创建存储库级自定义模式 {} 所属存储库为 {}'],
+    ['A secret scanning scan was completed for {}', '已完成机密扫描 存储库为 {}'],
+    ['Updated default setup configuration for code scanning on {}', '已更新代码扫描的默认设置 存储库为 {}'],
+    ['Updated authorized users and teams for Dependabot alerts on {}', '已更新 Dependabot 警报的授权用户和团队 存储库为 {}'],
+    ['Enabled protected alert dismissal of code scanning alerts on {}', '已启用代码扫描警报的受保护消除 存储库为 {}'],
+    ['Disabled protected alert dismissal of code scanning alerts on {}', '已禁用代码扫描警报的受保护消除 存储库为 {}'],
+    ['Enabled secret scanning push protection delegated bypass for {}', '已启用机密扫描推送保护的委派绕过 存储库为 {}'],
+    ['Disabled secret scanning push protection delegated bypass for {}', '已禁用机密扫描推送保护的委派绕过 存储库为 {}'],
+    ['Enabled secret scanning AI detection for {}', '已启用机密扫描 AI 检测 存储库为 {}'],
+    ['Disabled secret scanning AI detection for {}', '已禁用机密扫描 AI 检测 存储库为 {}'],
+    ['Enabled default setup for code scanning on {}', '已启用代码扫描的默认设置 存储库为 {}'],
+    ['Enabled code security for {}', '已启用代码安全 存储库为 {}'],
+    ['Enabled secret scanning non-provider patterns for {}', '已启用机密扫描的非提供程序模式 存储库为 {}'],
+    ['Enabled secret scanning extended metadata for {}', '已启用机密扫描扩展元数据 存储库为 {}'],
+    ['Enabled secret scanning automatic validity checks for {}', '已启用机密扫描自动有效性检查 存储库为 {}'],
+    ['Enabled Dependabot security updates for {}', '已启用 Dependabot 安全更新 存储库为 {}'],
+    ['Enabled Dependabot Vulnerability alerts for {}', '已启用 Dependabot 漏洞警报 存储库为 {}'],
+    ['Enabled dependency graph for {}', '已启用依赖关系图 存储库为 {}'],
+    ['Enabled secret scanning push protection for {}', '已启用机密扫描推送保护 存储库为 {}'],
+    ['Enabled secret scanning for {}', '已启用机密扫描 存储库为 {}'],
+    ['Changed GitHub Pages visibility to private {}', '已将 GitHub Pages 可见性改为专用 存储库为 {}'],
+    ['Changed GitHub Pages visibility to public {}', '已将 GitHub Pages 可见性改为公共 存储库为 {}'],
+    ['Updated AI Scan policy to allowed for {}', '已将 AI 扫描策略设为允许 企业为 {}'],
+    ['Updated Advanced Security access policy to allow access for {}', '已将高级安全策略设为允许访问 适用对象为 {}'],
+    ['Updated Advanced Security access policy to deny access for {}', '已将高级安全策略设为拒绝访问 适用对象为 {}'],
+    ['The base repository permission setting has been cleared for the {} enterprise.', '已清除存储库基本权限设置 企业为 {}。'],
+    [
+      'The setting for "Members can create repositories" has been cleared for the {} enterprise.',
+      '已清除“成员可创建存储库”设置 企业为 {}。'
+    ],
+    [
+      'The setting for "Members can no longer delete or transfer repositories" has been cleared for the {} enterprise.',
+      '已清除“成员不能删除或转移存储库”设置 企业为 {}。'
+    ],
+    [
+      'The setting for "Members can no longer delete issues" has been cleared for the {} enterprise.',
+      '已清除“成员不能删除议题”设置 企业为 {}。'
+    ],
+    ['Members can no longer delete issues in any organizations in the {} enterprise.', '成员不能在任何组织中删除议题 企业为 {}。'],
+    ['Members can now delete issues in all the organizations in the {} enterprise.', '成员现在可以在所有组织中删除议题 企业为 {}。'],
+    [
+      'The "Allow forking of private repositories" setting has been cleared on the {} enterprise.',
+      '已清除“允许复刻专用存储库”设置 企业为 {}。'
+    ],
+    ['Enabled forking of private repositories in all organizations in the {} enterprise.', '已允许所有组织复刻专用存储库 企业为 {}。'],
+    [
+      '{} the creation of public, private, and internal repositories by organization members in the {} enterprise.',
+      '{}组织成员创建公共、专用和内部存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only private and internal repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅专用和内部存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only public and internal repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅公共和内部存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only public and private repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅公共和专用存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only public repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅公共存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only private repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅专用存储库 所属企业为 {}。'
+    ],
+    [
+      '{} the creation of only internal repositories by organization members in the {} enterprise.',
+      '{}组织成员创建仅内部存储库 所属企业为 {}。'
+    ],
+    ['Set value of custom property {} on {}', '已设置自定义属性 {} 的值 存储库为 {}'],
+    ['Removed value of custom property {} on {}', '已移除自定义属性 {} 的值 存储库为 {}'],
+    ['Updated {} permission for {} from {} to {}', '已更新 {} 在 {} 的权限 从 {} 改为 {}'],
+    ['Gave {} access to {} with read permission', '已授予 {} 对 {} 的读取权限'],
+    ['Added {} to the {} repository with admin permission', '已将 {} 添加到存储库 {} 并授予管理员权限'],
+    ['Added {} to the {} team', '已将 {} 添加到团队 {}'],
+    ['Removed {} from the {} team', '已将 {} 移出团队 {}'],
+    ['Removed {} from being a billing manager of the {} enterprise', '已移除 {} 在企业 {} 的账单管理员身份'],
+    ['Added {} as a billing manager of the {} enterprise', '已将 {} 添加为企业 {} 的账单管理员'],
+    ['Updated Advanced Security access policy to {} for {}', '已将高级安全访问策略设为 {} 适用对象为 {}'],
+    [
+      'Changed the base repository permission setting from {} to {} for all organizations in the {} enterprise.',
+      '已将存储库基本权限从 {} 改为 {} 适用于企业 {} 的所有组织。'
+    ],
+    [
+      /^([\w-]+) (enabled|disabled) App-delegated credential authorization for the \{\} enterprise$/,
+      (_, actor: string, state: string) => actor + (state === 'enabled' ? ' 已启用' : ' 已禁用') + '企业 {} 的应用委派凭据授权'
+    ],
+    [
+      /^([\w-]+) updated the unaffiliated users policy for the \{\} enterprise from \{\} to \{\}$/,
+      '$1 已更新企业 {} 的未关联用户策略 从 {} 改为 {}'
+    ],
     [
       'Updated Advanced Security access policy to allow access for all child entities for {}',
       '已将企业 {} 的高级安全访问范围设为所有下级实体'

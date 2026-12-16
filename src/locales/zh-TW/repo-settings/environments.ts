@@ -102,6 +102,10 @@ export default {
     'Environment variables': '環境變數'
   },
   regexp: [
+    [/^(\d+) branch(?:es)? and (\d+) tags? allowed$/, '允許 $1 個分支和 $2 個標籤'],
+    [/^Deployment tag rule "([^"\n]+)" saved successfully\.$/, '已儲存部署標籤規則「$1」。'],
+    [/^Currently applies to (\d+) tags?$/, '目前套用至 $1 個標籤'],
+    [/^Copy value of (.+)$/, '複製 $1 的值'],
     [/^Configure environment (.{1,100})$/, '設定環境 $1'],
     [/^The time to wait must be an integer number between (\d+) and (\d+)$/, '等待時間必須為 $1 到 $2 之間的整數'],
     [/^Environment "([^"\n]{1,100})" updated\.$/, '環境「$1」已更新。'],

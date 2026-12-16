@@ -974,6 +974,16 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 只放行详情页中可确认的固定形态；正文、代码行和动态分支名仍按忽略规则处理。
    */
   function isFixedUiCodeLabel(element: Element): boolean {
+    if (
+      isAuditLogPage() &&
+      safeMatches(element, '.audit-log-details-cont > .actor-and-action + div > span.context:last-child > code') &&
+      /^(active|inactive)$/.test(normalizeText(sourceTextOf(element))) &&
+      /^ip_allow_list_entry\.(create|update|destroy)$/.test(
+        element.closest('.audit-log-details-cont')?.querySelector('.actor-and-action .audit-type a')?.textContent?.trim() ?? ''
+      ) &&
+      !element.parentElement?.closest('.markdown-body, .comment-body, ' + HARD_SKIP_SELECTOR)
+    )
+      return true
     // 操作策略有时把内置事件包在 code 或过滤标签内。只放行本页词典确认的原生选项，源码和参与者名称仍跳过。
     if (
       pages.includes('enterprise-actions-policy') &&
@@ -997,8 +1007,8 @@ export function createTranslator(options: TranslatorOptions): Translator {
     )
       return true
     if (
-      pages.includes('org-settings') &&
-      /^\/(?:organizations|orgs)\/[^/]+\/settings\/actions\/rules\/?$/.test(host.location.pathname) &&
+      (pages.includes('org-settings') || pages.includes('repo-settings')) &&
+      /^\/(?:(?:organizations|orgs)\/[^/]+|[^/]+\/[^/]+)\/settings\/actions\/rules\/?$/.test(host.location.pathname) &&
       safeMatches(element, '[data-component="Flash"] > code') &&
       element.children.length === 0 &&
       normalizeText(sourceTextOf(element)) === 'pull_request_target' &&
@@ -1059,18 +1069,24 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 子议题原生控件位于受保护的树项标题中；只放行固定操作提示与已知状态说明。 */
   function isSubIssueNativeControl(element: Element): boolean {
     const status = safeMatches(element, SUB_ISSUE_STATUS_SELECTOR)
+    const checklist = element.previousElementSibling?.getAttribute('data-telemetry-action') === 'shared.task_list.open_options_menu'
     if (!pages.includes('issues') || (!status && !safeMatches(element, SUB_ISSUE_ACTION_TOOLTIP_SELECTOR))) return false
     const button = element.previousElementSibling
-    const content = element.closest('.PRIVATE_TreeView-item-content-text')
+    const content = element.closest(checklist ? '.markdown-body' : '.PRIVATE_TreeView-item-content-text')
     if (
-      (!status && (!element.id || button?.getAttribute('aria-labelledby') !== element.id)) ||
+      (!status && (!element.id || button?.getAttribute(checklist ? 'aria-describedby' : 'aria-labelledby') !== element.id)) ||
       element.childNodes.length !== 1 ||
       !isTextNode(element.firstChild) ||
-      normalizeText(records.peekText(element.firstChild)) !== (status ? 'Backlog' : 'More list item action bar')
+      normalizeText(records.peekText(element.firstChild)) !==
+        (status ? 'Backlog' : checklist ? 'Checklist item options' : 'More list item action bar')
     )
       return false
     for (let current: Element | null = element; current; current = current.parentElement) {
-      if (safeMatches(current, HARD_SKIP_SELECTOR) || (current !== content && elementMatches(ignore, current))) return false
+      if (
+        safeMatches(current, HARD_SKIP_SELECTOR) ||
+        (current !== content && !(checklist && current.classList.contains('markdown-body')) && elementMatches(ignore, current))
+      )
+        return false
     }
     subIssueNativeControls.add(element)
     return true
@@ -1337,6 +1353,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 文本节点的译文：原生分类只查默认名称，其余在词典未命中时再查区域词条（见 ContextualRule）。 */
   function translateNode(node: Text, source: string): string | undefined {
     const parent = node.parentElement
+    // 内置事件代码在事件菜单中优先使用动作译名，同名工作流仍由忽略规则保护。
+    if (pages.includes('actions') && parent && /^\s*[a-z_]+\s*$/.test(source)) {
+      const event = matcher.contextual(source, ['actions']).find(([selector]) => parent.closest(selector))?.[1]
+      if (event !== undefined) {
+        contextualNodes.add(node)
+        return event
+      }
+    }
     const previewState = featurePreviewState(node, source)
     if (previewState !== undefined) return previewState
     // 项目搜索的类型建议与作者、标签共用节点；按原生说明只识别默认议题类型。
@@ -4262,11 +4286,31 @@ export function createTranslator(options: TranslatorOptions): Translator {
       'updated_verified_allowed',
       'updated_allowed_types',
       'updated_access_policy',
-      'workflow_permission_can_approve_pr_value'
+      'workflow_permission_can_approve_pr_value',
+      'active',
+      'public_project',
+      'read_only',
+      'remove_existing_unaffiliated_users'
     ].map(key => [key, new Set(['true', 'false'])] as const),
     ['programmatic_access_type', new Set(['personal access tokens (classic)'])],
     ['events', new Set(['installation_target, meta, security_advisory'])],
     ['owner_type', new Set(['User'])],
+    ['custom_pattern_scope', new Set(['repository'])],
+    ['source', new Set(['mixed'])],
+    ['type', new Set(['custom-pattern-backfill'])],
+    ['query_suite', new Set(['default', 'extended'])],
+    ['threat_model', new Set(['remote', 'remote_and_local'])],
+    ['project_kind', new Set(['MemexProject'])],
+    ['team_type', new Set(['enterprise'])],
+    ...[
+      'new_repo_base_role',
+      'new_repo_permission',
+      'old_permissions',
+      'old_repo_base_role',
+      'old_repo_permission',
+      'old_permission',
+      'permission'
+    ].map(key => [key, new Set(['read', 'write', 'admin', 'maintain', 'triage', 'moderate', 'none', 'true', 'false'])] as const),
     ['actor_type', new Set(['user'])],
     ['ruleset_source_type', new Set(['Repository'])],
     ['ruleset_enforcement', new Set(['disabled', 'active', 'evaluate'])],
@@ -4360,6 +4404,20 @@ export function createTranslator(options: TranslatorOptions): Translator {
           valueSource.trim() === 'copilot.code_review_effort_default_changed'
         )
       })
+      const unaffiliatedEvent = [...table.querySelectorAll('tr')].some(row => {
+        if (row.closest('table') !== table || row.children.length !== 2) return false
+        const key = auditDetailsText(row.children[0]!)
+        const value = auditDetailsText(row.children[1]!)
+        if (key === null || value === null) return false
+        const keySource = sourceOf(key)
+        const valueSource = sourceOf(value)
+        return (
+          keySource !== CONTESTED &&
+          valueSource !== CONTESTED &&
+          keySource.trim() === 'action' &&
+          valueSource.trim() === 'business.update_unaffiliated_users_policy'
+        )
+      })
       for (const row of table.querySelectorAll('tr')) {
         if (row.closest('table') !== table || row.children.length !== 2) continue
         const header = row.children[0]!
@@ -4380,7 +4438,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
         // GitHub 用 <em>nil</em> 渲染空值；普通用户名或名称中的 nil 保留原文。
         const nilPlaceholder = node.parentElement?.localName === 'em' && node.parentElement.parentElement === value
         const enumeration =
-          reviewEffortEvent && (key === 'current_value' || key === 'previous_value') ? auditReviewEfforts : auditDetailsEnums.get(key)
+          reviewEffortEvent && (key === 'current_value' || key === 'previous_value')
+            ? auditReviewEfforts
+            : unaffiliatedEvent && (key === 'new_value' || key === 'old_value')
+              ? new Set(['stay_in_enterprise', 'remove_from_enterprise'])
+              : auditDetailsEnums.get(key)
         const source = sourceOf(node)
         if (source === CONTESTED) continue
         const normalized = normalizeText(source)

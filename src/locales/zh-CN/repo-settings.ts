@@ -11,6 +11,7 @@ import environments from './repo-settings/environments'
 import general from './repo-settings/general'
 import nav from './repo-settings/nav'
 import pages from './repo-settings/pages'
+import pullPolicies from './repo-settings/pull-policies'
 import rulesetImport from './repo-settings/ruleset-import'
 import rulesetInsights from './repo-settings/ruleset-insights'
 import rulesetRules from './repo-settings/ruleset-rules'
@@ -43,6 +44,7 @@ export default mergeDictionaries(
   environments,
   codespaces,
   pages,
+  pullPolicies,
   security,
   secrets,
   copilot

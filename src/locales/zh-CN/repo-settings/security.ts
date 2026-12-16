@@ -266,6 +266,8 @@ export default {
       '这些成员始终可以看到代码扫描、Dependabot 和机密扫描警报。'
   },
   scoped: {
+    'Edit pattern': '编辑模式',
+    'Delete pattern': '删除模式',
     Unpublished: '未发布',
     'Repository settings updated. This might take a while because CodeQL will perform a full scan of the repository.':
       '已更新存储库设置。CodeQL 将完整扫描存储库，因此可能需要一些时间。',

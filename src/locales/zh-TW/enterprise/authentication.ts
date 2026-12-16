@@ -59,6 +59,8 @@ export default {
       '未將電子郵件通知限制在合格網域電子郵件地址的組織。',
     'Users will be required to set up two-factor authentication using a secure method in order to access organizations.':
       '使用者必須使用安全的方式設定雙重驗證，才能存取組織。',
+    'Users will be required to set up two-factor authentication in order to access organizations.':
+      '使用者必須設定雙重驗證，才能存取組織。',
     'Two-factor authentication must be enabled on your personal account to modify it for the enterprise account.':
       '必須先為個人帳號啟用雙重驗證，才能修改企業帳號的雙重驗證設定。',
     'Enabling two-factor authentication adds another level of security for your enterprise and organizations.':
@@ -151,6 +153,10 @@ export default {
     ]
   ],
   regexp: [
+    [
+      /^Are you sure you want to require two-factor authentication for all organizations in (.+?)\?$/,
+      '確定要強制 $1 中的所有組織啟用雙重驗證嗎？'
+    ],
     [
       /^Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in (.+?)\?$/,
       '確定要強制 $1 中的所有組織啟用雙重驗證，並且只允許使用安全的驗證方式嗎？'

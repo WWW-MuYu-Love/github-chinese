@@ -1,5 +1,6 @@
 import type { PageDictionary } from '../../core/types'
 import { alertFilterDescriptions, epssHints } from './enterprise/security'
+import { alertValueLabels } from '../shared/enterprise-alert-filters'
 
 const groupLabels = {
   'code scanning alerts': '程式碼掃描警示',
@@ -22,6 +23,7 @@ const qualifierLabels: Readonly<Record<string, string>> = {
   'has:': '包含：',
   'scope:': '相依性範圍：',
   'relationship:': '相依關係：',
+  'reachability:': '可達性：',
   'assignee:': '負責人：',
   'epss_percentage:': 'EPSS 百分比：',
   'vulnerability_scope:': '弱點範圍：',
@@ -36,11 +38,18 @@ const qualifierLabels: Readonly<Record<string, string>> = {
 }
 const legacySuggestion = ':is(.js-navigation-item, [role="option"])[data-value$=":"]'
 const alertQualifiers: Readonly<Record<string, string>> = { ...qualifierLabels, 'is:': '狀態：' }
+const valueLabels = alertValueLabels(alertQualifiers, alertFilterDescriptions)
 
 export default {
   // 比较符可能将 EPSS 说明分成多个相邻文本节点，整句匹配时也要能查到。
   scoped: epssHints,
   attributeRules: [
+    [
+      '.js-navigation-item[role="option"][data-value]',
+      'aria-label',
+      /^([a-z_-]+:[a-z_-]+)(?: undefined)?$/,
+      (_, value) => (Object.hasOwn(valueLabels, value) ? valueLabels[value] : undefined)
+    ],
     [
       legacySuggestion,
       'aria-label',
@@ -55,6 +64,7 @@ export default {
     ]
   ],
   contextual: [
+    ['.js-navigation-item[role="option"][data-value] > .text-bold', valueLabels],
     [legacySuggestion + ', .js-navigation-item:has(.autocomplete-text-qualifier)', alertQualifiers],
     [
       ':is([role="option"], .js-navigation-item, [data-value]) .autocomplete-text-qualifier, ' +

@@ -144,11 +144,11 @@ describe.each([
     history.replaceState(null, '', '/')
   })
 
-  it('企业策略选择器和已选事件使用相同译名，保留表单值与同名参与者', () => {
+  it.each([true, false])('企业策略选择器和已选事件使用相同译名，兼容隐藏输入为 %s 并保留同名参与者', hiddenInput => {
     const path = '/enterprises/octo/settings/policies/actions'
     const html =
       '<div class="settingsEditable">' +
-      form().replace(base, path) +
+      (hiddenInput ? form() : form().replaceAll(/<input type="hidden" name="allowed_events\[\]"[^>]*>/g, '')).replace(base, path) +
       '<ul><li class="Box-row"><span class="wb-break-word" id="actor">workflow_run</span></li></ul></div>' +
       picker()
     const t = start(html, path + '/new')
@@ -156,9 +156,10 @@ describe.each([
       expect($('#event-' + event).textContent, event).toBe(expected(event))
       expect($('[role="option"][data-id="' + event + '"]').textContent, event).toBe(expected(event))
       expect($('#delete-' + event).textContent, event).toBe(locale.deleted + (event === 'gollum' ? ' ' : '') + expected(event))
-      expect(($('input[value="' + event + '"]') as HTMLInputElement).value).toBe(event)
+      if (hiddenInput) expect(($('input[value="' + event + '"]') as HTMLInputElement).value).toBe(event)
     }
     expect($('#actor').textContent).toBe('workflow_run')
+    expect(($('input[name="rule_value"]') as HTMLInputElement).value).toBe('workflow_run')
     t.stop()
     expect($('#event-workflow_run').textContent).toBe('workflow_run')
     expect($('[data-id="workflow_run"]').textContent).toBe('workflow_run')

@@ -58,6 +58,8 @@ export default {
     'Organizations that have not restricted email notifications to eligible domain emails.': '未将邮件通知限制在合格域名邮箱内的组织。',
     'Users will be required to set up two-factor authentication using a secure method in order to access organizations.':
       '用户必须使用安全的方式设置双因素身份验证，才能访问组织。',
+    'Users will be required to set up two-factor authentication in order to access organizations.':
+      '用户必须设置双因素身份验证，才能访问组织。',
     'Two-factor authentication must be enabled on your personal account to modify it for the enterprise account.':
       '必须先为个人帐户启用双因素身份验证，才能修改企业帐户的双因素身份验证设置。',
     'Enabling two-factor authentication adds another level of security for your enterprise and organizations.':
@@ -150,6 +152,10 @@ export default {
     ]
   ],
   regexp: [
+    [
+      /^Are you sure you want to require two-factor authentication for all organizations in (.+?)\?$/,
+      '确定要强制 $1 中的所有组织启用双因素身份验证吗？'
+    ],
     [
       /^Are you sure you want to require two-factor authentication and only allow secure methods for all organizations in (.+?)\?$/,
       '确定要强制 $1 中的所有组织启用双因素身份验证，并且只允许使用安全的验证方式吗？'

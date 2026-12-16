@@ -9,7 +9,7 @@ import { zhTW } from '../../../src/locales/zh-TW'
 const base = '/enterprises/octo'
 const team = base + '/teams/ent:42'
 const ssh = base + '/settings/ssh_certificate_authorities/new'
-const epss = 'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n..n, where n is a number from 0.0 to 1.0 (New)'
+const epss = 'CVE exploitation likelihood. `n`, `>n`, `<n`, `>=n`, `<=n`, or range `n..n`, where `n` is a number from 0.0 to 1.0 (New)'
 const suggestions = [
   ['resolution:', 'fix-started, no-bandwidth, tolerable-risk, inaccurate, not-used, fixed, auto-dismissed'],
   ['severity:', 'critical, high, moderate, low'],
@@ -20,10 +20,13 @@ const suggestions = [
   ['has:', 'patch, deployment'],
   ['scope:', 'runtime, development'],
   ['relationship:', 'direct, transitive'],
+  ['reachability:', 'reachable, potentially-reachable, unreachable, unavailable'],
   ['team:', 'team-name'],
   ['topic:', 'topic-name'],
   ['assignee:', ''],
+  ['assignee:', 'filter by assignee'],
   ['epss_percentage:', epss],
+  ['epss_percentage:', epss.replaceAll('`', '')],
   ['vulnerability_scope:', 'open_source, innersource'],
   ['org:', 'org-name'],
   ['repo:', 'repo-name'],
@@ -56,15 +59,17 @@ describe.each([
     history.replaceState(null, '', original)
   })
 
-  it('待处理组织和新建证书颁发机构兼容原始标题和站点后备标题', () => {
+  it('待处理组织、证书颁发机构和团队页兼容原始标题', () => {
     for (const [path, title, expected] of [
       [base + '/pending_organizations', 'Pending Organizations', cn ? '待处理的组织' : '待處理的組織'],
-      [ssh, 'New SSH certificate authority', cn ? '新建 SSH 证书颁发机构' : '新增 SSH 憑證授權單位']
+      [ssh, 'New SSH certificate authority', cn ? '新建 SSH 证书颁发机构' : '新增 SSH 憑證授權單位'],
+      [team + '/edit', 'Edit Enterprise team', cn ? '编辑企业团队' : '編輯企業團隊'],
+      [team + '/roles', 'Enterprise team roles', cn ? '企业团队角色' : '企業團隊角色']
     ] as const) {
       const match = (value: string) => translate(path, value)
       expect(match(title)).toBe(expected)
       expect(translateTitleText(`${title} · octo`, match, path)).toBe(`${expected} · octo`)
-      expect(translateTitleText('GitHub · Where software is built', match, path)).toBe(`${expected} · GitHub`)
+      if (!path.startsWith(team)) expect(translateTitleText('GitHub · Where software is built', match, path)).toBe(`${expected} · GitHub`)
     }
   })
 
@@ -149,7 +154,7 @@ describe.each([
         const translated = row.lastElementChild!.textContent!.trim()
         expect(translated, value).toMatch(/[\u4e00-\u9fff]/)
         expect(row.getAttribute('aria-label'), key).toBe(label + translated)
-        if (value === epss) {
+        if (value.startsWith('CVE exploitation likelihood.')) {
           for (const syntax of ['>n', '<n', '>=n', '<=n', 'n..n', '0.0', '1.0']) expect(translated).toContain(syntax)
         } else if (value.includes(',')) {
           for (const option of value.split(', ')) expect(translated).toContain(`(${option})`)
@@ -177,6 +182,53 @@ describe.each([
     expect(text('p')).toBe('package:')
     t.stop()
     expect(document.body.innerHTML).toBe(html)
+  })
+
+  it('输入限定符后的内置取值菜单翻译显示和朗读标签，选择后仍写入英文查询', () => {
+    const values = [
+      'severity:critical',
+      'resolution:no-bandwidth',
+      'sort:epss-percentage',
+      'is:closed',
+      'has:patch',
+      'scope:runtime',
+      'relationship:transitive',
+      'vulnerability_scope:open_source',
+      'reachability:potentially-reachable',
+      'package:critical',
+      'team:workflow_run',
+      'severity:future-value'
+    ]
+    const rows = values
+      .map(
+        value =>
+          `<div class="js-navigation-item" role="option" data-value="${value}" aria-label="${value} undefined"><span class="text-bold">${value}</span><span class="autocomplete-text-qualifier">&nbsp;</span></div>`
+      )
+      .join('')
+    const t = start(base + '/security/alerts/dependabot', '<input value="severity:">' + rows + '<p>severity:critical</p>')
+    const input = document.querySelector('input')!
+    for (const [index, row] of document.querySelectorAll<HTMLElement>('[role="option"]').entries()) {
+      const value = values[index]!
+      expect(row.dataset.value).toBe(value)
+      if (index < 9) {
+        expect(row.textContent).toMatch(/[\u4e00-\u9fff]/)
+        expect(row.getAttribute('aria-label')).toBe(row.firstElementChild!.textContent)
+      } else {
+        expect(row.firstElementChild!.textContent).toBe(value)
+        expect(row.getAttribute('aria-label')).toBe(value + ' undefined')
+      }
+      row.addEventListener('click', () => {
+        input.value = row.dataset.value!
+      })
+    }
+    const option = document.querySelector<HTMLElement>('[data-value="severity:critical"]')!
+    expect(option.firstElementChild!.textContent).toBe(cn ? '严重性：严重 (critical)' : '嚴重性：重大 (critical)')
+    option.click()
+    expect(input.value).toBe('severity:critical')
+    expect(text('p')).toBe('severity:critical')
+    t.stop()
+    expect(option.firstElementChild!.textContent).toBe('severity:critical')
+    expect(option.getAttribute('aria-label')).toBe('severity:critical undefined')
   })
 
   it('双因素身份验证提示和 IP 允许列表保留企业名、IPv4、IPv6 及表单输入', () => {
@@ -261,6 +313,24 @@ describe.each([
       expect(translate(path, source), source).toMatch(/[\u4e00-\u9fff]/)
     t.stop()
     expect(document.body.innerHTML).toBe(html)
+  })
+
+  it('真实确认框的朗读标签、普通双因素说明和耗时提醒支持动态企业名及还原', () => {
+    const question = 'Are you sure you want to require two-factor authentication for all organizations in Blue Sky?'
+    const message = 'Users will be required to set up two-factor authentication in order to access organizations.'
+    const html = `<details-dialog role="dialog" aria-label="${question}"><h3>${question}</h3><p>${message}</p></details-dialog>`
+    const t = start(base + '/settings/security', html)
+    const expected = cn ? '确定要强制 Blue Sky 中的所有组织启用双因素身份验证吗？' : '確定要強制 Blue Sky 中的所有組織啟用雙重驗證嗎？'
+    expect(document.querySelector('details-dialog')!.getAttribute('aria-label')).toBe(expected)
+    expect(text('h3')).toBe(expected)
+    expect(text('p')).toBe(cn ? '用户必须设置双因素身份验证，才能访问组织。' : '使用者必須設定雙重驗證，才能存取組織。')
+    t.stop()
+    expect(document.body.innerHTML).toBe(html)
+    const warning = '<dialog><section role="region" aria-label="Time warning"><h2>Time warning</h2></section></dialog><p>Time warning</p>'
+    start(team + '/edit', warning)
+    expect(text('h2')).toBe(cn ? '耗时提醒' : '耗時提醒')
+    expect(document.querySelector('section')!.getAttribute('aria-label')).toBe(cn ? '耗时提醒' : '耗時提醒')
+    expect(text('p')).toBe('Time warning')
   })
 
   it('仪表盘的两条更新日志保留链接和用户正文', () => {

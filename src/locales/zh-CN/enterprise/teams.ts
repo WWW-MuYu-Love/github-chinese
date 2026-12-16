@@ -45,14 +45,17 @@ export default {
     'Update team': '更新团队',
     'Team organizations': '团队组织',
     'Team roles': '团队角色',
+    'Enterprise team roles': '企业团队角色',
     'Create enterprise team': '创建企业团队',
     'Edit enterprise team': '编辑企业团队',
+    'Edit Enterprise team': '编辑企业团队',
     'New enterprise team': '新建企业团队'
   },
   mergeText: [
     '.blankslate-heading, .blankslate-description, .blankslate > :is(h2, h3, p)',
     '[data-component="Blankslate.Heading"], [data-component="Blankslate.Description"], [class*="Blankslate-Heading"], [class*="Blankslate-Description"]'
   ],
+  attributeRules: [[':is(dialog, [role="dialog"]) [role="region"]', 'aria-label', /^Time warning$/, '耗时提醒']],
   regexp: [
     [/^(\d[\d,]*) enterprise teams?$/, '$1 个企业团队'],
     [/^You['’]re about to delete (\d[\d,]*) enterprise teams?$/, '你即将删除 $1 个企业团队'],
@@ -65,5 +68,10 @@ export default {
     ['Please type {} to confirm', '请输入 {} 以确认'],
     [/^You['’]re about to remove\{\}from the\{\}team\.$/, '你即将取消 {} 在 {} 团队中的成员资格。']
   ],
-  contextual: [['dialog, [role="dialog"]', { "You're about to remove": '你即将取消', 'from the': '在', 'team.': '团队中的成员资格。' }]]
+  contextual: [
+    [
+      'dialog, [role="dialog"]',
+      { "You're about to remove": '你即将取消', 'from the': '在', 'team.': '团队中的成员资格。', 'Time warning': '耗时提醒' }
+    ]
+  ]
 } satisfies PageDictionary

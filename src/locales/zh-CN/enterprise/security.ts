@@ -8,7 +8,9 @@ export const epssHints = {
   'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n.n, where n is a number from 0.0 to 1.0 (New)':
     'CVE 被利用的可能性。输入 n、>n、<n、>=n、<=n 或范围 n.n，其中 n 为 0.0 至 1.0 之间的数字（新增）',
   'CVE exploitation likelihood. n, >n, <n, >=n, <=n, or range n..n, where n is a number from 0.0 to 1.0 (New)':
-    'CVE 被利用的可能性。输入 n、>n、<n、>=n、<=n 或范围 n..n，其中 n 为 0.0 至 1.0 之间的数字（新增）'
+    'CVE 被利用的可能性。输入 n、>n、<n、>=n、<=n 或范围 n..n，其中 n 为 0.0 至 1.0 之间的数字（新增）',
+  'CVE exploitation likelihood. `n`, `>n`, `<n`, `>=n`, `<=n`, or range `n..n`, where `n` is a number from 0.0 to 1.0 (New)':
+    'CVE 被利用的可能性。输入 `n`、`>n`、`<n`、`>=n`、`<=n` 或范围 `n..n`，其中 `n` 为 0.0 至 1.0 之间的数字（新增）'
 }
 
 export const alertFilterDescriptions: Readonly<Record<string, string>> = {
@@ -24,8 +26,11 @@ export const alertFilterDescriptions: Readonly<Record<string, string>> = {
   'patch, deployment': '补丁 (patch)、部署 (deployment)',
   'runtime, development': '运行时 (runtime)、开发 (development)',
   'direct, transitive': '直接依赖 (direct)、传递依赖 (transitive)',
+  'reachable, potentially-reachable, unreachable, unavailable':
+    '可达 (reachable)、可能可达 (potentially-reachable)、不可达 (unreachable)、不可用 (unavailable)',
   'team-name': '团队名称',
   'topic-name': '主题名称',
+  'filter by assignee': '按受理人筛选',
   'open_source, innersource': '开源 (open_source)、内源 (innersource)',
   'org-name': '组织名称',
   'repo-name': '存储库名称',

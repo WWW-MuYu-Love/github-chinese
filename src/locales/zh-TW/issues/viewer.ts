@@ -477,7 +477,7 @@ export default {
     ],
     [
       STATUS_HEADER_NAME_SELECTOR +
-        ', [data-testid="nested-list-item-state-icon"] > :is([class*="LeadingVisual-"], [class*="LeadingVisual-module_"][class*="_visualContainer"]) > span.sr-only, .js-hovercard-content .State[data-view-component]',
+        ', [data-testid="nested-list-item-state-icon"] > :is([class*="LeadingVisual-"], [class*="LeadingVisual-module_"][class*="_visualContainer"]) > span.sr-only, .js-hovercard-content .State[data-view-component], [class*="hovercards-provider-module_"][class*="_contents"] .State[data-view-component]',
       STATUS_NAME
     ]
   ],

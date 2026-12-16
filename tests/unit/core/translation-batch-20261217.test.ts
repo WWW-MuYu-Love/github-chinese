@@ -157,9 +157,9 @@ const dynamic = [
     '/octocat/example/settings/environments/12/edit',
     '0 branches and 7 tags allowed',
     '允许 0 个分支和 7 个标签',
-    '允許 0 個分支和 7 個標籤'
+    '允許 0 個分支和 7 個標記'
   ],
-  ['/octocat/example/settings/environments/12/edit', 'Currently applies to 9 tags', '当前适用于 9 个标签', '目前套用至 9 個標籤'],
+  ['/octocat/example/settings/environments/12/edit', 'Currently applies to 9 tags', '当前适用于 9 个标签', '目前套用至 9 個標記'],
   ['/octocat/example/settings/environments/12/edit', 'Copy value of EXAMPLE_17', '复制 EXAMPLE_17 的值', '複製 EXAMPLE_17 的值'],
   ['/octocat/example/settings/pull-requests', '17 pull request policies', '17 条拉取请求策略', '17 個拉取請求原則'],
   ['/octocat/example/settings/pull-requests', 'Policy menu for Sample Policy', 'Sample Policy 的策略菜单', 'Sample Policy 的原則選單'],

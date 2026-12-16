@@ -15,6 +15,8 @@ export const DEPENDABOT_RULES_SCOPED: Readonly<Record<string, string>> = {
   'Rule was successfully deleted.': '已刪除規則。',
   '/ Dependabot rules': '/ Dependabot 規則',
   // preset 取「預設集」，与 default（預設）区分
+  'GitHub Preset rule': 'GitHub 預設集規則',
+  'Edit preset rule': '編輯預設集規則',
   'GitHub presets': 'GitHub 預設集',
   'Managed by GitHub': '由 GitHub 管理',
   'Edit curated rule': '編輯精選規則',
@@ -377,7 +379,8 @@ export default {
     'Set up a security configuration': '設定安全性設定',
     'New security configuration': '新增安全性設定',
     'Define the runner label used for code scanning.': '指定程式碼掃描使用的執行器標籤。',
-    'Grant approval privileges to at least one actor with custom roles or using the above list.': '請透過自訂角色或上方清單，將核准權限授與至少一位參與者。',
+    'Grant approval privileges to at least one actor with custom roles or using the above list.':
+      '請透過自訂角色或上方清單，將核准權限授與至少一位參與者。',
     'Enterprise owners': '企業擁有者',
     'GitHub Agentic Autofix': 'GitHub 代理自動修正',
     'GitHub Code Quality Agent': 'GitHub 程式碼品質代理',
@@ -417,7 +420,8 @@ export default {
     'Enforced for repository owners': '對儲存庫擁有者強制執行',
     'This blocks repository owners from changing features that are explicitly enabled or disabled.':
       '這會阻止儲存庫擁有者變更明確啟用或停用的功能。',
-    'Based on active committers to private repositories within the last 90 days.': '根據過去 90 天內對私人儲存庫有提交活動的提交者數量估算。',
+    'Based on active committers to private repositories within the last 90 days.':
+      '根據過去 90 天內對私人儲存庫有提交活動的提交者數量估算。',
     licenses: '個授權條款',
     available: '可用',
     'GitHub Advanced Security is not purchased in your enterprise.': '你的企業尚未購買 GitHub Advanced Security。',
@@ -509,8 +513,10 @@ export default {
     Labeled: '已加上標籤',
     'Default setup will use the labeled GitHub or self-hosted runners defined below.':
       '預設設定會使用下方指定的已加上標籤的 GitHub 執行器或自架執行器。',
-    "Override and enable this feature on runnerslabeled 'dependency-submission'.": '在帶有「dependency-submission」標籤的執行器上覆寫並啟用此功能。',
-    "Override and enable this feature on runners labeled 'dependency-submission'.": '在帶有「dependency-submission」標籤的執行器上覆寫並啟用此功能。',
+    "Override and enable this feature on runnerslabeled 'dependency-submission'.":
+      '在帶有「dependency-submission」標籤的執行器上覆寫並啟用此功能。',
+    "Override and enable this feature on runners labeled 'dependency-submission'.":
+      '在帶有「dependency-submission」標籤的執行器上覆寫並啟用此功能。',
     'Create configuration': '建立設定',
     'Enforce for repository owners': '對儲存庫擁有者強制執行',
     'This configuration enables GitHub Advanced Security features. Applying it to private repositories will only enable free security features.':
@@ -704,8 +710,14 @@ export default {
   contextual: [
     ['a[href*="/people?query=two-factor"]', { members: '成員' }],
     ['a[aria-label*="of repositories protected"] + span[data-size="small"]', { 'of repositories protected': '個儲存庫受到保護' }],
-    ['[data-testid^="configuration-"][data-testid$="-description"] .text-bold', { 'Default for all new repositories.': '所有新儲存庫的預設設定。' }],
-    ['[data-testid^="configuration-"][data-testid$="-description"]', { 'Suggested settings for Dependabot, secret scanning, and code scanning.': 'Dependabot、機密掃描和程式碼掃描的建議設定。' }],
+    [
+      '[data-testid^="configuration-"][data-testid$="-description"] .text-bold',
+      { 'Default for all new repositories.': '所有新儲存庫的預設設定。' }
+    ],
+    [
+      '[data-testid^="configuration-"][data-testid$="-description"]',
+      { 'Suggested settings for Dependabot, secret scanning, and code scanning.': 'Dependabot、機密掃描和程式碼掃描的建議設定。' }
+    ],
     ['[data-testid="bulk-attachment-card"] .Time__f-OSaf', { finished: '已完成' }]
   ],
   regexp: [
@@ -731,11 +743,20 @@ export default {
 
     [/^Applied (.+) to ([\d,]+) repositor(?:y|ies)$/, (_, target: string, count: string) => `已將 ${target} 套用至 ${count} 個儲存庫`],
     [/^Applied successfully to ([\d,]+) repositor(?:y|ies)\.$/, '已成功套用至 $1 個儲存庫。'],
-    [/^Applying ([\w.-]*org-config-[\w.-]+) to about ([\d,]+) repositor(?:y|ies)$/, (_, configuration: string, count: string) => `正在將 ${configuration} 套用至約 ${count} 個儲存庫`],
+    [
+      /^Applying ([\w.-]*org-config-[\w.-]+) to about ([\d,]+) repositor(?:y|ies)$/,
+      (_, configuration: string, count: string) => `正在將 ${configuration} 套用至約 ${count} 個儲存庫`
+    ],
     [/^Edit ([\w.-]*org-config-[\w.-]+)$/, (_, configuration: string) => `編輯 ${configuration}`],
     [/^Enforcement details for ([\w.-]*org-config-[\w.-]+)$/, (_, configuration: string) => `${configuration} 的強制執行詳細資料`],
-    [/^These settings will apply to (?!\d+ existing repositories)(.+) and all new repositories going forward\.$/, '這些設定將套用至$1以及之後新增的所有儲存庫。'],
-    [/^Created on ([A-Z][a-z]+) (\d{1,2}), (\d{4})$/, (_, month: string, day: string, year: string) => `於 ${year} 年 ${new Date(`${month} 1, 2000`).getMonth() + 1} 月 ${day} 日建立`],
+    [
+      /^These settings will apply to (?!\d+ existing repositories)(.+) and all new repositories going forward\.$/,
+      '這些設定將套用至$1以及之後新增的所有儲存庫。'
+    ],
+    [
+      /^Created on ([A-Z][a-z]+) (\d{1,2}), (\d{4})$/,
+      (_, month: string, day: string, year: string) => `於 ${year} 年 ${new Date(`${month} 1, 2000`).getMonth() + 1} 月 ${day} 日建立`
+    ],
     // 双因素身份验证要求的确认对话框（含组织名）
     [
       /^Are you sure you want to require two-factor authentication and only allow secure methods for all users in the ([\w.-]+) organization\?$/,
@@ -766,11 +787,20 @@ export default {
     [/^Security settings updated for ([\w.-]+)[’']s repositories\.$/, '已更新 $1 的儲存庫安全性設定。'],
     [/^Edit (\d+)$/, '編輯 $1'],
     [/^Enforcement details for (\d+)$/, '$1 的強制執行詳細資料'],
-    [/^These settings will apply to\s*(\d+) existing repositories and all new repositories going forward\.$/, '這些設定將套用至$1 個現有儲存庫以及之後新增的所有儲存庫。'],
-    [/^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/, '這些設定將套用至$1 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'],
+    [
+      /^These settings will apply to\s*(\d+) existing repositories and all new repositories going forward\.$/,
+      '這些設定將套用至$1 個現有儲存庫以及之後新增的所有儲存庫。'
+    ],
+    [
+      /^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/,
+      '這些設定將套用至$1 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'
+    ],
     [/^•\s*([\d,]+) available$/, '• $1 個可用'],
     [/^([\d,]+) existing repositories$/, '$1 個現有儲存庫'],
-    [/^This will replace (.+) as the default configuration for newly created public repositories\.$/, '這將取代 $1，作為新建公開儲存庫的預設設定。'],
+    [
+      /^This will replace (.+) as the default configuration for newly created public repositories\.$/,
+      '這將取代 $1，作為新建公開儲存庫的預設設定。'
+    ],
     // 双因素身份验证要求的确认对话框与说明（组织名在句中）
     [
       /^Are you sure you want to require two-factor authentication for all users in ([\w.-]+)\?$/,
@@ -874,10 +904,22 @@ export default {
     ['with Pattern configurations under {}.', '，請使用「{}」下的「模式設定」。'],
     ['Applied {} to {} repositories', '已將 {} 套用至 {} 個儲存庫'],
     ['Applied successfully to {} repositories.', '已成功套用至 {} 個儲存庫。'],
-    ['These settings will apply to{} existing repositories and all new repositories going forward.', '這些設定將套用至{} 個現有儲存庫以及之後新增的所有儲存庫。'],
-    ['These settings will apply to {} existing repositories and all new repositories going forward.', '這些設定將套用至 {} 個現有儲存庫以及之後新增的所有儲存庫。'],
-    ['These settings will apply to{} existing repositories and all new private and internal repositories going forward.', '這些設定將套用至{} 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'],
-    ['These settings will apply to {} existing repositories and all new private and internal repositories going forward.', '這些設定將套用至 {} 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'],
+    [
+      'These settings will apply to{} existing repositories and all new repositories going forward.',
+      '這些設定將套用至{} 個現有儲存庫以及之後新增的所有儲存庫。'
+    ],
+    [
+      'These settings will apply to {} existing repositories and all new repositories going forward.',
+      '這些設定將套用至 {} 個現有儲存庫以及之後新增的所有儲存庫。'
+    ],
+    [
+      'These settings will apply to{} existing repositories and all new private and internal repositories going forward.',
+      '這些設定將套用至{} 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'
+    ],
+    [
+      'These settings will apply to {} existing repositories and all new private and internal repositories going forward.',
+      '這些設定將套用至 {} 個現有儲存庫以及之後新增的所有私人和內部儲存庫。'
+    ],
     ['These settings will apply to {} and all new repositories going forward.', '這些設定將套用至{}以及之後新增的所有儲存庫。'],
     [
       '{} does not have two-factor authentication configured. Members without two-factor authentication will be required to set it up to regain access to the organization. See which {} do not have two-factor authentication set up.',

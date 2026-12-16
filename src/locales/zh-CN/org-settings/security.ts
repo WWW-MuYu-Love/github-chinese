@@ -13,6 +13,8 @@ export const DEPENDABOT_RULES_SCOPED: Readonly<Record<string, string>> = {
   'Rule saved.': '规则已保存。',
   'Rule was successfully deleted.': '规则已删除。',
   '/ Dependabot rules': '/ Dependabot 规则',
+  'GitHub Preset rule': 'GitHub 预设规则',
+  'Edit preset rule': '编辑预设规则',
   'GitHub presets': 'GitHub 预设',
   'Managed by GitHub': '由 GitHub 管理',
   'Edit curated rule': '编辑精选规则',
@@ -370,7 +372,8 @@ export default {
     'Set up a security configuration': '设置安全配置',
     'New security configuration': '新建安全配置',
     'Define the runner label used for code scanning.': '指定用于代码扫描的运行器标签。',
-    'Grant approval privileges to at least one actor with custom roles or using the above list.': '请通过自定义角色或上方列表向至少一位参与者授予审批权限。',
+    'Grant approval privileges to at least one actor with custom roles or using the above list.':
+      '请通过自定义角色或上方列表向至少一位参与者授予审批权限。',
     'Enterprise owners': '企业所有者',
     'GitHub Agentic Autofix': 'GitHub 智能体自动修复',
     'GitHub Code Quality Agent': 'GitHub 代码质量智能体',
@@ -410,7 +413,8 @@ export default {
     'Enforced for repository owners': '对存储库所有者强制实施',
     'This blocks repository owners from changing features that are explicitly enabled or disabled.':
       '这会阻止存储库所有者更改明确启用或禁用的功能。',
-    'Based on active committers to private repositories within the last 90 days.': '根据过去 90 天内对专用存储库有提交活动的提交者数量估算。',
+    'Based on active committers to private repositories within the last 90 days.':
+      '根据过去 90 天内对专用存储库有提交活动的提交者数量估算。',
     licenses: '个许可证',
     available: '可用',
     'GitHub Advanced Security is not purchased in your enterprise.': '你的企业尚未购买 GitHub 高级安全。',
@@ -695,8 +699,14 @@ export default {
   contextual: [
     ['a[href*="/people?query=two-factor"]', { members: '成员' }],
     ['a[aria-label*="of repositories protected"] + span[data-size="small"]', { 'of repositories protected': '的存储库受到保护' }],
-    ['[data-testid^="configuration-"][data-testid$="-description"] .text-bold', { 'Default for all new repositories.': '所有新存储库的默认配置。' }],
-    ['[data-testid^="configuration-"][data-testid$="-description"]', { 'Suggested settings for Dependabot, secret scanning, and code scanning.': 'Dependabot、机密扫描和代码扫描的建议设置。' }],
+    [
+      '[data-testid^="configuration-"][data-testid$="-description"] .text-bold',
+      { 'Default for all new repositories.': '所有新存储库的默认配置。' }
+    ],
+    [
+      '[data-testid^="configuration-"][data-testid$="-description"]',
+      { 'Suggested settings for Dependabot, secret scanning, and code scanning.': 'Dependabot、机密扫描和代码扫描的建议设置。' }
+    ],
     ['[data-testid="bulk-attachment-card"] .Time__f-OSaf', { finished: '已完成' }]
   ],
   regexp: [
@@ -716,11 +726,20 @@ export default {
 
     [/^Applied (.+) to ([\d,]+) repositor(?:y|ies)$/, (_, target: string, count: string) => `已将 ${target} 应用于 ${count} 个存储库`],
     [/^Applied successfully to ([\d,]+) repositor(?:y|ies)\.$/, '已成功应用于 $1 个存储库。'],
-    [/^Applying ([\w.-]*org-config-[\w.-]+) to about ([\d,]+) repositor(?:y|ies)$/, (_, configuration: string, count: string) => `正在将 ${configuration} 应用于约 ${count} 个存储库`],
+    [
+      /^Applying ([\w.-]*org-config-[\w.-]+) to about ([\d,]+) repositor(?:y|ies)$/,
+      (_, configuration: string, count: string) => `正在将 ${configuration} 应用于约 ${count} 个存储库`
+    ],
     [/^Edit ([\w.-]*org-config-[\w.-]+)$/, (_, configuration: string) => `编辑 ${configuration}`],
     [/^Enforcement details for ([\w.-]*org-config-[\w.-]+)$/, (_, configuration: string) => `${configuration} 的强制实施详情`],
-    [/^These settings will apply to (?!\d+ existing repositories)(.+) and all new repositories going forward\.$/, '这些设置将应用于$1以及之后新增的所有存储库。'],
-    [/^Created on ([A-Z][a-z]+) (\d{1,2}), (\d{4})$/, (_, month: string, day: string, year: string) => `于 ${year}年${new Date(`${month} 1, 2000`).getMonth() + 1}月${day}日创建`],
+    [
+      /^These settings will apply to (?!\d+ existing repositories)(.+) and all new repositories going forward\.$/,
+      '这些设置将应用于$1以及之后新增的所有存储库。'
+    ],
+    [
+      /^Created on ([A-Z][a-z]+) (\d{1,2}), (\d{4})$/,
+      (_, month: string, day: string, year: string) => `于 ${year}年${new Date(`${month} 1, 2000`).getMonth() + 1}月${day}日创建`
+    ],
     // 双因素身份验证要求的确认对话框（含组织名）
     [
       /^Are you sure you want to require two-factor authentication and only allow secure methods for all users in the ([\w.-]+) organization\?$/,
@@ -748,11 +767,20 @@ export default {
     [/^Security settings updated for ([\w.-]+)[’']s repositories\.$/, '已更新 $1 的存储库安全设置。'],
     [/^Edit (\d+)$/, '编辑 $1'],
     [/^Enforcement details for (\d+)$/, '$1 的强制实施详情'],
-    [/^These settings will apply to\s*(\d+) existing repositories and all new repositories going forward\.$/, '这些设置将应用于$1 个现有存储库以及之后新增的所有存储库。'],
-    [/^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/, '这些设置将应用于$1 个现有存储库以及之后新增的所有专用和内部存储库。'],
+    [
+      /^These settings will apply to\s*(\d+) existing repositories and all new repositories going forward\.$/,
+      '这些设置将应用于$1 个现有存储库以及之后新增的所有存储库。'
+    ],
+    [
+      /^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/,
+      '这些设置将应用于$1 个现有存储库以及之后新增的所有专用和内部存储库。'
+    ],
     [/^•\s*([\d,]+) available$/, '• $1 个可用'],
     [/^([\d,]+) existing repositories$/, '$1 个现有存储库'],
-    [/^This will replace (.+) as the default configuration for newly created public repositories\.$/, '这将取代 $1，作为新建公共存储库的默认配置。'],
+    [
+      /^This will replace (.+) as the default configuration for newly created public repositories\.$/,
+      '这将取代 $1，作为新建公共存储库的默认配置。'
+    ],
     // 双因素身份验证要求的确认对话框与说明（组织名在句中）
     [
       /^Are you sure you want to require two-factor authentication for all users in ([\w.-]+)\?$/,
@@ -856,10 +884,22 @@ export default {
     ['with Pattern configurations under {}.', '，请使用“{}”下的“模式配置”。'],
     ['Applied {} to {} repositories', '已将 {} 应用于 {} 个存储库'],
     ['Applied successfully to {} repositories.', '已成功应用于 {} 个存储库。'],
-    ['These settings will apply to{} existing repositories and all new repositories going forward.', '这些设置将应用于{} 个现有存储库以及之后新增的所有存储库。'],
-    ['These settings will apply to {} existing repositories and all new repositories going forward.', '这些设置将应用于 {} 个现有存储库以及之后新增的所有存储库。'],
-    ['These settings will apply to{} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于{} 个现有存储库以及之后新增的所有专用和内部存储库。'],
-    ['These settings will apply to {} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于 {} 个现有存储库以及之后新增的所有专用和内部存储库。'],
+    [
+      'These settings will apply to{} existing repositories and all new repositories going forward.',
+      '这些设置将应用于{} 个现有存储库以及之后新增的所有存储库。'
+    ],
+    [
+      'These settings will apply to {} existing repositories and all new repositories going forward.',
+      '这些设置将应用于 {} 个现有存储库以及之后新增的所有存储库。'
+    ],
+    [
+      'These settings will apply to{} existing repositories and all new private and internal repositories going forward.',
+      '这些设置将应用于{} 个现有存储库以及之后新增的所有专用和内部存储库。'
+    ],
+    [
+      'These settings will apply to {} existing repositories and all new private and internal repositories going forward.',
+      '这些设置将应用于 {} 个现有存储库以及之后新增的所有专用和内部存储库。'
+    ],
     ['These settings will apply to {} and all new repositories going forward.', '这些设置将应用于{}以及之后新增的所有存储库。'],
     [
       '{} does not have two-factor authentication configured. Members without two-factor authentication will be required to set it up to regain access to the organization. See which {} do not have two-factor authentication set up.',

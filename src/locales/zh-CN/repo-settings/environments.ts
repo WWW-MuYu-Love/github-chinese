@@ -58,6 +58,7 @@ export default {
     'Add deployment branch or tag rule': '添加部署分支或标签规则',
     'Ref type:': '引用类型：',
     'Name pattern:': '名称模式：',
+    'Update deployment tag rule': '更新部署标签规则',
     'Update deployment branch rule': '更新部署分支规则',
     'Environment changes successfully saved: all branches can deploy.': '环境更改已保存：所有分支都可以部署。',
     'Environment changes successfully saved: only protected branches can deploy.': '环境更改已保存：仅受保护分支可以部署。',
@@ -99,6 +100,8 @@ export default {
     'Environment variables': '环境变量'
   },
   regexp: [
+    [/^Deployment branch rule "([^"\n]+)" saved successfully\.$/, '部署分支规则“$1”已保存。'],
+    [/^Deployment tag rule "([^"\n]+)" removed\.$/, '部署标签规则“$1”已移除。'],
     [/^(\d+) branch(?:es)? and (\d+) tags? allowed$/, '允许 $1 个分支和 $2 个标签'],
     [/^Deployment tag rule "([^"\n]+)" saved successfully\.$/, '部署标签规则“$1”已保存。'],
     [/^Currently applies to (\d+) tags?$/, '当前适用于 $1 个标签'],

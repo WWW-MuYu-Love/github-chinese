@@ -1069,6 +1069,14 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   ],
   environments: [
     {
+      hits: [['Deployment branch rule "release/*" saved successfully.', '部署分支规则“release/*”已保存。']],
+      misses: ['Deployment branch rule "" saved successfully.', 'Deployment branch rule "main" removed.']
+    },
+    {
+      hits: [['Deployment tag rule "v*" removed.', '部署标签规则“v*”已移除。']],
+      misses: ['Deployment tag rule "" removed.', 'Deployment tag rule "v*" removed']
+    },
+    {
       hits: [
         ['0 branches and 0 tags allowed', '允许 0 个分支和 0 个标签'],
         ['1 branch and 1 tag allowed', '允许 1 个分支和 1 个标签']

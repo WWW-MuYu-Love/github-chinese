@@ -212,6 +212,9 @@ export default {
     [
       '.entry-details-table td',
       {
+        private_internal: '专用和内部',
+        public_internal: '公共和内部',
+        public_private: '公共和专用',
         maintain: '维护',
         moderate: '调解',
         triage: '分类',

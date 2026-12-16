@@ -85,6 +85,8 @@ const descriptions: Readonly<Record<string, string>> = {
     '儲存庫 (repository)、提交中繼資料 (commit-metadata)、提交留言 (commit-comments)、議題 (issues)、拉取請求 (pull-requests)、討論 (discussions)、Wiki (wiki)、動作記錄 (actions-logs)'
 }
 const values: Readonly<Record<string, string>> = {
+  'tool:"AI Scan"': '工具：「AI 掃描」',
+  'tool:"Al Scan"': '工具：「AI 掃描」',
   'has:deployment': '包含：部署',
   'severity:critical': '嚴重性：嚴重',
   'severity:high': '嚴重性：高',
@@ -161,6 +163,11 @@ const values: Readonly<Record<string, string>> = {
 }
 const option =
   '.js-navigation-item[role="option"][data-value]:is([data-action*="code-scanning-alert-filter#"], [data-action*="secret-scanning-filter#"], [data-action*="repository-advisories-filter#"])'
+function dynamicValue(source: string): string | undefined {
+  const match = /^(tool|branch):(\S.*)$/.exec(source)
+  if (!match) return undefined
+  return qualifiers[match[1] + ':']! + (match[1] === 'tool' && ['"AI Scan"', '"Al Scan"'].includes(match[2]!) ? '「AI 掃描」' : match[2])
+}
 
 /** 只改建议中的显示文字与读屏名称，不改 data-value、输入或自定义查询值。 */
 export default {
@@ -180,6 +187,8 @@ export default {
       'aria-label',
       /^(.+?)(?: undefined)?$/,
       (_, source: string) => {
+        const dynamic = dynamicValue(source)
+        if (dynamic !== undefined) return dynamic
         if (Object.hasOwn(values, source)) return values[source]
         if (Object.hasOwn(qualifiers, source)) return qualifiers[source]
         const valueWithDescription = /^(\S+:\S+) (.+)$/.exec(source)

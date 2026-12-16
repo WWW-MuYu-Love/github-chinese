@@ -5,9 +5,11 @@ import customPatterns from '../secret-patterns'
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default mergeDictionaries(customPatterns, {
   contextual: [
+    ['#pattern-configs-filter-results [data-component="ActionList.Item.Label"]', { 'GitHub default': 'GitHub 默认' }],
     ['a[data-telemetry-action="security.push_protection.select_native_tab"] [data-component="text"]', { Native: '原生' }],
     ['th[data-component="Table.Header"][role="columnheader"]', { 'GitHub default': 'GitHub 默认' }]
   ],
+  attributeRules: [['#pattern-configs-filter-results [role="option"]', 'aria-label', /^GitHub default, Filter$/, 'GitHub 默认，筛选器']],
   scoped: {
     'Exclude name': '排除名称',
     'Exclude github-default': '排除 GitHub 默认',

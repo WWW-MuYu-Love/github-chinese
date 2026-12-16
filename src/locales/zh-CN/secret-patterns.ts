@@ -3,6 +3,7 @@ import type { PageDictionary } from '../../core/types'
 /** 企业与存储库机密扫描的自定义模式表单。输入中的正则表达式和示例保持原值。 */
 export default {
   scoped: {
+    'Dry run queued': '试运行已加入队列',
     'Update pattern': '更新模式',
     'No dry runs queued': '没有排队中的试运行',
     'Nothing to display yet. Queue a dry run to see results': '暂无内容可显示。将试运行加入队列以查看结果',

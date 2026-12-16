@@ -212,6 +212,9 @@ export default {
     [
       '.entry-details-table td',
       {
+        private_internal: '私人和內部',
+        public_internal: '公開和內部',
+        public_private: '公開和私人',
         maintain: '維護',
         moderate: '審核',
         triage: '分類',

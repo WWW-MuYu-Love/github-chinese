@@ -754,7 +754,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 放行的跳过标签：自身未命中忽略规则时不算跳过区域，继续向上找 */
   function isReleasedSkipTag(element: Element): boolean {
     const fixedUi =
-      isFixedUiCodeLabel(element) || isDependabotWorkflowName(element) || isHostedRunnerHeading(element) || isNativeMarkdownUi(element)
+      isFixedUiCodeLabel(element) || isFixedActionsLabel(element) || isHostedRunnerHeading(element) || isNativeMarkdownUi(element)
     return ((SKIP_TAGS.has(element.localName) && isReleasedTag(element)) || fixedUi) && (!elementMatches(ignore, element) || fixedUi)
   }
 
@@ -910,8 +910,8 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
   }
 
-  /** Dependabot 的系统工作流名称固定；其余工作流名称保持原文。 */
-  function isDependabotWorkflowName(element: Element): boolean {
+  /** Dependabot 的系统工作流和原生默认分支后缀；其余名称保持原文。 */
+  function isFixedActionsLabel(element: Element): boolean {
     if (
       !pages.includes('actions') ||
       element.children.length > 0 ||
@@ -924,9 +924,21 @@ export function createTranslator(options: TranslatorOptions): Translator {
         .join('')
     )
     const pathname = host.location.pathname
-    const fixedName =
-      source === 'Dependabot Updates' && /^\/[^/]+\/[^/]+\/actions\/workflows\/dependabot\/dependabot-updates\/?$/.test(pathname)
-    return fixedName && safeMatches(element, '[class*="MainContent__"] strong')
+    if (source === 'Dependabot Updates') {
+      if (safeMatches(element, 'a[href$="/actions/workflows/dependabot/dependabot-updates"] [data-sidebar-collapse-content]')) return true
+      return (
+        /^\/[^/]+\/[^/]+\/actions\/workflows\/dependabot\/dependabot-updates\/?$/.test(pathname) &&
+        safeMatches(element, '[class*="MainContent__"] strong')
+      )
+    }
+    if (
+      !/^.+ \(default\)$/.test(source) ||
+      !safeMatches(element, 'li[data-telemetry-action="shared.filter.select_suggestion"] [class*="displayName__"]')
+    )
+      return false
+    const option = element.closest('li[role="option"]')
+    if (!option) return false
+    return records.attributeSource(option, 'aria-label', option.getAttribute('aria-label')) === source + ', Branch'
   }
 
   /** 运行器列表的两种托管类别是固定界面标题；自托管运行器名称仍受列表标题保护。 */
@@ -1353,6 +1365,25 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 文本节点的译文：原生分类只查默认名称，其余在词典未命中时再查区域词条（见 ContextualRule）。 */
   function translateNode(node: Text, source: string): string | undefined {
     const parent = node.parentElement
+    if (parent && isFixedActionsLabel(parent) && /^.+ \(default\)$/.test(normalizeText(source))) {
+      contextualNodes.add(node)
+      const label = translate('Default')
+      return label === undefined ? undefined : source.replace(/ \(default\)(\s*)$/, '（' + label + '）$1')
+    }
+    if (
+      pages.includes('security') &&
+      parent?.matches('.js-navigation-item[role="option"][data-value][data-action*="code-scanning-alert-filter#"] > .text-bold')
+    ) {
+      const match = /^(tool|branch):(.+)$/.exec(normalizeText(source))
+      if (match) {
+        const exact = matcher.contextual(source, pages).find(([selector]) => parent.closest(selector))?.[1]
+        const prefix = matcher.contextual(match[1] + ':', pages).find(([selector]) => parent.closest(selector))?.[1]
+        if (exact !== undefined || prefix !== undefined) {
+          contextualNodes.add(node)
+          return exact ?? prefix! + match[2]
+        }
+      }
+    }
     // 内置事件代码在事件菜单中优先使用动作译名，同名工作流仍由忽略规则保护。
     if (pages.includes('actions') && parent && /^\s*[a-z_]+\s*$/.test(source)) {
       const event = matcher.contextual(source, ['actions']).find(([selector]) => parent.closest(selector))?.[1]
@@ -3235,13 +3266,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     const nativeMarkdownUi = ignored && isNativeMarkdownUi(element)
     if (nativeMarkdownUi) nativeMarkdownBlocks.add(element)
-    if (
-      ignored &&
-      !isFixedUiCodeLabel(element) &&
-      !isDependabotWorkflowName(element) &&
-      !isHostedRunnerHeading(element) &&
-      !nativeMarkdownUi
-    ) {
+    if (ignored && !isFixedUiCodeLabel(element) && !isFixedActionsLabel(element) && !isHostedRunnerHeading(element) && !nativeMarkdownUi) {
       if (mode === 'retranslate') restoreSubtree(element)
       applyRootRules(element)
       const placeholder = placeholderNode(element)
@@ -4418,6 +4443,20 @@ export function createTranslator(options: TranslatorOptions): Translator {
           valueSource.trim() === 'business.update_unaffiliated_users_policy'
         )
       })
+      const repositoryCreationEvent = [...table.querySelectorAll('tr')].some(row => {
+        if (row.closest('table') !== table || row.children.length !== 2) return false
+        const key = auditDetailsText(row.children[0]!)
+        const value = auditDetailsText(row.children[1]!)
+        if (!key || !value) return false
+        const keySource = sourceOf(key),
+          valueSource = sourceOf(value)
+        return (
+          keySource !== CONTESTED &&
+          valueSource !== CONTESTED &&
+          keySource.trim() === 'action' &&
+          valueSource.trim() === 'business.update_member_repository_creation_permission'
+        )
+      })
       for (const row of table.querySelectorAll('tr')) {
         if (row.closest('table') !== table || row.children.length !== 2) continue
         const header = row.children[0]!
@@ -4442,7 +4481,9 @@ export function createTranslator(options: TranslatorOptions): Translator {
             ? auditReviewEfforts
             : unaffiliatedEvent && (key === 'new_value' || key === 'old_value')
               ? new Set(['stay_in_enterprise', 'remove_from_enterprise'])
-              : auditDetailsEnums.get(key)
+              : repositoryCreationEvent && key === 'visibility'
+                ? new Set(['public', 'private', 'internal', 'private_internal', 'public_internal', 'public_private', 'all', 'none'])
+                : auditDetailsEnums.get(key)
         const source = sourceOf(node)
         if (source === CONTESTED) continue
         const normalized = normalizeText(source)

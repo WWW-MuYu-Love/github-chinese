@@ -18,6 +18,7 @@ import rulesetRules from './repo-settings/ruleset-rules'
 import rulesets from './repo-settings/rulesets'
 import secrets from './repo-settings/secrets'
 import security from './repo-settings/security'
+import securityFilters from './repo-settings/security-filters'
 import webhooks from './repo-settings/webhooks'
 
 /**
@@ -46,6 +47,7 @@ export default mergeDictionaries(
   pages,
   pullPolicies,
   security,
+  securityFilters,
   secrets,
   copilot
 ) satisfies PageDictionary

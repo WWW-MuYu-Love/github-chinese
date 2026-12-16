@@ -1,5 +1,6 @@
 import type { PageDictionary } from '../../../core/types'
 import { joinCjk } from '../helpers'
+import { translateOptionName } from './templates'
 
 /**
  * 项目（新版 Projects）：字段。
@@ -38,7 +39,7 @@ const FIELD_NAMES_LOWER = new Map(Object.entries(FIELD_NAMES).map(([name, zh]) =
 
 /** 已知字段名返回译文（不区分大小写），其余（用户自定义字段）原样返回 */
 export function translateFieldName(name: string): string {
-  return FIELD_NAMES[name] ?? FIELD_NAMES_LOWER.get(name.toLowerCase()) ?? name
+  return FIELD_NAMES[name] ?? FIELD_NAMES_LOWER.get(name.toLowerCase()) ?? name.replace(/^Iteration (\d+)$/, '迭代 $1')
 }
 
 /** 字段名正则片段（不含捕获组），长名在前 */
@@ -201,6 +202,13 @@ export default {
       '现在可以向项目添加创建时间、关闭时间和更新时间字段，跟踪议题和拉取请求的创建、关闭和最后更新时间。'
   },
   scoped: {
+    "Options don't sync with issues because": '选项未与议题同步，因为',
+    'Sync with issue status': '与议题状态同步',
+    'is off.': '已关闭。',
+    'Learn about syncing statuses': '了解状态同步',
+    Item: '项',
+    Action: '操作',
+    'Create project field': '创建项目字段',
     // 通用文本（仅项目页生效）
     'Save and create': '保存并创建',
     'Title cannot be blank': '标题不能为空',
@@ -291,7 +299,10 @@ export default {
       (_, name: string) => pangu(`${translateFieldName(name)}字段由 GitHub 创建且无法重命名。`)
     ],
     // 原文是 field actions；去掉引号后“打开状态的操作”有歧义，补“字段”：打开状态字段的操作
-    [/^Open field actions for (.+)$/, (_, name: string) => joinCjk(joinCjk('打开', translateFieldName(name)), '字段的操作')],
+    [
+      /^Open field actions for (.+)$/,
+      (_, name: string) => joinCjk(joinCjk('打开', translateOptionName(translateFieldName(name))), '字段的操作')
+    ],
     [/^Move field (.+)$/, (_, name: string) => joinCjk('移动字段', translateFieldName(name))],
     [new RegExp(`^(${FIELD_NAME_SOURCE}) options$`), (_, name: string) => `${translateFieldName(name)}选项`],
     [/^Add ([a-z][\w -]*)…$/, (_, name: string) => pangu(`添加${translateFieldName(name)}…`)],

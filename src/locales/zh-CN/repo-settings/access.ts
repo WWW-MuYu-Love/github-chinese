@@ -192,6 +192,11 @@ export default {
     "There aren't any resolved content reports for this repository.": '此存储库没有已解决的内容报告。'
   },
   scoped: {
+    'Can read and clone this repository. Can also moderate and edit issues and manage pull requests without write access.':
+      '可以读取和克隆此存储库，也可以审核和编辑议题及管理拉取请求，无需写入权限。',
+    'Confirm you want to remove this team': '确认要移除此团队',
+    'team will no longer have access to the': '团队将无法再访问',
+    'remove team access to this repository': '移除团队对此存储库的访问权限',
     Moderate: '审核',
     ...REPOSITORY_PERMISSIONS,
     ...ROLE_DETAIL_PERMISSIONS,
@@ -279,7 +284,9 @@ export default {
     Type: '类型',
     'Type:': '类型：'
   },
+  inline: [['Once removed, {} team will no longer have access to the {} repository.', '移除后，{} 团队将无法再访问 {} 存储库。']],
   regexp: [
+    [/^Remove (.{1,100}) from ([\w.-]+)$/, '从 $2 移除 $1'],
     [
       /^Role: (read|Read|triage|Triage|moderate|Moderate|write|Write|maintain|Maintain|admin|Admin)$/,
       (_, role: string) => '角色：' + ROLES[role]
@@ -293,7 +300,7 @@ export default {
       (_, name: string, role: string) => '已授予 ' + name + ' 此存储库的' + ROLES[role] + '权限。'
     ],
     [
-      /^(?:[\w-]+\s*)?\u2022\s*(Already has access to this repository|Invite outside collaborator)$/,
+      /^(?:[@/\w.:-]+\s*)?\u2022\s*(Already has access to this repository|Invite outside collaborator)$/,
       (match: string, state: string) =>
         match.slice(0, match.indexOf('\u2022')).trimEnd() +
         ' \u2022 ' +

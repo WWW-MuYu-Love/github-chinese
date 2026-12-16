@@ -94,6 +94,7 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '了解 GitHub 页面站点的可见性。'
   },
   scoped: {
+    'GitHub Page visibility is public': 'GitHub 页面可见性为公共',
     'By GitHub Actions': '由 GitHub Actions 提供',
     'Package a Hugo site.': '打包 Hugo 站点。',
     'Static HTML': '静态 HTML',

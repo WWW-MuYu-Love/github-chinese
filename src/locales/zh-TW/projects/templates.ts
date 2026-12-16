@@ -17,6 +17,7 @@ export const OPTION_NAMES: Readonly<Record<string, string>> = {
   'In review': '審查中',
   'In Review': '審查中',
   Blocked: '受阻',
+  Urgent: '緊急',
   'No Status': '無狀態'
 }
 

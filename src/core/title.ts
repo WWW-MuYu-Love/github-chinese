@@ -140,6 +140,15 @@ function userSegment(segments: readonly string[], pathname: string, hostname: st
   const end = contentLength(segments)
   const site = pageSite({ hostname, pathname })
   if (site.kind === 'gist') return gistUserSegment(site.pathname, end) ?? (() => false)
+  // 项目名仍全部保留；字段设置和默认视图名前缀是固定界面文字。
+  if (PROJECT_PATH_RE.test(pathname)) {
+    const fieldSettings =
+      /\/settings\/fields\/[^/]+\/?$/.test(pathname) &&
+      / field settings$/.test(normalizeText(segments[0] ?? '')) &&
+      normalizeText(segments[1] ?? '') === 'Settings'
+    const defaultView = /\/views\/\d+\/?$/.test(pathname) && /^View \d+$/.test(normalizeText(segments[0] ?? ''))
+    return (_, i) => i < end && !(fieldSettings && i < 2) && !(defaultView && i === 0)
+  }
   const skip = userSegmentCount(segments, pathname, end)
   // 只有完整标题恰为已收录的标准扫描诊断才可翻译；多段或同名界面词仍属于用户内容。
   const knownScanningTitle =

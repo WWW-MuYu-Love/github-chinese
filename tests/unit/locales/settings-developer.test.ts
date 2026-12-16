@@ -853,7 +853,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Token expiration is being changed for test.']
   },
 
-  // GitHub App：安装、转移、公共/专用、客户端密钥、可选功能、最近交付
+  // GitHub App：安装、转移、公共/专用、客户端密钥、可选功能、最近请求
   {
     hits: [['Only allow this GitHub App to be installed on the @octocat account.', '仅允许将此 GitHub 应用安装在 @octocat 帐户上。']],
     misses: ['Only allow this GitHub App to be installed on the octocat account.']
@@ -1718,8 +1718,8 @@ describe('应用设置页的 Web 钩子请求记录', () => {
   const ORG_HOOK: readonly PageKey[] = ['common', 'org-settings']
 
   it.each([
-    ['Recent deliveries', '最近请求', '最近交付'],
-    ['Recent Deliveries', '最近请求', '最近交付'],
+    ['Recent deliveries', '最近请求', '最近请求'],
+    ['Recent Deliveries', '最近请求', '最近请求'],
     ['Redeliver', '重新请求', '重新传递'],
     ['redelivery', '重新请求', '重新传递'],
     ['Redeliver payload?', '重新请求有效负载？', '重新传递有效负载？'],

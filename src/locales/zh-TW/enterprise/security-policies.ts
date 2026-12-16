@@ -1,7 +1,9 @@
 import type { PageDictionary } from '../../../core/types'
+import { mergeDictionaries } from '../helpers'
+import customPatterns from '../secret-patterns'
 
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
-export default {
+export default mergeDictionaries(customPatterns, {
   scoped: {
     'Show configuration': '檢視設定',
     'Pattern configuration': '模式設定',
@@ -35,43 +37,6 @@ export default {
     'Enforce for repository and organization owners': '對儲存庫和組織擁有者強制執行',
     'Block repository and organization owners from changing settings.': '禁止儲存庫和組織擁有者變更設定。',
     'limitations of autofix': '自動修正的限制',
-    'New custom pattern': '新增自訂模式',
-    'Pattern name *': '模式名稱 *',
-    'Pattern name': '模式名稱',
-    'A distinctive name for the pattern': '方便辨識此模式的名稱',
-    'This cannot be edited after saving.': '儲存後無法編輯。',
-    'Secret format (specified as a regular expression) *': '機密格式（以規則運算式指定）*',
-    'Secret format (specified as a regular expression)': '機密格式（以規則運算式指定）',
-    'The pattern for the secret, specified as a regular expression.': '以規則運算式指定的機密模式。',
-    'Learn more about defining custom patterns.': '進一步瞭解如何定義自訂模式。',
-    'Less options': '收合選項',
-    'Before secret': '機密之前',
-    'After secret': '機密之後',
-    'Additional match requirements': '其他比對條件',
-    'Add extra patterns that detected secrets must or must not match, e.g. "[a-z]" would ensure any detected secrets contain at least one lowercase character.':
-      '新增偵測到的機密必須符合或不得符合的模式。例如，使用「[a-z]」可確保偵測到的機密至少包含一個小寫字母。',
-    'Add requirement': '新增條件',
-    'Test string *': '測試字串 *',
-    'Test string': '測試字串',
-    'Provide a sample test string to make sure your configuration matches the patterns you expect.':
-      '提供測試字串範例，確認設定能如預期比對模式。',
-    'Patterns must be published to be included in push protection. Enable push protection for this pattern under':
-      '模式必須先發佈才能用於推送保護。如要為此模式啟用推送保護，請前往',
-    'Pattern configurations.': '模式設定。',
-    'Additional secret format': '其他機密格式',
-    'Generate with AI': '使用 AI 產生',
-    'Generate with Al': '使用 AI 產生',
-    'Generate regular expression': '產生規則運算式',
-    'I want a regular expression that *': '我需要能達成以下目的的規則運算式 *',
-    'I want a regular expression that': '我需要能達成以下目的的規則運算式',
-    'finds a valid URL that starts with http or https and contains the word CompanyXYZ':
-      '找出以 http 或 https 開頭且包含 CompanyXYZ 這個單字的有效網址',
-    'Examples of what I am looking for': '我希望比對到的範例',
-    'This AI-powered feature may produce inaccurate results. Double-check the expressions generated and make any necessary adjustments.':
-      '這項 AI 功能可能會產生不正確的結果。請仔細檢查產生的運算式，並視需要調整。',
-    'Generate suggestions': '產生建議',
-    'Field cannot be blank': '欄位不得空白',
-    'No expressions were generated. Please retry with a different description.': '未產生任何運算式。請改用其他描述再試一次。',
     'Policy changes saved.': '已儲存政策變更。',
     'Search organizations...': '搜尋組織…',
     'No organizations found.': '找不到組織。',
@@ -145,7 +110,6 @@ export default {
     'Repository admins cannot enable or disable GitHub Code Quality.': '儲存庫管理員無法啟用或停用 GitHub 程式碼品質。'
   },
   regexp: [
-    [/^-\s*(\d[\d,]*) match(?:es)?$/, '－ $1 個相符項目'],
     [/^Organization will not be able to enable any ?Advanced Security features\.$/, '組織將無法啟用任何進階安全性功能。'],
     [/^Select organizations \((\d[\d,]*)\)$/, '選取組織 ($1)'],
     [/^-? ?Finding matches(?:\.{2,3}|…)$/, '正在尋找相符項目…'],
@@ -189,4 +153,4 @@ export default {
     ]
   ],
   inline: [[/^\{#\}of\{#\}repositor(?:y|ies) selected$/, '{#}/{#} 個儲存庫已選取']]
-} satisfies PageDictionary
+}) satisfies PageDictionary

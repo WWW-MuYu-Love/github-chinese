@@ -156,10 +156,19 @@ describe('detectPages', () => {
     ['https://github.com/users/octocat/__proto__', ['common', 'profile']],
     ['https://github.com/organizations/vuejs/constructor', ['common', 'organization']],
     // 组织 / 企业安全概览
-    ['https://github.com/orgs/vuejs/security', ['common', 'organization', 'security']],
-    ['https://github.com/orgs/vuejs/security/overview', ['common', 'organization', 'security']],
-    ['https://github.com/orgs/vuejs/security/alerts/secret-scanning', ['common', 'organization', 'security']],
-    ['https://github.com/orgs/vuejs/security/campaigns/new', ['common', 'organization', 'security']],
+    ['https://github.com/orgs/vuejs/security', ['common', 'organization', 'security', 'org-security', 'enterprise-security-filters']],
+    [
+      'https://github.com/orgs/vuejs/security/overview',
+      ['common', 'organization', 'security', 'org-security', 'enterprise-security-filters']
+    ],
+    [
+      'https://github.com/orgs/vuejs/security/alerts/secret-scanning',
+      ['common', 'organization', 'security', 'org-security', 'enterprise-security-filters']
+    ],
+    [
+      'https://github.com/orgs/vuejs/security/campaigns/new',
+      ['common', 'organization', 'security', 'org-security', 'enterprise-security-filters']
+    ],
     ['https://github.com/enterprises/acme/security', ['common', 'security', 'enterprise']],
     ['https://github.com/enterprises/acme/security/coverage', ['common', 'security', 'enterprise', 'enterprise-security-filters']],
     ['https://github.com/enterprises/acme/security/risk', ['common', 'security', 'enterprise', 'enterprise-security-filters']],

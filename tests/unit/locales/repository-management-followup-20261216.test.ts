@@ -23,7 +23,7 @@ describe.each([
     provider: '提供程序模式',
     secretTypes: '机密类型',
     automation: '自动化',
-    httpFailure: '最近一次交付失败。无效的 HTTP 响应：403。',
+    httpFailure: '最近一次请求失败。无效的 HTTP 响应：403。',
     codeql: 'CodeQL 在默认分支检测到受支持的语言后，将自动执行首次扫描。'
   },
   {
@@ -40,7 +40,7 @@ describe.each([
     provider: '提供者模式',
     secretTypes: '機密類型',
     automation: '自動化',
-    httpFailure: '上次傳遞失敗。無效的 HTTP 回應：403。',
+    httpFailure: '上次請求失敗。無效的 HTTP 回應：403。',
     codeql: 'CodeQL 在預設分支偵測到支援的語言後，將自動執行首次掃描。'
   }
 ])('存储库管理真实结构与页面范围（$name）', locale => {

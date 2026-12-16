@@ -22,8 +22,8 @@ export default {
     'We will also send events from this repository to your': '我們也會將此儲存庫的事件傳送到你的',
     'organization webhooks': '組織 Web 鉤子',
     'This hook has never been triggered.': '此 Web 鉤子從未觸發過。',
-    'Last delivery was successful.': '上次傳遞成功。',
-    'Last delivery was not successful.': '上次傳遞失敗。',
+    'Last delivery was successful.': '上次請求成功。',
+    'Last delivery was not successful.': '上次請求失敗。',
     // 列表项状态图标的链接（指向最近传递）
     Deliveries: '傳遞記錄',
     'Delete webhook?': '刪除 Web 鉤子？',
@@ -74,7 +74,7 @@ export default {
     'Delete webhook': '刪除 Web 鉤子',
 
     // 最近传递
-    'Recent Deliveries': '最近傳遞',
+    'Recent Deliveries': '最近請求',
     'Loading deliveries…': '正在載入傳遞記錄…',
     'Loading deliveries...': '正在載入傳遞記錄...',
     'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 鉤子觸發後，詳細的傳遞資訊會顯示在這裡。',
@@ -270,6 +270,8 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此儲存庫未安裝任何 GitHub 應用程式。'
   },
   scoped: {
+    '/ Manage webhook': '/ 管理 Web 鉤子',
+    Webhook: 'Web 鉤子',
     'is missing a scheme': '缺少通訊協定',
     'Closure requests for license compliance alerts': '授權條款合規警示關閉要求',
     'License compliance alert closure request was created, cancelled, or received a response (approved or rejected).':
@@ -295,7 +297,7 @@ export default {
     'event.': '事件。',
     'Send me': '傳送',
     everything: '所有事件',
-    'Recent deliveries': '最近傳遞',
+    'Recent deliveries': '最近請求',
     redelivery: '重新傳遞',
     Request: '請求',
     Response: '回應',
@@ -330,7 +332,7 @@ export default {
     // 列表：传递失败原因、删除确认（含 URL）
     [
       /^Last delivery was not successful\. (.+)$/,
-      (_, reason: string) => '上次傳遞失敗。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '無效的 HTTP 回應：$1。')
+      (_, reason: string) => '上次請求失敗。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '無效的 HTTP 回應：$1。')
     ],
     [
       /^This action cannot be undone\. Future events will no longer be delivered to this webhook \((\S+)\)(\.?)$/,

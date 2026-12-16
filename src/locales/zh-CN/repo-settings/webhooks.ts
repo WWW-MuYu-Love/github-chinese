@@ -1,7 +1,7 @@
 import type { PageDictionary } from '../../../core/types'
 
 /**
- * 存储库设置 · Web 钩子 / 集成：Web 钩子列表、添加 / 编辑表单、事件列表、最近交付与重新传递，
+ * 存储库设置 · Web 钩子 / 集成：Web 钩子列表、添加 / 编辑表单、事件列表、最近请求与重新传递，
  * 电子邮件通知、自动链接引用、已安装的 GitHub 应用。
  * 译法沿用组织设置 Web 钩子页（org-settings/webhooks.ts，均为 scoped）。
  */
@@ -17,9 +17,9 @@ export default {
     'We will also send events from this repository to your': '我们也会将此存储库的事件发送到你的',
     'organization webhooks': '组织 Web 钩子',
     'This hook has never been triggered.': '此 Web 钩子从未触发过。',
-    'Last delivery was successful.': '最近一次交付成功。',
-    'Last delivery was not successful.': '最近一次交付失败。',
-    // 列表项状态图标的链接（指向最近交付）
+    'Last delivery was successful.': '最近一次请求成功。',
+    'Last delivery was not successful.': '最近一次请求失败。',
+    // 列表项状态图标的链接（指向最近请求）
     Deliveries: '交付记录',
     'Delete webhook?': '删除 Web 钩子？',
     'This action cannot be undone. Future events will no longer be delivered to this webhook':
@@ -65,8 +65,8 @@ export default {
     'Hook already exists on this repository': '此存储库已存在相同的 Web 钩子',
     'Delete webhook': '删除 Web 钩子',
 
-    // 最近交付
-    'Recent Deliveries': '最近交付',
+    // 最近请求
+    'Recent Deliveries': '最近请求',
     'Loading deliveries…': '正在加载交付记录…',
     'Loading deliveries...': '正在加载交付记录...',
     'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 钩子触发后，这里将显示详细的交付信息。',
@@ -250,6 +250,8 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此存储库未安装任何 GitHub 应用。'
   },
   scoped: {
+    '/ Manage webhook': '/ 管理 Web 钩子',
+    Webhook: 'Web 钩子',
     'is missing a scheme': '缺少协议',
     'Closure requests for license compliance alerts': '许可证合规警报关闭请求',
     'License compliance alert closure request was created, cancelled, or received a response (approved or rejected).':
@@ -274,7 +276,7 @@ export default {
     'event.': '事件。',
     'Send me': '发送',
     everything: '所有事件',
-    'Recent deliveries': '最近交付',
+    'Recent deliveries': '最近请求',
     redelivery: '重新传递',
     Request: '请求',
     Response: '响应',
@@ -309,7 +311,7 @@ export default {
     // 列表：交付失败原因、删除确认（含 URL）
     [
       /^Last delivery was not successful\. (.+)$/,
-      (_, reason: string) => '最近一次交付失败。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '无效的 HTTP 响应：$1。')
+      (_, reason: string) => '最近一次请求失败。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '无效的 HTTP 响应：$1。')
     ],
     [
       /^This action cannot be undone\. Future events will no longer be delivered to this webhook \((\S+)\)(\.?)$/,

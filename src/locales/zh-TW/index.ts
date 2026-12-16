@@ -1,3 +1,6 @@
+import orgSecurity from './org-security'
+import secretPatterns from './secret-patterns'
+import dependencyInsights from './dependency-insights'
 import type { LocaleBundle } from '../../core/types'
 import actions from './actions'
 import auth from './auth'
@@ -96,6 +99,9 @@ export const zhTW: LocaleBundle = [
   ['enterprise-actions-policy', enterpriseActionsPolicy],
   ['enterprise-ai-usage', enterpriseAiUsage],
   ['enterprise-security-filters', enterpriseSecurityFilters],
+  ['org-security', orgSecurity],
+  ['secret-patterns', secretPatterns],
+  ['dependency-insights', dependencyInsights],
   ['license-policy', licensePolicy],
   ['features', features],
   ['mcp', mcp],

@@ -253,6 +253,8 @@ export default {
     'I understand, update the default branch.': '我瞭解，更新預設分支。'
   },
   scoped: {
+    'This property cannot be empty': '此屬性不能空白',
+    'Preview:': '預覽：',
     'Reset options': '重設選項',
     'Reset to the last used value': '重設為上次使用的值',
     'No change to undo': '沒有可復原的變更',

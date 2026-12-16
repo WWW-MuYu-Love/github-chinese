@@ -323,6 +323,24 @@ export default {
     'You are viewing the README and pinned repositories as a public user.': '你正以公开用户身份查看自述文件和置顶存储库。'
   },
   scoped: {
+    'Security Managers for': '安全管理员',
+    'Enterprise owners for': '企业所有者',
+    'Added by an enterprise administrator.': '由企业管理员添加。',
+    'We couldn’t find any matching teams.': '未找到匹配的团队。',
+    'Enterprise owners': '企业所有者',
+    'We couldn’t find any matching Security Managers.': '未找到匹配的安全管理员。',
+    'Enterprise owners have complete control over the': '企业所有者完全控制',
+    'enterprise to which this organization belongs.': '此组织所属的企业。',
+    'Learn more about roles in an enterprise': '详细了解企业中的角色',
+    '. Only enterprise owners can add or remove other enterprise owners.': '。只有企业所有者可以添加或移除其他企业所有者。',
+    'Learn more about adding and removing owners': '详细了解如何添加和移除所有者',
+    'An enterprise owner may either be an organization owner, an organization member, or unaffiliated with the organization. If an enterprise owner is added as a member of an organization they will consume a seat from the available licenses.':
+      '企业所有者可以是组织所有者、组织成员，也可以不属于此组织。企业所有者作为成员加入组织后，将占用一个可用许可证席位。',
+    'Find an owner…': '查找所有者…',
+    'Members can be assigned to teams and collaborate on repositories.': '成员可以分配到团队，并在存储库中协作。',
+    'Organization role': '组织角色',
+    Unaffiliated: '未关联',
+    'We couldn’t find any matching owners.': '未找到匹配的所有者。',
     'Advanced Security onboarding': '高级安全入门',
     'Get started with Advanced Security': '开始使用高级安全',
     'Advanced Security trial': '高级安全试用',
@@ -475,6 +493,7 @@ export default {
     'hosted-larger': '更大的托管'
   },
   regexp: [
+    [/^(\d[\d,]*) enterprise owners? in the ([\w.-]+) enterprise$/, '$2 企业中的 $1 位企业所有者'],
     [/^Part of ([\w.-]+)$/, '隶属于 $1'],
     [/^Your trial expires in (\d[\d,]*) days?$/, '你的试用期将在 $1 天后结束'],
 

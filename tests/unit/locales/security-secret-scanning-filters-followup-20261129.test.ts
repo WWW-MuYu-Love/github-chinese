@@ -12,7 +12,7 @@ const STRINGS = [
   ['Repository content', '存储库内容', '儲存庫內容'],
   ['Commit metadata', '提交元数据', '提交中繼資料'],
   ['Commit comments', '提交评论', '提交留言'],
-  ['Actions logs', 'Actions 日志', 'Actions 記錄'],
+  ['Actions logs', '操作日志', '動作記錄'],
   ['Clear locations', '清除位置', '清除位置'],
   ['Clear validity', '清除有效性', '清除有效性'],
   ['Assignee', '受理人', '負責人'],

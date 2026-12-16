@@ -21,7 +21,7 @@ const EVENTS: Readonly<Record<string, string>> = {
 }
 
 /**
- * 组织 Web 钩子：列表、添加 / 编辑表单、事件选择、最近交付。
+ * 组织 Web 钩子：列表、添加 / 编辑表单、事件选择、最近请求。
  * 表单与存储库 Web 钩子相同；存储库设置已收录为 static 的表单文字与事件名不再重复，
  * 这里只放存储库设置未收录为 static 的短词与事件，全部放 scoped。
  */
@@ -54,7 +54,7 @@ export default {
     'Send me everything.': '发送所有事件。',
     'Okay, that hook was successfully created.': '已成功创建该 Web 钩子。',
     'Okay, this hook was successfully updated.': '已成功更新该 Web 钩子。',
-    'Recent deliveries': '最近交付',
+    'Recent deliveries': '最近请求',
     redelivery: '重新传递',
     Request: '请求',
     Response: '响应',

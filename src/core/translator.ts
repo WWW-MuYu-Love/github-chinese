@@ -64,6 +64,7 @@ import {
   SCANNING_TITLES,
   SKIP_TAG_RELEASE_SELECTORS,
   SUB_ISSUE_ACTION_TOOLTIP_SELECTOR,
+  SUB_ISSUE_STATUS_SELECTOR,
   TRANSLATABLE_ATTRIBUTES
 } from './ignore'
 import {
@@ -178,7 +179,8 @@ const TIME_FALLBACK_ATTRIBUTES: readonly string[] = ['datetime', 'time-zone', 'f
 const TIME_FALLBACK_DATE_RE =
   /^(?:on )?(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) ([1-9]|[12]\d|3[01]), (\d{4})$/
 /** 组件升级前也可能由服务端输出相对时间或带时刻的日期。 */
-const TIME_FALLBACK_RELATIVE_RE = /^(?:(?:about |almost |over )?(?:\d+|an?|one) (?:second|minute|hour|day|week|month|year)s? ago|just now|now|yesterday|today|tomorrow)$/
+const TIME_FALLBACK_RELATIVE_RE =
+  /^(?:(?:about |almost |over )?(?:\d+|an?|one) (?:second|minute|hour|day|week|month|year)s? ago|just now|now|yesterday|today|tomorrow)$/
 const TIME_FALLBACK_CLOCK_RE = /,? \d{1,2}:[0-5]\d(?: [AP]M)?$/
 const TIME_FALLBACK_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 /** GitHub 的账单明细会原生输出“1月 2026”；只在日期标识列调整为中文年月顺序。 */
@@ -238,7 +240,8 @@ const REENTRY_SELECTOR = [
   SCANNING_REENTRY_SELECTOR,
   PULL_CHECK_SUMMARY_FRAGMENT_SELECTOR,
   PACKAGE_VERSION_BADGE_SELECTOR,
-  SUB_ISSUE_ACTION_TOOLTIP_SELECTOR
+  SUB_ISSUE_ACTION_TOOLTIP_SELECTOR,
+  SUB_ISSUE_STATUS_SELECTOR
 ].join(', ')
 const RELEASE_SELECTOR = SKIP_TAG_RELEASE_SELECTORS.join(', ')
 /** 重新进入区域不越过的祖先：跳过标签、时间元素、显式退出标记、纯代码容器 */
@@ -643,9 +646,12 @@ export function createTranslator(options: TranslatorOptions): Translator {
     timeAllowed: element => !timePositions.get(element),
     translate: key => matcher.translateTimeInline(key, pages),
     inline: key => matcher.translateInline(key, pages),
-    write: (node, source, value, parent) => writeTranslation(node, source, value, {
-      host: parent, getHoverSource: () => sourceTextOf(parent), forceHover: true
-    }),
+    write: (node, source, value, parent) =>
+      writeTranslation(node, source, value, {
+        host: parent,
+        getHoverSource: () => sourceTextOf(parent),
+        forceHover: true
+      }),
     release: (node, written) => {
       if (translatedValues.get(node) !== written || !records.ownText(node)) return
       if (active && node.isConnected && node.parentElement && !insideSkipped(node.parentElement)) {
@@ -1048,39 +1054,41 @@ export function createTranslator(options: TranslatorOptions): Translator {
   const dependabotCheckLinks = new Set<Element>()
   const packageVersionBadges = new Set<Element>()
   const discussionAdminNodes = new Set<Text>()
-  const subIssueActionTooltips = new Set<Element>()
+  const subIssueNativeControls = new Set<Element>()
 
-  /** 子议题操作提示位于受保护的树项标题中；只放行与原生省略号按钮关联的固定提示。 */
-  function isSubIssueActionTooltip(element: Element): boolean {
-    if (!pages.includes('issues') || !safeMatches(element, SUB_ISSUE_ACTION_TOOLTIP_SELECTOR)) return false
+  /** 子议题原生控件位于受保护的树项标题中；只放行固定操作提示与已知状态说明。 */
+  function isSubIssueNativeControl(element: Element): boolean {
+    const status = safeMatches(element, SUB_ISSUE_STATUS_SELECTOR)
+    if (!pages.includes('issues') || (!status && !safeMatches(element, SUB_ISSUE_ACTION_TOOLTIP_SELECTOR))) return false
     const button = element.previousElementSibling
     const content = element.closest('.PRIVATE_TreeView-item-content-text')
     if (
-      !element.id ||
-      button?.getAttribute('aria-labelledby') !== element.id ||
+      (!status && (!element.id || button?.getAttribute('aria-labelledby') !== element.id)) ||
       element.childNodes.length !== 1 ||
       !isTextNode(element.firstChild) ||
-      normalizeText(records.peekText(element.firstChild)) !== 'More list item action bar'
+      normalizeText(records.peekText(element.firstChild)) !== (status ? 'Backlog' : 'More list item action bar')
     )
       return false
     for (let current: Element | null = element; current; current = current.parentElement) {
       if (safeMatches(current, HARD_SKIP_SELECTOR) || (current !== content && elementMatches(ignore, current))) return false
     }
-    subIssueActionTooltips.add(element)
+    subIssueNativeControls.add(element)
     return true
   }
 
   /** 按变动附近的树项补判，支持先插入提示、后关联按钮，以及节点复用。 */
-  function refreshSubIssueActionTooltips(roots: Iterable<Element>): void {
+  function refreshSubIssueNativeControls(roots: Iterable<Element>): void {
     if (!pages.includes('issues')) return
     const candidates = new Set<Element>()
     for (const root of roots) {
       if (!root.isConnected) continue
       if (safeMatches(root, SUB_ISSUE_ACTION_TOOLTIP_SELECTOR)) candidates.add(root)
+      if (safeMatches(root, SUB_ISSUE_STATUS_SELECTOR)) candidates.add(root)
       const content = root.closest('.PRIVATE_TreeView-item-content-text')
       for (const tooltip of (content ?? root).querySelectorAll('span[data-component="Tooltip"][popover]')) candidates.add(tooltip)
+      for (const status of (content ?? root).querySelectorAll(SUB_ISSUE_STATUS_SELECTOR)) candidates.add(status)
     }
-    for (const tooltip of candidates) if (isSubIssueActionTooltip(tooltip)) walkTree(tooltip, 'translate')
+    for (const tooltip of candidates) if (isSubIssueNativeControl(tooltip)) walkTree(tooltip, 'translate')
   }
 
   /** 仅放行原生管理员署名的第一个文本节点；作者姓名、登录名和正文仍使用原有保护。 */
@@ -1294,7 +1302,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
       isReentry(element, pages.includes('security')) ||
       isPullCheckSummaryFragment(element) ||
       isPackageVersionBadge(element) ||
-      isSubIssueActionTooltip(element)
+      isSubIssueNativeControl(element)
     )
   }
 
@@ -1377,8 +1385,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
     // 参与者名称可由应用或团队自定义；只翻译关联原生删除按钮的提示前缀。
     if (
       ((pages.includes('repo-settings') && /^\/[^/]+\/[^/]+\/settings\/(?:actions\/)?rules\/[^/]+\/?$/.test(host.location.pathname)) ||
-        (pages.includes('enterprise') && /^\/enterprises\/[^/]+\/settings\/policies\/(?:repositories|code|actions)\/[^/]+\/?$/.test(host.location.pathname))) &&
-      parent?.matches('[data-telemetry-action="settings.actor_list.remove"] + [data-component="Tooltip"]') &&
+        (pages.includes('enterprise') &&
+          /^\/enterprises\/[^/]+\/settings\/policies\/(?:repositories|code|actions)\/[^/]+\/?$/.test(host.location.pathname))) &&
+      parent?.matches(
+        ':is([data-telemetry-action="settings.actor_list.remove"], [data-telemetry-action="repo.ruleset_form.delete_environment"]) + [data-component="Tooltip"]'
+      ) &&
       parent.children.length === 0 &&
       parent.id &&
       parent.previousElementSibling?.getAttribute('aria-labelledby')?.split(/\s+/).includes(parent.id) &&
@@ -2833,8 +2844,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
       syncNativeLabel(runnerComments, control, null)
       return
     }
-    syncNativeLabel(runnerComments, control, node, source =>
-      matcher.contextual(source, pages).find(([selector]) => safeMatches(label, selector))?.[1]
+    syncNativeLabel(
+      runnerComments,
+      control,
+      node,
+      source => matcher.contextual(source, pages).find(([selector]) => safeMatches(label, selector))?.[1]
     )
   }
 
@@ -3054,13 +3068,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const month = date ? TIME_FALLBACK_MONTHS.indexOf(date[1]!.slice(0, 3)) : -1
     const parsed = date ? new Date(Date.UTC(Number(date[3]), month, Number(date[2]))) : null
     const timeZone = element.closest('[time-zone]')?.getAttribute('time-zone') || undefined
-    if (!relative && (
-      !date ||
-      parsed?.getUTCFullYear() !== Number(date[3]) ||
-      parsed.getUTCMonth() !== month ||
-      parsed.getUTCDate() !== Number(date[2]) ||
-      (datetime !== null && !matchesTimeFallbackDate(time, Number(date[3]), month, Number(date[2]), timeZone))
-    )) {
+    if (
+      !relative &&
+      (!date ||
+        parsed?.getUTCFullYear() !== Number(date[3]) ||
+        parsed.getUTCMonth() !== month ||
+        parsed.getUTCDate() !== Number(date[2]) ||
+        (datetime !== null && !matchesTimeFallbackDate(time, Number(date[3]), month, Number(date[2]), timeZone)))
+    ) {
       restoreTimeFallback(element)
       return
     }
@@ -3069,7 +3084,9 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const translated =
       datetime !== null && features.timeFormat
         ? formatTime(features.timeFormat, time, { lang: timeLang, timeZone })
-        : affixes ? translate(normalized) ?? normalized : translate(source)
+        : affixes
+          ? (translate(normalized) ?? normalized)
+          : translate(source)
     if (translated === undefined) {
       restoreTimeFallback(element)
       return
@@ -3298,7 +3315,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
     if (safeMatches(scope, HARD_SKIP_SELECTOR)) return
     if (pages.includes('issues')) {
       for (const tooltip of scope.querySelectorAll('span[data-component="Tooltip"][popover]')) {
-        if (isSubIssueActionTooltip(tooltip)) walkTree(tooltip, mode)
+        if (isSubIssueNativeControl(tooltip)) walkTree(tooltip, mode)
+      }
+      for (const status of scope.querySelectorAll(SUB_ISSUE_STATUS_SELECTOR)) {
+        if (isSubIssueNativeControl(status)) walkTree(status, mode)
       }
     }
     if (pages.includes('packages')) {
@@ -3569,7 +3589,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     refreshAutoCheckValidity()
     refreshDependabotCheckSummaries([...roots, ...changed.keys(), ...reshaped, ...rewritten])
     refreshDiscussionAdminIdentities([...roots, ...changed.keys(), ...reshaped, ...rewritten])
-    refreshSubIssueActionTooltips([...roots, ...changed.keys(), ...reshaped, ...rewritten])
+    refreshSubIssueNativeControls([...roots, ...changed.keys(), ...reshaped, ...rewritten])
     refreshMarkdownCopyControls([...roots, ...changed.keys(), ...reshaped])
     refreshMarkdownClampControls([...roots, ...changed.keys(), ...reshaped, ...rewritten])
     refreshCollapsedCodeHiddenLineLabelsFromMutations(mutations)
@@ -3608,11 +3628,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
 
   function processRoots(roots: ReadonlySet<Element>): void {
     rejudgeContextualNodes()
-    for (const tooltip of [...subIssueActionTooltips]) {
-      if (!tooltip.isConnected || !isSubIssueActionTooltip(tooltip)) {
+    for (const tooltip of [...subIssueNativeControls]) {
+      if (!tooltip.isConnected || !isSubIssueNativeControl(tooltip)) {
         restoreSubtree(tooltip)
         forgetWithin(tooltip)
-        subIssueActionTooltips.delete(tooltip)
+        subIssueNativeControls.delete(tooltip)
       }
     }
     for (const control of [...packageCopyControls]) translatePackageCopyControl(control)
@@ -4151,7 +4171,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
 
   // ---------- 项目默认视图 ----------
 
-  // 默认视图名位于用户内容忽略区域，只翻译原生导航标签中的三个预置名称。
+  // 默认视图名位于用户内容忽略区域，只翻译原生导航标签中的预置名称与默认编号名称。
   const projectViewSelector = '#memex-root a[data-view-navigation-tab][role="tab"]'
   const projectViewNodes = new Map<Element, Text>()
   function refreshProjectViews(elements: Iterable<Element>): void {
@@ -4174,7 +4194,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
         node &&
         source !== CONTESTED &&
         source !== null &&
-        ['Table', 'Board', 'Roadmap'].includes(normalizeText(source))
+        (['Table', 'Board', 'Roadmap'].includes(normalizeText(source)) || /^View \d+$/.test(normalizeText(source)))
       const translated = allowed ? translate(source) : undefined
       if (previous && (previous !== node || translated === undefined)) records.restoreText(previous)
       if (node && allowed && translated !== undefined) {
@@ -4756,7 +4776,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
       if (root) restoreSubtree(root)
       for (const node of contextualNodes) records.restoreText(node)
       for (const node of discussionAdminNodes) records.restoreText(node)
-      for (const tooltip of subIssueActionTooltips) restoreSubtree(tooltip)
+      for (const tooltip of subIssueNativeControls) restoreSubtree(tooltip)
       for (const nodes of auditDetailsTables.values()) for (const node of nodes) records.restoreText(node)
       for (const [tab, node] of projectViewNodes) {
         records.restoreText(node)
@@ -4797,7 +4817,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
       records.clear()
       contextualNodes.clear()
       discussionAdminNodes.clear()
-      subIssueActionTooltips.clear()
+      subIssueNativeControls.clear()
       auditDetailsTables.clear()
       projectViewNodes.clear()
       pullCheckTitleNodes.clear()

@@ -1,5 +1,6 @@
 import type { PageDictionary } from '../../../core/types'
 import { joinCjk } from '../helpers'
+import { translateOptionName } from './templates'
 
 /**
  * 项目（新版 Projects）：字段。
@@ -38,7 +39,7 @@ const FIELD_NAMES_LOWER = new Map(Object.entries(FIELD_NAMES).map(([name, zh]) =
 
 /** 已知字段名返回译文（不区分大小写），其余（用户自定义字段）原样返回 */
 export function translateFieldName(name: string): string {
-  return FIELD_NAMES[name] ?? FIELD_NAMES_LOWER.get(name.toLowerCase()) ?? name
+  return FIELD_NAMES[name] ?? FIELD_NAMES_LOWER.get(name.toLowerCase()) ?? name.replace(/^Iteration (\d+)$/, '迭代 $1')
 }
 
 /** 字段名正则片段（不含捕获组），长名在前 */
@@ -201,6 +202,13 @@ export default {
       '現在可以為專案新增建立時間、關閉時間和更新時間欄位以追蹤議題和拉取請求的建立、關閉或上次更新時間。'
   },
   scoped: {
+    "Options don't sync with issues because": '選項未與議題同步，因為',
+    'Sync with issue status': '與議題狀態同步',
+    'is off.': '已關閉。',
+    'Learn about syncing statuses': '了解狀態同步',
+    Item: '項目',
+    Action: '動作',
+    'Create project field': '建立專案欄位',
     // 通用文本（仅项目页生效）
     'Save and create': '儲存並建立',
     'Title cannot be blank': '標題不能空白',
@@ -291,7 +299,10 @@ export default {
       (_, name: string) => pangu(`${translateFieldName(name)}欄位由 GitHub 建立且無法重新命名。`)
     ],
     // 原文是 field actions；去掉引号后「開啟狀態的動作」有歧义，补「欄位」：開啟狀態欄位的動作
-    [/^Open field actions for (.+)$/, (_, name: string) => joinCjk(joinCjk('開啟', translateFieldName(name)), '欄位的動作')],
+    [
+      /^Open field actions for (.+)$/,
+      (_, name: string) => joinCjk(joinCjk('開啟', translateOptionName(translateFieldName(name))), '欄位的動作')
+    ],
     [/^Move field (.+)$/, (_, name: string) => joinCjk('移動欄位', translateFieldName(name))],
     [new RegExp(`^(${FIELD_NAME_SOURCE}) options$`), (_, name: string) => `${translateFieldName(name)}選項`],
     [/^Add ([a-z][\w -]*)…$/, (_, name: string) => pangu(`新增${translateFieldName(name)}…`)],

@@ -101,6 +101,7 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '瞭解 GitHub 頁面網站的可見度。'
   },
   scoped: {
+    'GitHub Page visibility is public': 'GitHub 頁面可見性為公開',
     'By GitHub Actions': '由 GitHub Actions 提供',
     'Package a Hugo site.': '封裝 Hugo 網站。',
     'Static HTML': '靜態 HTML',

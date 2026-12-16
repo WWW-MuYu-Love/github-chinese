@@ -93,6 +93,13 @@ export default {
     'closed this as completed in': '在下列提交中關閉了此警示並標示為完成'
   },
   scoped: {
+    'Filter by validity': '依有效性篩選',
+    'Filter by location': '依位置篩選',
+    'Filter by closure reason': '依關閉原因篩選',
+    'Service providers': '服務提供者',
+    'Results Type': '結果類型',
+    'Custom pattern edited': '自訂模式已編輯',
+    'Custom pattern deleted': '自訂模式已刪除',
     'Visit your': '請前往你的',
     'Advanced Security settings': '進階安全性設定',
     'to enable additional patterns.': '以啟用更多模式。',
@@ -103,7 +110,7 @@ export default {
     'Repository content': '儲存庫內容',
     'Commit metadata': '提交中繼資料',
     'Commit comments': '提交留言',
-    'Actions logs': 'Actions 記錄',
+    'Actions logs': '動作記錄',
     'Actions 日志': '操作記錄',
     'Owner email': '擁有者電子郵件',
     'Owner ID': '擁有者 ID',

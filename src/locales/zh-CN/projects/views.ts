@@ -520,7 +520,7 @@ export default {
   regexp: [
     // 视图
     // 视图名、列名等用户内容两侧不加引号（原文没有引号），中英文之间由 joinCjk 补空格
-    [/^View options for (.+)$/, (_, name: string) => joinCjk(name, '的视图选项')],
+    [/^View options for (.+)$/, (_, name: string) => joinCjk(name.replace(/^View (\d+)$/, '视图 $1'), '的视图选项')],
     [/^Save display options for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('保存', name), '的显示选项')}？`],
     [/^Save filters for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('保存', name), '的筛选器')}？`],
     [/^Save filters and display options for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('保存', name), '的筛选器和显示选项')}？`],

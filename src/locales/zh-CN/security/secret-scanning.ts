@@ -87,6 +87,13 @@ export default {
     'closed this as completed in': '在以下提交中完成并关闭了此警报'
   },
   scoped: {
+    'Filter by validity': '按有效性筛选',
+    'Filter by location': '按位置筛选',
+    'Filter by closure reason': '按关闭原因筛选',
+    'Service providers': '服务提供商',
+    'Results Type': '结果类型',
+    'Custom pattern edited': '自定义模式已编辑',
+    'Custom pattern deleted': '自定义模式已删除',
     'Visit your': '请访问你的',
     'Advanced Security settings': '高级安全设置',
     'to enable additional patterns.': '以启用更多模式。',
@@ -97,7 +104,7 @@ export default {
     'Repository content': '存储库内容',
     'Commit metadata': '提交元数据',
     'Commit comments': '提交评论',
-    'Actions logs': 'Actions 日志',
+    'Actions logs': '操作日志',
     'Actions 日志': '操作日志',
     'Owner email': '所有者邮箱',
     'Owner ID': '所有者 ID',

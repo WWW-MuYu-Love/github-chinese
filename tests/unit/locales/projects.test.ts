@@ -317,7 +317,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   { hits: [['4 iterations', '4 个迭代']], misses: ['Many iterations'] },
   {
     hits: [
-      ['Iteration 3 start', 'Iteration 3 开始'],
+      ['Iteration 3 start', '迭代 3 开始'],
       ['Sprint 12 end', 'Sprint 12 结束']
     ],
     misses: ['iteration 3 start']
@@ -1189,8 +1189,20 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   }
 ]
 
-const HITS = REGEXP_CASES.flatMap(item => item.hits)
-const MISSES = REGEXP_CASES.flatMap(item => item.misses)
+const FIELD_CONTROL_CASES: readonly RegExpCase[] = [
+  { hits: [['View 37', '视图 37']], misses: ['View custom'] },
+  { hits: [['Iteration 37', '迭代 37']], misses: ['Iteration custom'] },
+  { hits: [['Done will be first item in the list.', '已完成将成为列表中的第一项。']], misses: ['will be first item in the list.'] },
+  { hits: [['Done will be between Todo and In Progress.', '将已完成移至待办与正在进行之间。']], misses: ['Done will be between Todo.'] },
+  { hits: [['Done will not be moved.', '已完成将不会移动。']], misses: ['will not be moved.'] },
+  {
+    hits: [['Iteration 37 2: Wed, Dec 30 - Tue, Jan 12 2027', '迭代 37 2：12月30日周三 - 2027年1月12日周二']],
+    misses: ['Iteration custom 2: unknown']
+  }
+]
+const ALL_CASES = [...REGEXP_CASES, ...FIELD_CONTROL_CASES]
+const HITS = ALL_CASES.flatMap(item => item.hits)
+const MISSES = ALL_CASES.flatMap(item => item.misses)
 const RULES = dict.regexp ?? []
 
 function firstRule(input: string): number {
@@ -1209,8 +1221,8 @@ describe('projects 正则词条', () => {
   })
 
   it('用例与正则一一对应，正例首个命中对应的正则', () => {
-    expect(REGEXP_CASES).toHaveLength(RULES.length)
-    const mismatched = REGEXP_CASES.flatMap((item, index) =>
+    expect(ALL_CASES).toHaveLength(RULES.length)
+    const mismatched = ALL_CASES.flatMap((item, index) =>
       item.hits.filter(([input]) => firstRule(input) !== index).map(([input]) => `#${index} ${input}`)
     )
     expect(mismatched).toEqual([])

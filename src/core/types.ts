@@ -141,6 +141,10 @@ export const PAGE_KEYS = [
   'enterprise-actions-policy',
   'enterprise-ai-usage',
   'enterprise-security-filters',
+  // 组织安全中心复用企业安全报表，保留与存储库安全页的范围边界。
+  'org-security',
+  'secret-patterns',
+  'dependency-insights',
   'license-policy',
   'repository',
   'code',

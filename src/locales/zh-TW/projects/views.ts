@@ -523,7 +523,7 @@ export default {
   regexp: [
     // 视图
     // 视图名、列名等用户内容两侧不加引号（原文没有引号），中英文之间由 joinCjk 补空格
-    [/^View options for (.+)$/, (_, name: string) => joinCjk(name, '的檢視選項')],
+    [/^View options for (.+)$/, (_, name: string) => joinCjk(name.replace(/^View (\d+)$/, '檢視 $1'), '的檢視選項')],
     [/^Save display options for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('要儲存', name), '的顯示選項嗎')}？`],
     [/^Save filters for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('要儲存', name), '的篩選器嗎')}？`],
     [/^Save filters and display options for (.+)\?$/, (_, name: string) => `${joinCjk(joinCjk('要儲存', name), '的篩選器和顯示選項嗎')}？`],

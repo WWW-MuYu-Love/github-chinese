@@ -287,6 +287,11 @@ export default {
       '這些成員一律可以看到程式碼掃描、Dependabot 和機密掃描警示。'
   },
   scoped: {
+    'Block AI-detected secrets': '阻擋 AI 偵測到的機密',
+    "Use AI to block pushes containing secrets that don't match known patterns. This feature":
+      '使用 AI 阻擋含有不符合已知模式機密的推送。此功能',
+    'consumes AI credits': '會消耗 AI 額度',
+    'Your repository cannot consume AI credits.': '此儲存庫無法使用 AI 額度。',
     '(read-only)': '（唯讀）',
     'Validity checks:': '有效性檢查：',
     'Extended metadata:': '延伸中繼資料：',

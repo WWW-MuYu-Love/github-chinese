@@ -39,6 +39,8 @@ export const SKIP_TAG_RELEASE_SELECTORS: readonly string[] = [
   // Highcharts 图表（洞察页、规则集仪表板等）：图例、坐标轴标题、提示框（foreignObject 内的 HTML）、
   // 数据点与数据系列的无障碍名称都是界面文字；重绘时引擎按插入的文本重译
   'svg.highcharts-root',
+  // 依赖分析的原生安全图表：严重性坐标标签和筛选链接说明属于界面文字。
+  'package-dependencies-security-graph [data-graph-name="package-dependencies-security-insights"] > svg',
   // 社区贡献图与讨论浏览量图使用独立 SVG；只放行 GitHub 固定图表容器，用户 SVG 仍跳过
   '#community-insights-contributions svg.viz',
   '#discussion-page-views svg.viz',
@@ -443,6 +445,10 @@ export const SUB_ISSUE_ACTION_TOOLTIP_SELECTOR =
   '[role="tree"] [role="treeitem"] .PRIVATE_TreeView-item-content-text ' +
   '[class*="actionBar__"] > button[data-component="IconButton"][aria-haspopup="true"][aria-labelledby] + ' +
   'span[data-component="Tooltip"][popover]'
+
+/** 子议题树中的原生状态图标说明；相邻的议题标题仍受保护。 */
+export const SUB_ISSUE_STATUS_SELECTOR =
+  '.PRIVATE_TreeView-item-content-text [data-testid="nested-list-item-state-icon"] > [class*="LeadingVisual-"] > span.sr-only'
 
 /** 代码扫描将诊断界面插入代码表格；只重入警报说明，代码行仍整块跳过 */
 export const SCANNING_REENTRY_CLASS = 'code-scanning-alert-warning-message'

@@ -32,6 +32,10 @@ interface RegExpCase {
 
 /** 按词典中的正则顺序排列，每条正则至少一个正例、一个反例 */
 const REGEXP_CASES: readonly RegExpCase[] = [
+  {
+    hits: [['1,234 enterprise owners in the octo-enterprise enterprise', 'octo-enterprise 企业中的 1,234 位企业所有者']],
+    misses: ['enterprise owners in the octo-enterprise enterprise']
+  },
   { hits: [['Part of octo-labs', '隶属于 octo-labs']], misses: ['Part of a sentence'] },
   { hits: [['Your trial expires in 1 day', '你的试用期将在 1 天后结束']], misses: ['Your trial expires in several days'] },
   {

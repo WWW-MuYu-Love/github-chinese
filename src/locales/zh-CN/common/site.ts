@@ -51,6 +51,9 @@ function resumesOn(date: string): string {
 /** 会话提醒、全局横幅、Cookie 同意、单一登录横幅、错误页 */
 export default {
   static: {
+    'Tell us how your trial is going': '告诉我们你的试用体验',
+    'We want to make sure it’s been easy for you to set up your Enterprise Account.': '我们希望确认你在设置企业帐户时是否顺利。',
+    'Take our three-minute survey': '填写我们的三分钟问卷',
     // 会话提醒横幅：句子被链接拆成 “… window.” + “Reload” + “to refresh your session.”
     'You signed in with another tab or window.': '你已在其他标签页或窗口中登录。',
     'You signed out in another tab or window.': '你已在其他标签页或窗口中退出登录。',

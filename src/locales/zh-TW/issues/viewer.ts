@@ -342,6 +342,8 @@ export default {
     'Link could not be added. Try again.': '無法新增連結。請再試一次。'
   },
   scoped: {
+    'Checklist item options': '核取清單項目選項',
+    'Tracked by': '追蹤者',
     // 头部与正文头部（“– with”“No description provided.”等评论通用文字由通用词典处理）
     Header: '標頭',
     'No description provided': '未提供描述',
@@ -466,7 +468,7 @@ export default {
     ],
     [STATUS_OPTION_SELECTOR, STATUS_NAME],
     [STATUS_PICKER_TITLE_SELECTOR, STATUS_NAME],
-    [STATUS_HEADER_NAME_SELECTOR, STATUS_NAME]
+    [STATUS_HEADER_NAME_SELECTOR + ', [data-testid="nested-list-item-state-icon"] > [class*="LeadingVisual-"] > span.sr-only', STATUS_NAME]
   ],
   attributeRules: [[STATUS_PICKER_TITLE_SELECTOR, 'title', /^(.+)$/, (_, name: string) => statusName(name)]],
   regexp: [

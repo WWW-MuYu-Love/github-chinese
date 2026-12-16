@@ -332,6 +332,8 @@ function own<T>(table: Readonly<Record<string, T>>, key: string): T | undefined 
 function detectOwnerScope(kind: string, parts: readonly string[]): readonly PageKey[] {
   const section = parts[2] ?? ''
   if (kind === 'organizations') {
+    if (section === 'security') return ['organization', 'security', 'org-security', 'enterprise-security-filters']
+    if (section === 'insights' && parts[3] === 'dependencies') return ['organization', 'dependency-insights']
     if (parts[1] === 'new' || parts[1] === 'plan') return ['new']
     // 企业版试用计划选择页（登录名不含下划线，不是组织）
     if (parts[1] === 'enterprise_plan') return []
@@ -348,6 +350,8 @@ function detectOwnerScope(kind: string, parts: readonly string[]): readonly Page
   // 组织重命名完成页和入门流程都有组织设置侧栏（OWNER_SECTION 的 rename 是个人帐户的）。
   if (section === 'rename' || section === 'organization_onboarding') return ['organization', 'org-settings']
   const keys: PageKey[] = ['organization', ...(own(OWNER_SECTION, section) ?? [])]
+  if (section === 'security') keys.push('org-security', 'enterprise-security-filters')
+  if (section === 'insights' && parts[3] === 'dependencies') keys.push('dependency-insights')
   // 团队的项目页（/orgs/<组织>/teams/<团队>/projects）：与组织项目列表同一列表组件
   if (section === 'teams' && parts[4] === 'projects') keys.push('projects')
   return section === 'settings' && hasRepositoryFilter(parts, 3) ? [...keys, 'org-policies'] : keys
@@ -440,6 +444,7 @@ export function detectPages(url: UrlLike): PageKey[] {
     if (third === 'settings' && parts[3] === 'advanced_security' && parts[4] === 'license_policy') pages.push('license-policy')
     return pages
   }
+  if (first === 'dependency-insights') return ['common', 'dependency-insights']
   // 个人设置中与组织设置同一组件的页（计费、议题类型、议题字段）：叠加组织设置的词典（个人设置排在后面，同一原文以个人设置的译法为准）；
   // 计划页另叠加新建组织选择计划页的词典（排在前面）
   if (first === 'settings' && SHARED_SETTINGS_SECTIONS.has(second ?? '')) {
@@ -470,6 +475,7 @@ export function detectPages(url: UrlLike): PageKey[] {
   const keys: PageKey[] = ['common', 'repository', ...(subpage ?? own(REPO_SECTION, third) ?? [])]
   if (third === 'community' && COMMUNITY_FILES.has(parts[3] ?? '')) keys.push('code')
   if (third === 'settings' && parts[3] === 'license_policy') keys.push('license-policy')
+  if (third === 'settings' && parts[3] === 'security_analysis' && parts[4] === 'custom_patterns') keys.push('secret-patterns')
   return withProjectPane(unique(keys), parts, url.search)
 }
 

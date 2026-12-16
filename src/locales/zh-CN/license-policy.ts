@@ -29,6 +29,7 @@ const groups: Readonly<Record<string, string>> = {
 /** 企业许可证合规策略、允许列表和许可证选择器。 */
 export default {
   scoped: {
+    'No licenses match your filter': '没有匹配筛选条件的许可证',
     'License Policy': '许可证策略',
     'This policy is a composite of your enterprise policy and amendments granted to your repository. Only amendments specific to your repository can be managed on this page.':
       '此策略由企业策略和授予此存储库的修订组成。此页面只能管理针对该存储库的修订。',

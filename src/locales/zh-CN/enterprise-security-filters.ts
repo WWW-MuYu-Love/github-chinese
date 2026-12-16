@@ -40,10 +40,41 @@ const legacySuggestion = ':is(.js-navigation-item, [role="option"])[data-value$=
 const alertQualifiers: Readonly<Record<string, string>> = { ...qualifierLabels, 'is:': '状态：' }
 const valueLabels = alertValueLabels(alertQualifiers, alertFilterDescriptions)
 
+const exclusionNames: Readonly<Record<string, string>> = {
+  repo: '存储库',
+  team: '团队',
+  severity: '严重性',
+  scope: '依赖项范围',
+  package: '软件包',
+  ecosystem: '生态系统',
+  relationship: '依赖关系',
+  'artifact-registry-url': '构件注册表网址',
+  'artifact-registry': '构件注册表'
+}
+
 export default {
+  regexp: [
+    [/^Property: (.{1,100})$/, '属性：$1'],
+    [/^(-?)props\.([^:\s]{1,100}):$/, (_, exclude: string, name: string) => `${exclude ? '排除属性' : '属性'} ${name}：`],
+    [/^Custom property: (.{1,100})$/, '自定义属性：$1'],
+    [
+      /^(Include|Exclude) by (.{1,100}) property$/,
+      (_, action: string, name: string) => `按 ${name} 属性${action === 'Include' ? '包含' : '排除'}`
+    ],
+    [
+      /^Exclude (repo|team|severity|scope|package|ecosystem|relationship|artifact-registry-url|artifact-registry)$/,
+      (_, name: string) => '排除' + exclusionNames[name]
+    ]
+  ],
   // 比较符可能将 EPSS 说明分成多个相邻文本节点，整句匹配时也要能查到。
   scoped: epssHints,
   attributeRules: [
+    [
+      legacySuggestion,
+      'aria-label',
+      /^(-?)props\.([^:\s]{1,100}):(?: (?:Custom property: .{1,100}|(?:Include|Exclude) by .{1,100} property))?$/,
+      (_, exclude: string, name: string) => `${exclude ? '排除属性' : '属性'} ${name}：`
+    ],
     [
       '.js-navigation-item[role="option"][data-value]',
       'aria-label',

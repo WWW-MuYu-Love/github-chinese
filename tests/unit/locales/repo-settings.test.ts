@@ -259,6 +259,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   access: [
+    { hits: [['Remove ops-team from example', '从 example 移除 ops-team']], misses: ['Remove ops-team from'] },
     { hits: [['Role: Moderate', '角色：审核']], misses: ['Role: custom'] },
     { hits: [['37 octo-enterprise members', 'octo-enterprise 的 37 个成员']], misses: ['37 members from octo'] },
     { hits: [['37 seats left', '剩余 37 个席位']], misses: ['seats left'] },
@@ -1003,9 +1004,9 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Invalid HTTP Response: 503.', '无效的 HTTP 响应：503。']], misses: ['Invalid HTTP Response: network.'] },
     {
       hits: [
-        ['Last delivery was not successful. Invalid HTTP Response: 404', '最近一次交付失败。无效的 HTTP 响应：404。'],
-        ['Last delivery was not successful. Invalid HTTP Response: 403.', '最近一次交付失败。无效的 HTTP 响应：403。'],
-        ['Last delivery was not successful. Connection failed', '最近一次交付失败。Connection failed']
+        ['Last delivery was not successful. Invalid HTTP Response: 404', '最近一次请求失败。无效的 HTTP 响应：404。'],
+        ['Last delivery was not successful. Invalid HTTP Response: 403.', '最近一次请求失败。无效的 HTTP 响应：403。'],
+        ['Last delivery was not successful. Connection failed', '最近一次请求失败。Connection failed']
       ],
       misses: ['Last delivery was not successful']
     },
@@ -1637,7 +1638,7 @@ describe('repo-settings 页面词条', () => {
     ['Bypass', '绕过'],
     ['changes', '更改'],
     ['Secret', '机密'],
-    ['Recent deliveries', '最近交付'],
+    ['Recent deliveries', '最近请求'],
     ['Content type', '内容类型'],
     ['Deployment protection rules', '部署保护规则'],
     ['Standard GitHub-hosted runners', '标准 GitHub 托管的运行器'],

@@ -266,6 +266,51 @@ export default {
       '这些成员始终可以看到代码扫描、Dependabot 和机密扫描警报。'
   },
   scoped: {
+    Unpublished: '未发布',
+    'Repository settings updated. This might take a while because CodeQL will perform a full scan of the repository.':
+      '已更新存储库设置。CodeQL 将完整扫描存储库，因此可能需要一些时间。',
+    'This repository has no available runner labels.': '此存储库没有可用的运行器标签。',
+    'Expression cannot be blank': '表达式不能为空',
+    'A pattern with this name already exists in this repository.': '此存储库已存在同名模式。',
+    'Unpublished pattern': '未发布的模式',
+    'Dry run': '试运行',
+    'Total matches': '匹配总数',
+    'Expecting something? Try changing your secret format': '未得到预期结果？请尝试更改机密格式',
+    'Discard this pattern': '丢弃此模式',
+    'Once you discard this pattern, dry run results will be lost.': '丢弃此模式后，试运行结果将丢失。',
+    'Discard pattern': '丢弃模式',
+    'Are you sure you want to discard this pattern?': '确定要丢弃此模式吗？',
+    'Discarding this pattern will also discard its dry run results.': '丢弃此模式也会丢弃其试运行结果。',
+    'Yes, discard this pattern': '是，丢弃此模式',
+    'Showing all time activity.': '显示所有时间的活动。',
+    'View open alerts': '查看未解决的警报',
+    'View closed alerts': '查看已关闭的警报',
+    'Closed as false positive': '已作为误报关闭',
+    'View false positive alerts': '查看误报警报',
+    'Push protection insights': '推送保护分析',
+    'Push protection is disabled. Enable it at the bottom of this page to view metrics.': '推送保护已禁用。请在此页底部启用以查看指标。',
+    'Push Protection': '推送保护',
+    'Block commits containing this custom pattern. Learn more about push protection.': '阻止包含此自定义模式的提交。详细了解推送保护。',
+    'Block commits containing this custom pattern.': '阻止包含此自定义模式的提交。',
+    'Learn more about push protection.': '详细了解推送保护。',
+    'Publish changes': '发布更改',
+    'Published. Any alerts no longer matching the updated pattern will be closed.': '已发布。不再匹配更新后模式的警报将被关闭。',
+    'Settings updated': '设置已更新',
+    'All secrets blocked': '已阻止的所有机密',
+    'Blocks across all edits of this pattern': '此模式所有编辑版本的阻止次数',
+    'Successful blocks': '成功阻止',
+    "Blocks not bypassed don't create alerts": '未被绕过的阻止不会创建警报',
+    'Bypassed alerts': '已绕过的警报',
+    'Are you sure you want to delete this pattern?': '确定要删除此模式吗？',
+    'custom pattern from this repository. If this pattern created alerts, choose whether to delete or close them.':
+      '自定义模式。如果此模式创建过警报，请选择删除还是关闭这些警报。',
+    'Delete all alerts associated with the pattern': '删除与此模式关联的所有警报',
+    'Alerts will not be accessible, not appear in overview counts and will not be recoverable.':
+      '警报将无法访问，不再计入概览数量，且无法恢复。',
+    'Close alerts associated with the pattern as resolved': '将与此模式关联的警报关闭为已解决',
+    'Alerts will be accessible and appear in overview counts. You will no longer have the option to delete those alerts.':
+      '警报仍可访问并计入概览数量。你将无法再删除这些警报。',
+    'Yes, delete this pattern': '是，删除此模式',
     'Block AI-detected secrets': '阻止 AI 检测到的机密',
     "Use AI to block pushes containing secrets that don't match known patterns. This feature":
       '使用 AI 阻止推送包含不匹配已知模式的机密。此功能',
@@ -402,6 +447,7 @@ export default {
       'CVE 被利用的可能性。>n、<n、>=n、<=n，其中 n 是 0.0 到 1.0 之间的数字'
   },
   regexp: [
+    [/^(\d[\d,]*) patterns?$/, '$1 个模式'],
     [/^billed per (\d+)-day active committer$/, '按 $1 天内的活跃提交者计费'],
     [
       /^Code Security features are free for public repositories and billed for per (\d+)-day active committer for private and internal repositories\.$/,

@@ -287,6 +287,51 @@ export default {
       '這些成員一律可以看到程式碼掃描、Dependabot 和機密掃描警示。'
   },
   scoped: {
+    Unpublished: '未發佈',
+    'Repository settings updated. This might take a while because CodeQL will perform a full scan of the repository.':
+      '已更新儲存庫設定。CodeQL 將完整掃描儲存庫，因此可能需要一些時間。',
+    'This repository has no available runner labels.': '此儲存庫沒有可用的執行器標籤。',
+    'Expression cannot be blank': '運算式不得空白',
+    'A pattern with this name already exists in this repository.': '此儲存庫已有同名模式。',
+    'Unpublished pattern': '未發佈的模式',
+    'Dry run': '試執行',
+    'Total matches': '符合項目總數',
+    'Expecting something? Try changing your secret format': '未得到預期結果？請嘗試變更機密格式',
+    'Discard this pattern': '捨棄此模式',
+    'Once you discard this pattern, dry run results will be lost.': '捨棄此模式後，試執行結果將遺失。',
+    'Discard pattern': '捨棄模式',
+    'Are you sure you want to discard this pattern?': '確定要捨棄此模式嗎？',
+    'Discarding this pattern will also discard its dry run results.': '捨棄此模式也會捨棄其試執行結果。',
+    'Yes, discard this pattern': '是，捨棄此模式',
+    'Showing all time activity.': '顯示所有時間的活動。',
+    'View open alerts': '檢視未解決的警示',
+    'View closed alerts': '檢視已關閉的警示',
+    'Closed as false positive': '已以誤判關閉',
+    'View false positive alerts': '檢視誤判警示',
+    'Push protection insights': '推送保護深入解析',
+    'Push protection is disabled. Enable it at the bottom of this page to view metrics.': '推送保護已停用。請在此頁底部啟用以檢視計量。',
+    'Push Protection': '推送保護',
+    'Block commits containing this custom pattern. Learn more about push protection.': '封鎖含有此自訂模式的提交。深入瞭解推送保護。',
+    'Block commits containing this custom pattern.': '封鎖含有此自訂模式的提交。',
+    'Learn more about push protection.': '深入瞭解推送保護。',
+    'Publish changes': '發佈變更',
+    'Published. Any alerts no longer matching the updated pattern will be closed.': '已發佈。不再符合更新後模式的警示將會關閉。',
+    'Settings updated': '設定已更新',
+    'All secrets blocked': '已封鎖的所有機密',
+    'Blocks across all edits of this pattern': '此模式所有編輯版本的封鎖次數',
+    'Successful blocks': '成功封鎖',
+    "Blocks not bypassed don't create alerts": '未遭略過的封鎖不會建立警示',
+    'Bypassed alerts': '已略過的警示',
+    'Are you sure you want to delete this pattern?': '確定要刪除此模式嗎？',
+    'custom pattern from this repository. If this pattern created alerts, choose whether to delete or close them.':
+      '自訂模式。若此模式建立過警示，請選擇刪除或關閉這些警示。',
+    'Delete all alerts associated with the pattern': '刪除與此模式相關的所有警示',
+    'Alerts will not be accessible, not appear in overview counts and will not be recoverable.':
+      '警示將無法存取、不會計入總覽數量，且無法復原。',
+    'Close alerts associated with the pattern as resolved': '將與此模式相關的警示關閉為已解決',
+    'Alerts will be accessible and appear in overview counts. You will no longer have the option to delete those alerts.':
+      '警示仍可存取並計入總覽數量。你將無法再刪除這些警示。',
+    'Yes, delete this pattern': '是，刪除此模式',
     'Block AI-detected secrets': '阻擋 AI 偵測到的機密',
     "Use AI to block pushes containing secrets that don't match known patterns. This feature":
       '使用 AI 阻擋含有不符合已知模式機密的推送。此功能',
@@ -425,6 +470,7 @@ export default {
       'CVE 遭利用的可能性。>n、<n、>=n、<=n，其中 n 是 0.0 到 1.0 之間的數字'
   },
   regexp: [
+    [/^(\d[\d,]*) patterns?$/, '$1 個模式'],
     [/^billed per (\d+)-day active committer$/, '依 $1 天內的活躍提交者計費'],
     [
       /^Code Security features are free for public repositories and billed for per (\d+)-day active committer for private and internal repositories\.$/,

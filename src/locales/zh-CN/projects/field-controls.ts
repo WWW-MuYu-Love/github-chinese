@@ -17,6 +17,7 @@ export default {
     ]
   ],
   regexp: [
+    [/^(.{1,100}) will be last item in the list\.$/, (_, name: string) => joinCjk(translateOptionName(name), '将成为列表中的最后一项。')],
     [/^View (\d+)$/, '视图 $1'],
     [/^Iteration (\d+)$/, '迭代 $1'],
     [/^(.{1,100}) will be first item in the list\.$/, (_, name: string) => joinCjk(translateOptionName(name), '将成为列表中的第一项。')],

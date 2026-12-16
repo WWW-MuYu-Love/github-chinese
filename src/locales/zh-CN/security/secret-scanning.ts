@@ -87,6 +87,9 @@ export default {
     'closed this as completed in': '在以下提交中完成并关闭了此警报'
   },
   scoped: {
+    'Search validity options': '搜索有效性选项',
+    'Search location options': '搜索位置选项',
+    'Filter secret scanning alerts': '筛选机密扫描警报',
     'Filter by validity': '按有效性筛选',
     'Filter by location': '按位置筛选',
     'Filter by closure reason': '按关闭原因筛选',

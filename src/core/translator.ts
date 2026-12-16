@@ -1339,6 +1339,16 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const parent = node.parentElement
     const previewState = featurePreviewState(node, source)
     if (previewState !== undefined) return previewState
+    // 项目搜索的类型建议与作者、标签共用节点；按原生说明只识别默认议题类型。
+    if (pages.includes('projects') && parent?.closest('#filter-bar-component-results [data-component="ActionList.Item.Label"]')) {
+      const option = parent.closest('[role="option"]')
+      const current = option?.getAttribute('aria-label')
+      const original = option && current !== null && current !== undefined ? records.attributeSource(option, 'aria-label', current) : null
+      if (typeof original === 'string' && /^.+, Type$/.test(original) && !/^(?:No|Has) Type, Type$/.test(original)) {
+        contextualNodes.add(node)
+        return matcher.translateLabel(source, 'type')
+      }
+    }
     if (parent?.localName === 'option' && pages.includes('issues') && safeMatches(parent, DISCUSSION_CATEGORY_OPTION_SELECTOR)) {
       contextualNodes.add(node)
       return matcher.contextual(source, pages).find(([selector]) => selector === DISCUSSION_CATEGORY_OPTION_SELECTOR)?.[1]
@@ -4006,7 +4016,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 创建弹窗同一容器也显示单个标签；至少有两个圆点时才能把文字当作多标签摘要拆分。 */
   function summaryPartOf(region: Element): 'name' | 'summary' {
     const picker = region.parentElement?.parentElement
-    const dots = picker?.querySelector('[class*="labelDotsContainer__"]')
+    const dots = picker?.querySelector('[class*="labelDotsContainer__"], [class*="LabelDots-module_"][class*="_labelDotsContainer"]')
     return dots && dots.childElementCount > 1 ? 'summary' : 'name'
   }
 
@@ -4130,10 +4140,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
       ? node.parentElement?.closest('#discussions-search-combobox-results [data-type="filter-item"]')
       : null
     const suggestionKind = discussionSuggestion
-      ? /, autocomplete this (label|state)$/.exec(discussionSuggestion.getAttribute('aria-label') ?? '')?.[1]
+      ? /, autocomplete this (label|state|category)$/.exec(discussionSuggestion.getAttribute('aria-label') ?? '')?.[1]
       : undefined
     const stateTranslation =
-      suggestionKind === 'state'
+      suggestionKind === 'state' || suggestionKind === 'category'
         ? matcher.contextual(records.peekText(node), pages).find(([selector]) => node.parentElement?.closest(selector))?.[1]
         : undefined
     // 公告数据库使用 IssueLabel 渲染官方状态，普通仓库中的同名自定义标签仍只查默认标签表。
@@ -4568,6 +4578,12 @@ export function createTranslator(options: TranslatorOptions): Translator {
         safeMatches(element, '#discussions-search-combobox-results [data-type="filter-item"]')
       ) {
         for (const label of element.querySelectorAll('.ActionListItem-label')) {
+          restoreIfWritten(label)
+          walkTree(label, 'translate')
+        }
+      }
+      if (pages.includes('projects') && names.has('aria-label') && safeMatches(element, '#filter-bar-component-results [role="option"]')) {
+        for (const label of element.querySelectorAll('[data-component="ActionList.Item.Label"]')) {
           restoreIfWritten(label)
           walkTree(label, 'translate')
         }

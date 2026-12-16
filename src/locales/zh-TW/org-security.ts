@@ -22,6 +22,20 @@ function translateFunnelFilter(value: string): string {
 /** 组织安全中心复用企业安全图表和动态计数。 */
 export default mergeDictionaries(securityReports, {
   scoped: {
+    'Average age of open alerts': '未解決警示的平均存在時間',
+    'Total open alerts that were reopened during the period': '此期間重新開啟的未解決警示總數',
+    'Top 10 repositories and vulnerabilities that pose the biggest impact on your application security.':
+      '對應用程式安全影響最大的前 10 個儲存庫和弱點。',
+    'SAST vulnerabilities': '靜態應用程式安全測試弱點',
+    'Common Weakness Enumerator': '通用弱點列舉',
+    'Average age of closed alerts (excludes alerts closed as false positive)': '已關閉警示的平均存在時間（不含以誤判關閉的警示）',
+    'Percentage of closed alerts to newly created alerts': '已關閉警示相對於新建警示的百分比',
+    'View All Branches CodeQL report': '檢視所有分支的 CodeQL 報告',
+    'Total CodeQL vulnerabilities fixed in pull requests before they are merged into the main branch':
+      '在拉取請求合併至主分支前修正的 CodeQL 弱點總數',
+    'Total CodeQL vulnerabilities fixed with an accepted autofix out of all with a suggested autofix':
+      '所有提供自動修正建議的 CodeQL 弱點中透過採用自動修正而修正的總數',
+    'Code scanning enabled': '已啟用程式碼掃描',
     'Date Picker': '日期選擇器',
     'Go to previous month': '移至上個月',
     'Go to next month': '移至下個月',

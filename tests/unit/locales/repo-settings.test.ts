@@ -1001,6 +1001,30 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     }
   ],
   webhooks: [
+    {
+      hits: [
+        [
+          'Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or .-_+=:/#, and The new prefix starts with the existing prefix "TICKET-", which could cause overlap. Please choose a different prefix.',
+          '引用前缀不得以数字结尾，引用前缀只能包含字母、数字或 .-_+=:/#，且新前缀以现有前缀“TICKET-”开头，可能产生重叠。请选择其他前缀。'
+        ]
+      ],
+      misses: [
+        'Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or .-_+=:/#, and The new prefix starts with the existing prefix "", which could cause overlap. Please choose a different prefix.',
+        'Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or .-_+=:/#, and The new prefix starts with the existing prefix "TICKET-", which could cause overlap. Please choose a different prefix. Extra'
+      ]
+    },
+    {
+      hits: [
+        [
+          'The new prefix starts with the existing prefix "ISSUE_", which could cause overlap. Please choose a different prefix.',
+          '新前缀以现有前缀“ISSUE_”开头，可能产生重叠。请选择其他前缀。'
+        ]
+      ],
+      misses: [
+        'The new prefix starts with the existing prefix "", which could cause overlap. Please choose a different prefix.',
+        'The new suffix starts with the existing prefix "ISSUE_", which could cause overlap. Please choose a different prefix.'
+      ]
+    },
     { hits: [['Invalid HTTP Response: 503.', '无效的 HTTP 响应：503。']], misses: ['Invalid HTTP Response: network.'] },
     {
       hits: [
@@ -1014,11 +1038,11 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       hits: [
         [
           'This action cannot be undone. Future events will no longer be delivered to this webhook (https://example.com/hook).',
-          '此操作无法撤销。今后的事件将不再交付到此 Web 钩子 (https://example.com/hook)。'
+          '此操作无法撤销。今后的事件将不再发送请求到此 Web 钩子 (https://example.com/hook)。'
         ],
         [
           'This action cannot be undone. Future events will no longer be delivered to this webhook (https://example.com/hook)',
-          '此操作无法撤销。今后的事件将不再交付到此 Web 钩子 (https://example.com/hook)'
+          '此操作无法撤销。今后的事件将不再发送请求到此 Web 钩子 (https://example.com/hook)'
         ]
       ],
       misses: ['This action cannot be undone. Future events will no longer be delivered to this webhook https://example.com/hook']
@@ -1034,7 +1058,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       hits: [
         [
           'The payload will be delivered to https://example.com/hook using the current webhook configuration.',
-          '有效负载将按当前 Web 钩子配置交付到 https://example.com/hook。'
+          '有效负载将按当前 Web 钩子配置发送到 https://example.com/hook。'
         ]
       ],
       misses: ['The payload will be delivered using the current webhook configuration.']
@@ -1173,6 +1197,14 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Unpublish octocat/hello-world', '取消发布 octocat/hello-world']], misses: ['Unpublish hello-world'] }
   ],
   security: [
+    {
+      hits: [
+        ['1 pattern', '1 个模式'],
+        ['12 patterns', '12 个模式'],
+        ['1,024 patterns', '1,024 个模式']
+      ],
+      misses: ['many patterns', '1 pattern extra']
+    },
     { hits: [['billed per 37-day active committer', '按 37 天内的活跃提交者计费']], misses: ['billed per active committer'] },
     {
       hits: [
@@ -1405,7 +1437,7 @@ describe('repo-settings 正则词条', () => {
     expect(translate('Your GitHub Pages site is currently being built from the')).toBe('你的 GitHub 页面站点当前构建自')
     expect(translate('folder in the')).toBe('文件夹所在的')
     expect(translate('branch.')).toBe('分支。')
-    expect(translate('The payload will be delivered to')).toBe('有效负载将按当前 Web 钩子配置交付到')
+    expect(translate('The payload will be delivered to')).toBe('有效负载将按当前 Web 钩子配置发送到')
     expect(translate('. Based on the existing')).toBe('。依据现有的')
     expect(translate("` to your workflow's YAML to send jobs to this runner.")).toBe('` 添加到工作流 YAML 即可将作业发送到此运行器。')
     // 后半句的意思已并入前一段，只留句号；全角标点开头时不保留原文开头的空白
@@ -1466,8 +1498,8 @@ describe('repo-settings 静态词条', () => {
     ['Enable automatic code review', '启用自动代码审查'],
     ['Automation level', '自动化级别'],
     ['Collaborators and teams', '协作者和团队'],
-    ['Loading deliveries…', '正在加载交付记录…'],
-    ['Loading deliveries...', '正在加载交付记录...'],
+    ['Loading deliveries…', '正在加载请求记录…'],
+    ['Loading deliveries...', '正在加载请求记录...'],
     ["You haven't invited any collaborators yet", '你尚未邀请任何协作者'],
     ['You haven’t invited any collaborators yet', '你尚未邀请任何协作者'],
     ['New tag ruleset', '新建标签规则集'],

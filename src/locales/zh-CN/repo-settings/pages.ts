@@ -94,6 +94,12 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '了解 GitHub 页面站点的可见性。'
   },
   scoped: {
+    'Your page would be published at': '你的页面将发布在',
+    'Private pages are hosted on a dedicated subdomain.': '专用页面托管在专属子域名上。',
+    "If you'd like to personalize the domain name, check out our documentation on": '如需自定义域名，请参阅文档',
+    'Customizing Your Domain': '自定义域名',
+    'If needed, please make sure to configure your site using the new subdomain.': '如有需要，请确保使用新的子域名配置站点。',
+    'I understand, make this Page private': '我了解，将此页面设为专用',
     'GitHub Page visibility is public': 'GitHub 页面可见性为公共',
     'By GitHub Actions': '由 GitHub Actions 提供',
     'Package a Hugo site.': '打包 Hugo 站点。',

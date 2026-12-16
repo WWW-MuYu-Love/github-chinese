@@ -1,10 +1,10 @@
 import type { PageDictionary } from '../../../core/types'
 
 /**
- * 存储库设置 · Web 钩子 / 集成：Web 钩子列表、添加 / 编辑表单、事件列表、最近传递与重新传递，
+ * 存储库设置 · Web 钩子 / 集成：Web 钩子列表、添加 / 编辑表单、事件列表、最近请求与重新传递，
  * 电子邮件通知、自动链接引用、已安装的 GitHub 应用。
  * 译法沿用组织设置 Web 钩子页（org-settings/webhooks.ts，均为 scoped）。
- * 术语：webhook / hook → Web 鉤子，payload → 承載，delivery → 傳遞，endpoint → 端點，header → 標頭，
+ * 术语：webhook / hook → Web 鉤子，payload → 承載，delivery → 請求，endpoint → 端點，header → 標頭，
  * dismiss（警示）→ 解除、dismiss（审查、回应）→ 駁回，open（议题、拉取请求）→ 建立，prefix → 前綴，
  * alphanumeric → 英數字元，mailing list → 郵寄清單，moderated → 受審核。
  * 事件说明按状态写作「X 已建立、編輯或刪除。」。
@@ -24,11 +24,11 @@ export default {
     'This hook has never been triggered.': '此 Web 鉤子從未觸發過。',
     'Last delivery was successful.': '上次請求成功。',
     'Last delivery was not successful.': '上次請求失敗。',
-    // 列表项状态图标的链接（指向最近传递）
-    Deliveries: '傳遞記錄',
+    // 列表项状态图标的链接（指向最近请求）
+    Deliveries: '請求記錄',
     'Delete webhook?': '刪除 Web 鉤子？',
     'This action cannot be undone. Future events will no longer be delivered to this webhook':
-      '此動作無法復原。之後的事件將不再傳遞到此 Web 鉤子',
+      '此動作無法復原。之後的事件將不再傳送請求到此 Web 鉤子',
     'Yes, delete webhook': '是，刪除 Web 鉤子',
 
     // 添加 / 编辑表单
@@ -54,16 +54,16 @@ export default {
     'Change secret': '變更機密',
     'Change Secret': '變更機密',
     'SSL verification': 'SSL 驗證',
-    'By default, we verify SSL certificates when delivering payloads.': '我們預設會在傳遞承載時驗證 SSL 憑證。',
+    'By default, we verify SSL certificates when delivering payloads.': '我們預設會在傳送承載時驗證 SSL 憑證。',
     'Enable SSL verification': '啟用 SSL 驗證',
     ': Disabling SSL verification has serious implications.': '：停用 SSL 驗證會帶來嚴重後果。',
     // 后接「not recommended」：「停用此選項並」+「不建議」
     'SSL verification helps ensure that hook payloads are delivered to your URL endpoint securely, keeping your data away from prying eyes. Disabling this option is':
-      'SSL 驗證有助於確保 Web 鉤子承載安全地傳遞到你的 URL 端點，避免資料遭到窺探。停用此選項並',
+      'SSL 驗證有助於將 Web 鉤子請求中的承載安全地傳送到你的 URL 端點，避免資料遭到窺探。停用此選項並',
     'Disable, I understand my webhooks may not be secure': '停用，我瞭解我的 Web 鉤子可能不安全',
     'Which events would you like to trigger this webhook?': '要讓哪些事件觸發此 Web 鉤子？',
     'Let me select individual events.': '讓我選取個別事件。',
-    'We will deliver event details when this hook is triggered.': '我們會在此 Web 鉤子觸發時傳遞事件詳細資料。',
+    'We will deliver event details when this hook is triggered.': '我們會在此 Web 鉤子觸發時傳送包含事件詳細資料的請求。',
     'Okay, that hook was successfully created. We sent a ping payload to test it out! Read more about it at https://docs.github.com/webhooks/#ping-event.':
       '已成功建立該 Web 鉤子。我們已傳送一個 ping 承載來測試它！詳情請參閱 https://docs.github.com/webhooks/#ping-event。',
     'Manage webhook': '管理 Web 鉤子',
@@ -73,18 +73,18 @@ export default {
     'Hook already exists on this repository': '此儲存庫已存在相同的 Web 鉤子',
     'Delete webhook': '刪除 Web 鉤子',
 
-    // 最近传递
+    // 最近请求
     'Recent Deliveries': '最近請求',
-    'Loading deliveries…': '正在載入傳遞記錄…',
-    'Loading deliveries...': '正在載入傳遞記錄...',
-    'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 鉤子觸發後，詳細的傳遞資訊會顯示在這裡。',
-    'Redeliver payload?': '重新傳遞承載？',
+    'Loading deliveries…': '正在載入請求記錄…',
+    'Loading deliveries...': '正在載入請求記錄...',
+    'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 鉤子觸發後，詳細的請求資訊會顯示在這裡。',
+    'Redeliver payload?': '重新傳送承載？',
     // 「The payload will be delivered to」+ <code>URL</code> +「using the current webhook configuration.」：后半句的意思并入前一段，只留句号
-    'The payload will be delivered to': '承載將依目前的 Web 鉤子設定傳遞到',
+    'The payload will be delivered to': '承載將依目前的 Web 鉤子設定傳送到',
     'using the current webhook configuration.': '。',
     'Yes, redeliver this payload': '是，重新傳遞此承載',
-    'Delivering payload…': '正在傳遞承載…',
-    'Delivering payload...': '正在傳遞承載...',
+    'Delivering payload…': '正在傳送承載…',
+    'Delivering payload...': '正在傳送承載...',
 
     // 事件
     'Branch or tag creation': '分支或標記建立',
@@ -270,6 +270,7 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此儲存庫未安裝任何 GitHub 應用程式。'
   },
   scoped: {
+    'Reference prefix has already been taken': '參考前綴已被使用',
     '/ Manage webhook': '/ 管理 Web 鉤子',
     Webhook: 'Web 鉤子',
     'is missing a scheme': '缺少通訊協定',
@@ -328,6 +329,14 @@ export default {
     'Developed by': '開發人員'
   },
   regexp: [
+    [
+      /^Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or \.-_\+=:\/#, and The new prefix starts with the existing prefix "([^"\r\n]+)", which could cause overlap\. Please choose a different prefix\.$/,
+      '參考前綴不得以數字結尾，參考前綴只能包含字母、數字或 .-_+=:/#，且新的前綴以現有前綴「$1」開頭，可能造成重疊。請選擇其他前綴。'
+    ],
+    [
+      /^The new prefix starts with the existing prefix "([^"\r\n]+)", which could cause overlap\. Please choose a different prefix\.$/,
+      '新的前綴以現有前綴「$1」開頭，可能造成重疊。請選擇其他前綴。'
+    ],
     [/^Invalid HTTP Response: (\d{3})\.$/, '無效的 HTTP 回應：$1。'],
     // 列表：传递失败原因、删除确认（含 URL）
     [
@@ -336,11 +345,11 @@ export default {
     ],
     [
       /^This action cannot be undone\. Future events will no longer be delivered to this webhook \((\S+)\)(\.?)$/,
-      (_, url: string, dot: string) => `此動作無法復原。之後的事件將不再傳遞到此 Web 鉤子 (${url})${dot ? '。' : ''}`
+      (_, url: string, dot: string) => `此動作無法復原。之後的事件將不再傳送請求到此 Web 鉤子 (${url})${dot ? '。' : ''}`
     ],
     // 传递详细资料
     [/^Completed in ([\d.]+) seconds?(\.?)$/, (_, seconds: string, dot: string) => `耗時 ${seconds} 秒${dot ? '。' : ''}`],
-    [/^The payload will be delivered to (\S+) using the current webhook configuration\.$/, '承載將依目前的 Web 鉤子設定傳遞到 $1。'],
+    [/^The payload will be delivered to (\S+) using the current webhook configuration\.$/, '承載將依目前的 Web 鉤子設定傳送到 $1。'],
     // 已安装的 GitHub 应用程序：整句在同一文本节点时按中文语序；被链接拆开时见 scoped 的「Developed by」
     [/^Developed by ([\w.-]+)$/, '由 $1 開發']
   ]

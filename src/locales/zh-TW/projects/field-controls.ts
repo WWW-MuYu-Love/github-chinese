@@ -17,6 +17,7 @@ export default {
     ]
   ],
   regexp: [
+    [/^(.{1,100}) will be last item in the list\.$/, (_, name: string) => joinCjk(translateOptionName(name), '將成為清單中的最後一項。')],
     [/^View (\d+)$/, '檢視 $1'],
     [/^Iteration (\d+)$/, '迭代 $1'],
     [

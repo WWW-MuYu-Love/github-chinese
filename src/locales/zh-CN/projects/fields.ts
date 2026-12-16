@@ -42,6 +42,33 @@ export function translateFieldName(name: string): string {
   return FIELD_NAMES[name] ?? FIELD_NAMES_LOWER.get(name.toLowerCase()) ?? name.replace(/^Iteration (\d+)$/, '迭代 $1')
 }
 
+/** 搜索语法使用单数和连字符的系统字段名；仅用于查询界面，不改自定义字段名称。 */
+export const QUERY_FIELDS: Readonly<Record<string, string>> = {
+  is: '类型或状态',
+  assignee: '受理人',
+  label: '标签',
+  repo: '存储库',
+  'blocked by': '被阻止',
+  'blocked-by': '被阻止',
+  blocking: '阻止',
+  'relates to': '相关',
+  'relates-to': '相关',
+  status: '状态',
+  'linked-pull-requests': '链接的拉取请求',
+  milestone: '里程碑',
+  type: '类型',
+  reviewers: '审查者',
+  'parent issue': '父议题',
+  'parent-issue': '父议题',
+  'sub-issues progress': '子议题进度',
+  'sub-issues-progress': '子议题进度',
+  effort: '工作量',
+  priority: '优先级'
+}
+export function translateQueryField(name: string): string {
+  return Object.hasOwn(QUERY_FIELDS, name.toLowerCase()) ? QUERY_FIELDS[name.toLowerCase()]! : translateFieldName(name)
+}
+
 /** 字段名正则片段（不含捕获组），长名在前 */
 export const FIELD_NAME_SOURCE = Object.keys(FIELD_NAMES)
   .sort((a, b) => b.length - a.length)

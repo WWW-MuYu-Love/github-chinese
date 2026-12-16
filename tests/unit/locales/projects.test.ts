@@ -31,6 +31,15 @@ interface RegExpCase {
 
 /** 按词典中的正则顺序排列（与合并顺序一致），每条正则至少一个正例、一个反例 */
 const REGEXP_CASES: readonly RegExpCase[] = [
+  {
+    hits: [
+      ['No assignee', '无受理人'],
+      ['No blocked by', '无被阻止'],
+      ['No effort', '无工作量'],
+      ['No sub-issues progress', '无子议题进度']
+    ],
+    misses: ['No story points', 'No custom-field-name']
+  },
   // 视图
   { hits: [['View options for Sprint board', 'Sprint board 的视图选项']], misses: ['View options'] },
   {
@@ -247,6 +256,11 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['Todo, Status', '待办，状态'],
+      ['Task, Type', '任务，类型'],
+      ['Bug, Type', '缺陷，类型'],
+      ['Feature, Type', '功能，类型'],
+      ['Security, Type', 'Security，类型'],
+      ['Task, Assignees', 'Task，受理人'],
       ['Past 7 days, Updated', '过去 7 天，更新时间'],
       ['Current iteration, Iteration', '当前迭代，迭代'],
       ['Needs Review, Status', 'Needs Review，状态']
@@ -1190,6 +1204,14 @@ const REGEXP_CASES: readonly RegExpCase[] = [
 ]
 
 const FIELD_CONTROL_CASES: readonly RegExpCase[] = [
+  {
+    hits: [
+      ['Todo will be last item in the list.', '待办将成为列表中的最后一项。'],
+      ['In Progress will be last item in the list.', '正在进行将成为列表中的最后一项。'],
+      ['Custom status will be last item in the list.', 'Custom status 将成为列表中的最后一项。']
+    ],
+    misses: ['will be last item in the list.', 'Todo will be last item in the list']
+  },
   { hits: [['View 37', '视图 37']], misses: ['View custom'] },
   { hits: [['Iteration 37', '迭代 37']], misses: ['Iteration custom'] },
   { hits: [['Done will be first item in the list.', '已完成将成为列表中的第一项。']], misses: ['will be first item in the list.'] },

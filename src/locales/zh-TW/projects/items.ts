@@ -1,6 +1,6 @@
 import type { PageDictionary } from '../../../core/types'
 import { DATE_SOURCE, joinCjk, MONTH_SOURCE, RELATIVE_SOURCE, translateDate, translateTime } from '../helpers'
-import { FIELD_NAMES, pangu, translateFieldName } from './fields'
+import { FIELD_NAMES, pangu, translateFieldName, translateQueryField } from './fields'
 
 /**
  * 项目（新版 Projects）：项。
@@ -584,7 +584,7 @@ export default {
     [/^Items without a '(.+)' value$/, (_, name: string) => `沒有「${translateFieldName(name)}」值的項目`],
     // 存档页查询构建器的筛选建议（Filter for <字段> / Exclude <字段>）：原文没有引号，与 Filter by <字段> 同一写法
     [/^Filter for ([\w-]+(?: [\w-]+){0,3})$/, (_, name: string) => pangu(`依${translateFieldName(name)}篩選`)],
-    [/^Exclude ([\w-]+(?: [\w-]+){0,3})$/, (_, name: string) => pangu(`排除${translateFieldName(name)}`)],
+    [/^Exclude ([\w-]+(?: [\w-]+){0,3})$/, (_, name: string) => pangu(`排除${translateQueryField(name)}`)],
 
     // 批量更新 / 导入（原文没有的逗号不加；导入完成提示里的 – 按破折号译「——」）
     [/^Bulk update in progress (\d+)%$/, '批次更新進行中 $1%'],

@@ -3,6 +3,9 @@ import type { PageDictionary } from '../../core/types'
 /** 组织与个人的依赖项分析。 */
 export default {
   scoped: {
+    'Loading licenses...': '正在加载许可证...',
+    'Loading licenses…': '正在加载许可证…',
+    Licenses: '许可证',
     'Dependency Insights': '依赖项分析',
     Low: '低',
     Moderate: '中',
@@ -24,6 +27,7 @@ export default {
     'Loading licenses..': '正在加载许可证..'
   },
   regexp: [
+    [/^Unknown (\d+(?:\.\d+)?%)$/, '未知 $1'],
     [
       /^Filter to (Low|Moderate|High|Critical) severity vulnerabilities$/,
       (_, severity: string) =>

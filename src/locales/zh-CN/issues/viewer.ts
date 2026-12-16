@@ -63,7 +63,8 @@ function statusName(name: string): string {
 const STATUS_OPTION_SELECTOR =
   'li:is([data-telemetry-action="issues.lifecycle.select_status"], [data-telemetry-action="issues.create.select_status"]) [data-component="ActionList.Item.Label"]'
 const STATUS_PICKER_TITLE_SELECTOR =
-  '[class*="pickerContentContainer__"]:has(> [class*="leadingIconContainer__"] > svg.octicon:is([class*="open__"], [class*="done__"], [class*="muted__"])) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]'
+  '[class*="pickerContentContainer__"]:has(> [class*="leadingIconContainer__"] > svg.octicon:is([class*="open__"], [class*="done__"], [class*="muted__"])) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]' +
+  ', [class*="SharedPicker-module_"][class*="_pickerContentContainer"]:has(> [class*="SharedPicker-module_"][class*="_leadingIconContainer"] > svg.octicon:is(.octicon-issue-opened, .octicon-issue-closed, .octicon-issue-draft, .octicon-issue-tracked-by)) > [class*="SharedPicker-module_"][class*="_title"] > [class*="prc-Truncate-Truncate-"]'
 /** 详情页主标题与吸顶标题共用的状态名，不依赖会被翻译的按钮 aria-label。 */
 const STATUS_HEADER_NAME_SELECTOR = '[data-testid="header-state"][data-component="StateLabel"] > span'
 
@@ -339,6 +340,7 @@ export default {
     'Link could not be added. Try again.': '无法添加链接。请重试。'
   },
   scoped: {
+    'You are assigned to and opened this issue': '你是此议题的受理人和创建者',
     'Checklist item options': '清单项选项',
     'Tracked by': '跟踪方',
     // 头部与正文头部（“– with”“No description provided.”等评论通用文字由通用词典处理）

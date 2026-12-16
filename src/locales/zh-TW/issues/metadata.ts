@@ -52,7 +52,7 @@ function fieldName(name: string): string {
  * 默认议题类型（组织预置）的名称：默认类型名称表（PageDictionary.issueTypes），只在议题类型名称区域内整段匹配；
  * 组织自定义的类型名是用户内容，不收
  */
-const ISSUE_TYPE_NAMES: Readonly<Record<string, string>> = {
+export const ISSUE_TYPE_NAMES: Readonly<Record<string, string>> = {
   Task: '任務',
   Bug: '錯誤',
   Feature: '功能'

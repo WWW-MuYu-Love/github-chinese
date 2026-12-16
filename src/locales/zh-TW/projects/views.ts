@@ -1,7 +1,8 @@
 import type { PageDictionary } from '../../../core/types'
 import { joinCjk, MONTH_SOURCE, translateDate } from '../helpers'
-import { FIELD_NAMES, FIELD_NAME_SOURCE, pangu, translateFieldName } from './fields'
+import { FIELD_NAMES, FIELD_NAME_SOURCE, pangu, translateFieldName, QUERY_FIELDS, translateQueryField } from './fields'
 import { translateOptionName } from './templates'
+import { ISSUE_TYPE_NAMES } from '../issues/metadata'
 
 /**
  * 项目（新版 Projects）：视图。
@@ -146,6 +147,8 @@ const FILTER_PROVIDER_SOURCE = [...Object.keys(FIELD_NAMES), ...Object.keys(FILT
   .join('|')
 
 function filterKeyName(name: string): string {
+  const query = translateQueryField(name)
+  if (query !== name) return query
   return FILTER_KEY_NAMES[name] ?? translateFieldName(name)
 }
 
@@ -520,7 +523,20 @@ function cardFieldValue(value: string): string {
 export default {
   static: STATIC,
   scoped: SCOPED,
+  contextual: [['#filter-bar-component-results [role="option"]', { AND: '且', OR: '或' }]],
+  attributeRules: [
+    [
+      '#filter-bar-component-results [role="option"]',
+      'aria-label',
+      /^(And|Or)$/,
+      (_, operator: string) => (operator === 'And' ? '且' : '或')
+    ]
+  ],
   regexp: [
+    [
+      /^No (linked-pull-requests|sub-issues progress|sub-issues-progress|parent issue|parent-issue|blocked by|blocked-by|relates to|relates-to|milestone|reviewers|assignee|blocking|priority|status|effort|label|repo|type|is)$/,
+      (_, name: string) => '無' + QUERY_FIELDS[name]!
+    ],
     // 视图
     // 视图名、列名等用户内容两侧不加引号（原文没有引号），中英文之间由 joinCjk 补空格
     [/^View options for (.+)$/, (_, name: string) => joinCjk(name.replace(/^View (\d+)$/, '檢視 $1'), '的檢視選項')],
@@ -594,7 +610,7 @@ export default {
     [/^Sub-issues – (.+)$/, (_, name: string) => `子議題 – ${translateFieldName(name)}`],
     // 字段名首字母大写；小写的 Filter by user / author 等来自侧边面板的共享选择器，不按字段名处理
     [/^Filter by ([A-Z][\w-]*(?: [\w-]+){0,3})$/, (_, name: string) => pangu(`依${translateFieldName(name)}篩選`)],
-    [/^Has ([a-z][\w -]*)$/, (_, name: string) => pangu(`有${translateFieldName(name)}`)],
+    [/^Has ([a-z][\w -]*)$/, (_, name: string) => pangu(`有${filterKeyName(name)}`)],
     [/^(\d+) (days?|weeks?|months?)$/, (_, count: string, unit: string) => `${count} ${DURATION_UNITS[unit.replace(/s$/, '')] ?? unit}`],
     // 筛选建议的组合 aria-label：Has Assignees, Assignees / term*, iteration starts with / Status, Filter / Todo, Status
     [
@@ -613,7 +629,8 @@ export default {
     ],
     [
       new RegExp(`^(.+), (${FILTER_PROVIDER_SOURCE})$`),
-      (_, value: string, provider: string) => `${filterValueName(value)}，${filterKeyName(provider)}`
+      (_, value: string, provider: string) =>
+        `${provider === 'Type' && Object.hasOwn(ISSUE_TYPE_NAMES, value) ? ISSUE_TYPE_NAMES[value] : filterValueName(value)}，${filterKeyName(provider)}`
     ],
 
     // 路线图

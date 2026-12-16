@@ -535,6 +535,9 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     ],
     misses: [normalizeText(qualityPrefix().replace('Percentage of calls with call target', 'Custom quality metric'))]
   },
+  // 扫描搜索中的动态用户名与自定义属性，保留名称和值
+  { hits: [['assignee:octocat', '受理人：octocat']], misses: ['assignee:two words'] },
+  { hits: [['props.1:123', '属性 1：123']], misses: ['props.:123', 'props.two words:123'] },
   // 机密扫描
   {
     hits: [

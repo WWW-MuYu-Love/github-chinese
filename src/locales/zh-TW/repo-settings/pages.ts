@@ -101,6 +101,12 @@ export default {
     'Learn more about the visibility of your GitHub Pages site.': '瞭解 GitHub 頁面網站的可見度。'
   },
   scoped: {
+    'Your page would be published at': '你的頁面將發佈於',
+    'Private pages are hosted on a dedicated subdomain.': '私人頁面託管於專用的子網域。',
+    "If you'd like to personalize the domain name, check out our documentation on": '若要自訂網域名稱，請參閱文件',
+    'Customizing Your Domain': '自訂網域',
+    'If needed, please make sure to configure your site using the new subdomain.': '如有需要，請務必使用新的子網域設定網站。',
+    'I understand, make this Page private': '我瞭解，將此頁面設為私人',
     'GitHub Page visibility is public': 'GitHub 頁面可見性為公開',
     'By GitHub Actions': '由 GitHub Actions 提供',
     'Package a Hugo site.': '封裝 Hugo 網站。',

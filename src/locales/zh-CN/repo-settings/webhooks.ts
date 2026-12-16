@@ -20,10 +20,10 @@ export default {
     'Last delivery was successful.': '最近一次请求成功。',
     'Last delivery was not successful.': '最近一次请求失败。',
     // 列表项状态图标的链接（指向最近请求）
-    Deliveries: '交付记录',
+    Deliveries: '请求记录',
     'Delete webhook?': '删除 Web 钩子？',
     'This action cannot be undone. Future events will no longer be delivered to this webhook':
-      '此操作无法撤销。今后的事件将不再交付到此 Web 钩子',
+      '此操作无法撤销。今后的事件将不再发送请求到此 Web 钩子',
     'Yes, delete webhook': '是，删除 Web 钩子',
 
     // 添加 / 编辑表单
@@ -47,15 +47,15 @@ export default {
     'Change secret': '更改机密',
     'Change Secret': '更改机密',
     'SSL verification': 'SSL 验证',
-    'By default, we verify SSL certificates when delivering payloads.': '默认情况下，交付有效负载时会验证 SSL 证书。',
+    'By default, we verify SSL certificates when delivering payloads.': '默认情况下，发送有效负载时会验证 SSL 证书。',
     'Enable SSL verification': '启用 SSL 验证',
     ': Disabling SSL verification has serious implications.': '：禁用 SSL 验证会带来严重后果。',
     'SSL verification helps ensure that hook payloads are delivered to your URL endpoint securely, keeping your data away from prying eyes. Disabling this option is':
-      'SSL 验证有助于确保 Web 钩子有效负载安全地交付到你的 URL 端点，防止数据被窥探。禁用此选项',
+      'SSL 验证有助于将 Web 钩子请求中的有效负载安全地发送到你的 URL 端点，防止数据被窥探。禁用此选项',
     'Disable, I understand my webhooks may not be secure': '禁用，我了解我的 Web 钩子可能不安全',
     'Which events would you like to trigger this webhook?': '希望哪些事件触发此 Web 钩子？',
     'Let me select individual events.': '让我选择单个事件。',
-    'We will deliver event details when this hook is triggered.': '触发此 Web 钩子时，我们将交付事件详细信息。',
+    'We will deliver event details when this hook is triggered.': '触发此 Web 钩子时，我们将发送包含事件详细信息的请求。',
     'Okay, that hook was successfully created. We sent a ping payload to test it out! Read more about it at https://docs.github.com/webhooks/#ping-event.':
       '已成功创建该 Web 钩子，并发送了一个 ping 有效负载用于测试！详情请参阅 https://docs.github.com/webhooks/#ping-event。',
     'Manage webhook': '管理 Web 钩子',
@@ -67,16 +67,16 @@ export default {
 
     // 最近请求
     'Recent Deliveries': '最近请求',
-    'Loading deliveries…': '正在加载交付记录…',
-    'Loading deliveries...': '正在加载交付记录...',
-    'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 钩子触发后，这里将显示详细的交付信息。',
+    'Loading deliveries…': '正在加载请求记录…',
+    'Loading deliveries...': '正在加载请求记录...',
+    'Detailed delivery information will be shown here once the hook has been triggered.': 'Web 钩子触发后，这里将显示详细的请求信息。',
     'Redeliver payload?': '重新传递有效负载？',
     // 「The payload will be delivered to」+ <code>URL</code> +「using the current webhook configuration.」：后半句的意思并入前一段，只留句号
-    'The payload will be delivered to': '有效负载将按当前 Web 钩子配置交付到',
+    'The payload will be delivered to': '有效负载将按当前 Web 钩子配置发送到',
     'using the current webhook configuration.': '。',
     'Yes, redeliver this payload': '是，重新传递此有效负载',
-    'Delivering payload…': '正在交付有效负载…',
-    'Delivering payload...': '正在交付有效负载...',
+    'Delivering payload…': '正在发送有效负载…',
+    'Delivering payload...': '正在发送有效负载...',
 
     // 事件
     'Branch or tag creation': '分支或标签创建',
@@ -250,6 +250,7 @@ export default {
     'There aren’t any GitHub Apps installed on this repository.': '此存储库未安装任何 GitHub 应用。'
   },
   scoped: {
+    'Reference prefix has already been taken': '引用前缀已被使用',
     '/ Manage webhook': '/ 管理 Web 钩子',
     Webhook: 'Web 钩子',
     'is missing a scheme': '缺少协议',
@@ -307,19 +308,27 @@ export default {
     'Developed by': '开发人员'
   },
   regexp: [
+    [
+      /^Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or \.-_\+=:\/#, and The new prefix starts with the existing prefix "([^"\r\n]+)", which could cause overlap\. Please choose a different prefix\.$/,
+      '引用前缀不得以数字结尾，引用前缀只能包含字母、数字或 .-_+=:/#，且新前缀以现有前缀“$1”开头，可能产生重叠。请选择其他前缀。'
+    ],
+    [
+      /^The new prefix starts with the existing prefix "([^"\r\n]+)", which could cause overlap\. Please choose a different prefix\.$/,
+      '新前缀以现有前缀“$1”开头，可能产生重叠。请选择其他前缀。'
+    ],
     [/^Invalid HTTP Response: (\d{3})\.$/, '无效的 HTTP 响应：$1。'],
-    // 列表：交付失败原因、删除确认（含 URL）
+    // 列表：请求失败原因、删除确认（含 URL）
     [
       /^Last delivery was not successful\. (.+)$/,
       (_, reason: string) => '最近一次请求失败。' + reason.replace(/^Invalid HTTP Response: (\d{3})(\.)?$/, '无效的 HTTP 响应：$1。')
     ],
     [
       /^This action cannot be undone\. Future events will no longer be delivered to this webhook \((\S+)\)(\.?)$/,
-      (_, url: string, dot: string) => `此操作无法撤销。今后的事件将不再交付到此 Web 钩子 (${url})${dot ? '。' : ''}`
+      (_, url: string, dot: string) => `此操作无法撤销。今后的事件将不再发送请求到此 Web 钩子 (${url})${dot ? '。' : ''}`
     ],
-    // 交付详细信息
+    // 请求详细信息
     [/^Completed in ([\d.]+) seconds?(\.?)$/, (_, seconds: string, dot: string) => `耗时 ${seconds} 秒${dot ? '。' : ''}`],
-    [/^The payload will be delivered to (\S+) using the current webhook configuration\.$/, '有效负载将按当前 Web 钩子配置交付到 $1。'],
+    [/^The payload will be delivered to (\S+) using the current webhook configuration\.$/, '有效负载将按当前 Web 钩子配置发送到 $1。'],
     // 已安装的 GitHub 应用
     [/^Developed by ([\w.-]+)$/, '开发人员 $1']
   ]

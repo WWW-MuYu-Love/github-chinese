@@ -100,7 +100,8 @@ export const LABEL_NAME_SELECTORS: readonly string[] = [
 
 /** 新建议题 / 子议题的标签摘要：多个标签名与剩余数量共用一段文字，不能按单个标签名处理。 */
 export const LABEL_SUMMARY_SELECTORS: readonly string[] = [
-  '[class*="pickerContentContainer__"]:has([class*="labelDotsContainer__"]) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]'
+  '[class*="pickerContentContainer__"]:has([class*="labelDotsContainer__"]) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]',
+  '[class*="SharedPicker-module_"][class*="_pickerContentContainer"]:has([class*="LabelDots-module_"][class*="_labelDotsContainer"]) > [class*="SharedPicker-module_"][class*="_title"] > [class*="prc-Truncate-Truncate-"]'
 ]
 
 /** 标签说明区域：经典标签的提示、React 侧栏标签链接的提示与屏幕阅读器说明、标签页列表行的说明 */
@@ -142,7 +143,8 @@ export const ISSUE_TYPE_NAME_SELECTORS: readonly string[] = [
   // 侧栏、创建弹窗与项目面板共用的类型选择器；不依赖会被翻译的 aria-label。
   '[role="option"][data-id^="IT_"] [data-component="ActionList.Item.Label"]',
   // 创建弹窗中已选择的类型名（不是带说明的菜单选项）。
-  '[class*="pickerContentContainer__"]:has([class*="issueTypeDot__"]) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]'
+  '[class*="pickerContentContainer__"]:has([class*="issueTypeDot__"]) > [class*="title__"] > [class*="prc-Truncate-Truncate-"]',
+  '[class*="SharedPicker-module_"][class*="_pickerContentContainer"]:has([class*="_issueTypeDot"]) > [class*="SharedPicker-module_"][class*="_title"] > [class*="prc-Truncate-Truncate-"]'
 ]
 
 /**

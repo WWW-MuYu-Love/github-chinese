@@ -11,6 +11,10 @@ import { sortDirection } from './repos-list'
 
 /** 筛选键名称（建议列表的 displayName）；全局 /pulls 的选择存储库筛选框是同一组件，由 pulls/dashboard.ts 取用 */
 export const FILTER_KEY: Readonly<Record<string, string>> = {
+  'Alert total': '警报总数',
+  'False positives': '误报',
+  'False positive rate': '误报率',
+  'Bypass rate': '绕过率',
   'Admin Access': '管理员权限',
   Archived: '已存档',
   Contributions: '贡献',
@@ -308,6 +312,7 @@ export default {
     Exclude: '排除',
     'Has language': '具有语言',
     // 高级筛选对话框：各行的列标题、介于运算符的起止输入框（同 issues/filter.ts）
+    ...OPERATOR,
     Qualifier: '限定符',
     Operator: '运算符',
     Value: '值',
@@ -332,11 +337,20 @@ export default {
     'Filter values are not supported for': '以下筛选器不支持筛选值'
   },
   regexp: [
+    [
+      /^Delete filter (\d+): (Alert total|Alert total percentage|False positives|False positive rate|Bypass rate), (EqualTo|GreaterThan|GreaterThanOrEqualTo|LessThan|LessThanOrEqualTo|Between),\s*(.*)$/,
+      (_, index: string, field: string, operator: string, value: string) =>
+        `删除筛选器 ${index}：${keyName(field)}，${pick(OPERATOR, ({ EqualTo: 'equal to', GreaterThan: 'greater than', GreaterThanOrEqualTo: 'greater than or equal to', LessThan: 'less than', LessThanOrEqualTo: 'less than or equal to', Between: 'between' } as Record<string, string>)[operator]!)}，${value}`
+    ],
+
     // 高级筛选对话框：按钮与各行的读屏标题、aria-label（同 issues/filter.ts）；
     // 排在最前：取值、属性名可能以筛选键或 Filter 结尾，也可能以「Property: 」开头
     [/^Advanced filter dialog: (\d+) valid filters?$/, '高级筛选器对话框：$1 个有效筛选器'],
     [/^Row (\d+)$/, '第 $1 行'],
-    [/^Delete filter (\d+): (.+)$/, (_, index: string, name: string) => `删除筛选器 ${index}：${keyName(name) !== name ? keyName(name) : valueName(name)}`],
+    [
+      /^Delete filter (\d+): (.+)$/,
+      (_, index: string, name: string) => `删除筛选器 ${index}：${keyName(name) !== name ? keyName(name) : valueName(name)}`
+    ],
     [/^(?:(.+), )?Qualifier (\d+)$/, (_, title, index) => `${title ? `${keyName(title)}，` : ''}限定符 ${index}`],
     [/^(?:(.+), )?Operator (\d+)$/, (_, title, index) => `${title ? `${pick(OPERATOR, title) ?? title}，` : ''}运算符 ${index}`],
     // 介于运算符的两个输入框：Value 1 From / Value 1 To（原文无标点，译文不加括号）

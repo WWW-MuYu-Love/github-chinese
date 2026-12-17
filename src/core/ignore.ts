@@ -106,7 +106,8 @@ export const LABEL_SUMMARY_SELECTORS: readonly string[] = [
 
 /** 标签说明区域：经典标签的提示、React 侧栏标签链接的提示与屏幕阅读器说明、标签页列表行的说明 */
 export const LABEL_DESCRIPTION_SELECTORS: readonly string[] = [
-  'tool-tip[for^="label-"]',
+  // label-color-* 关联颜色输入框，是固定格式提示；其余 label-* 提示承载用户标签说明。
+  'tool-tip[for^="label-"]:not([for^="label-color-"])',
   '[class*="labelDescriptionTooltip__"]',
   '[class*="labelLink__"] > .sr-only',
   '[class*="labelRowDescriptionItemDescription__"]',

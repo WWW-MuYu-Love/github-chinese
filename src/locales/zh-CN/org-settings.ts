@@ -22,6 +22,11 @@ import rulesetImport from './repo-settings/ruleset-import'
 import rulesetInsights from './repo-settings/ruleset-insights'
 import rulesetRules from './repo-settings/ruleset-rules'
 import rulesets from './repo-settings/rulesets'
+import sharedAudit from './enterprise/audit'
+import sharedAuthentication from './enterprise/authentication'
+import sharedCompliance from './enterprise/compliance'
+import sharedRoles from './enterprise/roles'
+import sharedSecurityPolicies from './enterprise/security-policies'
 
 /**
  * 组织设置（/organizations/<组织>/settings/…、/orgs/<组织>/settings/…）。
@@ -51,5 +56,11 @@ export default mergeDictionaries(
   rulesets,
   rulesetRules,
   rulesetInsights,
-  rulesetImport
+  rulesetImport,
+  // 企业与组织设置复用这些原生表单；已有组织词条优先，避免只覆盖企业路径。
+  sharedRoles,
+  sharedAuthentication,
+  sharedCompliance,
+  sharedSecurityPolicies,
+  sharedAudit
 ) satisfies PageDictionary

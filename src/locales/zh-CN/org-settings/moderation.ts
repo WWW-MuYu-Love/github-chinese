@@ -137,15 +137,19 @@ export default {
     'Attribution Invitations': '归属邀请',
     'Attribution invitations': '归属邀请',
     'Below are the mannequin reattribution invitations that have been sent within this organization. If the state is "invited," then the user has not yet replied; if it is "completed," then the user has accepted and their contributions have been reattributed, and if it is "rejected," then the user opted not to be credited for that mannequin\'s contributions.':
-      '以下是此组织内已发送的占位帐户重新归属邀请。状态为“invited”表示用户尚未回复；“completed”表示用户已接受，其贡献已重新归属；“rejected”表示用户选择不认领该占位帐户的贡献。',
+      '以下是此组织内已发送的占位帐户重新归属邀请。状态为“已邀请”表示用户尚未回复；“已完成”表示用户已接受，其贡献已重新归属；“已拒绝”表示用户选择不认领该占位帐户的贡献。',
     'Below are the mannequin reattribution invitations that have been sent within this organization. If the state is "invited," then the user has not yet replied; if it is "completed," then the user has accepted and their contributions have been reattributed, and if it is "rejected," then the user opted not to be credited for that mannequin’s contributions.':
-      '以下是此组织内已发送的占位帐户重新归属邀请。状态为“invited”表示用户尚未回复；“completed”表示用户已接受，其贡献已重新归属；“rejected”表示用户选择不认领该占位帐户的贡献。',
+      '以下是此组织内已发送的占位帐户重新归属邀请。状态为“已邀请”表示用户尚未回复；“已完成”表示用户已接受，其贡献已重新归属；“已拒绝”表示用户选择不认领该占位帐户的贡献。',
     'No attribution invitations have been sent': '尚未发送归属邀请',
     Reattribute: '重新归属',
     'Reattribute contributions': '重新归属贡献',
     Mannequin: '占位帐户'
   },
   scoped: {
+    invited: '已邀请',
+    completed: '已完成',
+    rejected: '已拒绝',
+
     // 阻止用户表格与对话框（与个人设置共用的短词）
     'Search by username, full name, or public email': '按用户名、全名或公开电子邮件搜索',
     'Learn more about blocking a user': '了解如何阻止用户',

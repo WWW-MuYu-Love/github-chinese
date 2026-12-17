@@ -380,6 +380,46 @@ export default {
     'Failover network': '故障转移网络'
   },
   scoped: {
+    'Codespaces Policy': '代码空间策略',
+    Cancelled: '已取消',
+
+    'To start using Codespaces, please': '要开始使用代码空间，请',
+    'Codespaces policies': '代码空间策略',
+    'Organization ownership of codespaces is disabled in': '组织拥有代码空间的功能已禁用于',
+    'your settings': '你的设置',
+    '. Any policies will not currently apply.': '。目前所有策略均不生效。',
+    'A policy is a set of constraints on how organization members can use codespaces. For instance, you can restrict the machine types or port visibility options for codespaces created from organization repositories. A limit on the total number of codespaces per user counts both running and stopped codespaces, and does not change the separate concurrent-running limit.':
+      '策略是一组针对组织成员使用代码空间的限制。例如，你可以限制基于组织存储库创建的代码空间所用的计算机类型或端口可见性。每个用户的代码空间总数限制包括运行中和已停止的代码空间，且不影响单独设置的并发运行数量限制。',
+    'Policies apply to codespaces billed to your organization.': '策略适用于由组织付费的代码空间。',
+    'Policies will not apply to codespaces billed directly to users, such as external users creating codespaces against public repositories.':
+      '策略不适用于直接向用户计费的代码空间，例如外部用户基于公共存储库创建的代码空间。',
+    "You don't have any policies yet": '你尚无策略',
+    'You can create a policy for specific purposes such as only allowing certain machine types, and apply them generally or only to specific repositories.':
+      '你可以为特定用途创建策略，例如仅允许某些计算机类型，并将其应用到所有或特定存储库。',
+
+    'This default is enforced at the': '此默认设置的强制实施级别为',
+    'enterprise level': '企业级别',
+    'Select organization repositories': '选择组织存储库',
+    'Selected repositories for immutable releases enforcement were updated.': '已更新强制实施不可变发行版的选定存储库。',
+    'Commit comments settings were updated.': '已更新提交评论设置。',
+    'Ruleset bypass requests': '规则集绕过请求',
+    'Organization properties': '组织属性',
+    'Reset options': '重置选项',
+    'Reset to the last used value': '重置为上次使用的值',
+    'No change to undo': '没有可撤销的更改',
+    'This property cannot be empty': '此属性不能为空',
+    'Organization custom properties': '组织自定义属性',
+    'Add metadata to your organizations, such as compliance frameworks, data sensitivity, or project details.':
+      '为组织添加元数据，如合规框架、数据敏感性或项目详细信息。',
+    'Add recommended templates': '添加推荐模板',
+    'Choose which templates to recommend to your organization.': '选择要向组织推荐的模板。',
+    'No templates found.': '未找到模板。',
+    'Unpin field': '取消置顶字段',
+    '/ Create new': '/ 新建',
+    'Set up the required network settings for your GitHub-hosted compute with network configurations.':
+      '使用网络配置为 GitHub 托管计算设置所需的网络选项。',
+    'No network configurations available': '没有可用的网络配置',
+
     'Releases settings were updated.': '发行设置已更新。',
     'How long until data is deleted?': '数据将在多久后删除？',
     'Was this repository migrated?': '此存储库是否经过迁移？',
@@ -479,7 +519,7 @@ export default {
     'Create field': '创建字段',
 
     // Pages：已验证的域
-    'Verify domain': '验证域',
+    'Verify domain': '验证域名',
     'Delete domain': '删除域',
 
     // 项目（经典）
@@ -542,6 +582,10 @@ export default {
     ]
   ],
   regexp: [
+    [/^(\d[\d,]*) out of (\d[\d,]*) templates added$/, '已添加 $1 个模板，共 $2 个'],
+    [/^(.{1,100}) will not be moved\.$/, '$1 不会被移动。'],
+    [/^Verified domain ([\w.-]+) was deleted$/, '已删除已验证域名 $1'],
+
     // 议题字段、议题类型编辑页：标题「<a>议题字段</a> / Effort」「<a>议题类型</a> / Task」的后半段，单选选项、置顶字段的操作与拖动按钮
     [
       new RegExp(`^/ (${Object.keys({ ...PRESET_FIELDS, ...PRESET_TYPES }).join('|')})$`),
@@ -609,6 +653,12 @@ export default {
     [/^Type: (Text|Single select|Multi select|True\/false|URL)$/, (_, type: string) => `类型：${PROPERTY_TYPES[type]}`]
   ],
   inline: [
+    ['Inherit the value defined by the {}', '继承{}定义的值'],
+    [
+      'Organization ownership of codespaces is disabled in {}. Any policies will not currently apply.',
+      '组织拥有代码空间的功能已在{}中禁用。目前所有策略均不生效。'
+    ],
+
     // 议题字段计数：「<span>2</span> Issue fields」
     ['{} Issue fields', '{} 个议题字段'],
     ['{} Issue field', '{} 个议题字段'],

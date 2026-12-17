@@ -22,6 +22,12 @@ export default {
   },
   contextual: [
     [
+      '.audit-log-details-cont:has(.audit-type a[href*="action%3Aenterprise_announcement.create"]) > .actor-and-action + div > code',
+      { true: '是', false: '否', none: '無' }
+    ],
+    ['.audit-log-details-cont > .actor-and-action + div > span.context:has(> a)', { organization: '組織' }],
+
+    [
       '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Arepo.change_merge_setting"]) > .actor-and-action + div > span.context',
       { 'a merge setting': '一項合併設定' }
     ],
@@ -172,6 +178,8 @@ export default {
     [
       '.entry-details-table th',
       {
+        domain: '網域',
+        state: '狀態',
         custom_pattern: '自訂模式',
         completed_at: '完成時間',
         custom_pattern_name: '自訂模式名稱',
@@ -212,6 +220,8 @@ export default {
     [
       '.entry-details-table td',
       {
+        organization: '組織',
+        unverified: '未驗證',
         private_internal: '私人和內部',
         public_internal: '公開和內部',
         public_private: '公開和私人',
@@ -238,6 +248,22 @@ export default {
     ]
   ],
   inline: [
+    ['Published the org-level custom pattern {} in the {} organization', '已發佈組織級自訂模式 {} 所屬組織為 {}'],
+    ['Created the org-level custom pattern {} in the {} organization', '已建立組織級自訂模式 {} 所屬組織為 {}'],
+    ['Deleted the repo-level custom pattern {} in {}', '已刪除儲存庫級自訂模式 {} 所屬儲存庫為 {}'],
+    [
+      'Enabled Standard AI Scan for code scanning alerts on eligible repositories in {}',
+      '已為 {} 中符合資格的儲存庫啟用程式碼掃描警示的標準 AI 掃描'
+    ],
+    [
+      'Enabled scanning inactive repositories for code scanning alerts on eligible repositories in {}',
+      '已為 {} 中符合資格的非使用中儲存庫啟用程式碼掃描警示的掃描'
+    ],
+    [
+      /^Created announcement for the ([\w.-]+) organization with message "([\s\S]*)", dismissibility \{\}, and expiration date \{\}$/,
+      '已為組織 $1 建立公告，訊息為「$2」，可關閉：{}，到期日：{}'
+    ],
+
     ['Added {} team to the {} organization', '已將團隊 {} 新增至組織 {}'],
     ['Blocked {} on the {} repository', '已封鎖 {} 所屬儲存庫為 {}'],
     [

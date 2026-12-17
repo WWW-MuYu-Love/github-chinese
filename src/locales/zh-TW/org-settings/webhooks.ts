@@ -27,6 +27,17 @@ const EVENTS: Readonly<Record<string, string>> = {
  */
 export default {
   scoped: {
+    'Closure requests for license compliance alerts': '授權合規警示關閉要求',
+    'Code scanning analyses': '程式碼掃描分析',
+    'Code scanning analysis processing completed. This event is triggered when an uploaded SARIF analysis has finished processing.':
+      '程式碼掃描分析處理完成。上傳的 SARIF 分析處理完成時會觸發此事件。',
+    'Secret scanning custom patterns': '機密掃描自訂模式',
+    'Secret scanning custom pattern bulk dry run completed.': '機密掃描自訂模式批次試執行已完成。',
+    'Last delivery was not successful. failed to connect to host.': '最近一次要求失敗。無法連線至主機。',
+    '/ Manage webhook': '/ 管理 Webhook',
+    "We couldn't deliver this payload: failed to connect to host": '無法傳送此要求承載：無法連線至主機',
+    Payload: '要求承載',
+
     // Web 钩子网址校验：<网址> is missing a scheme
     'is missing a scheme': '缺少通訊協定',
     // 事件：项目 v2 状态更新（「Feedback is welcome in <a> this discussion</a>.」见 inline）
@@ -55,16 +66,16 @@ export default {
     'Okay, that hook was successfully created.': '已成功建立該 Web 鉤子。',
     'Okay, this hook was successfully updated.': '已成功更新該 Web 鉤子。',
     'Recent deliveries': '最近請求',
-    redelivery: '重新傳遞',
+    redelivery: '重新請求',
     Request: '請求',
     Response: '回應',
-    // 请求详情的区块名 Headers / Payload / Body 照原文（用户定）
+    // 请求详情的区块名 Headers / Body 照原文（用户定）
     // 请求详情标签页的读屏名称（原文拼写如此，兼收正确拼写）
     'Hook request and reponse': 'Web 鉤子請求和回應',
     'Hook request and response': 'Web 鉤子請求和回應',
     // 重新传递失败提示
-    'Oops, there was an error while trying to redeliver this payload.': '重新傳遞此承載時發生錯誤。',
-    Redeliver: '重新傳遞',
+    'Oops, there was an error while trying to redeliver this payload.': '重新傳送此要求承載時發生錯誤。',
+    Redeliver: '重新請求',
     ...EVENTS
   },
   regexp: [

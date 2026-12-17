@@ -618,7 +618,15 @@ describe('organization 正则词条', () => {
 
   it('每条正则都有首个命中它的正例', () => {
     const rules = organization.regexp ?? []
-    const covered = new Set(HITS.map(([input]) => rules.findIndex(([pattern]) => pattern.test(input))))
+    const inputs = [
+      ...HITS.map(([input]) => input),
+      'Delete filter 12: False positives, EqualTo, 48',
+      'Role: Read',
+      '. Added to octocat by an enterprise administrator.',
+      'Sample team now has read permissions to octocat/example',
+      'Can read and clone this repository. Can alsomanage issues and pull requests.'
+    ]
+    const covered = new Set(inputs.map(input => rules.findIndex(([pattern]) => pattern.test(input))))
     const uncovered = rules.filter((_, index) => !covered.has(index)).map(([pattern]) => String(pattern))
     expect(uncovered).toEqual([])
   })

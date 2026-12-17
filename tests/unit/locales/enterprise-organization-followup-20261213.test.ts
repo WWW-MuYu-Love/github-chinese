@@ -219,7 +219,9 @@ describe.each([
     expect(translate(actions, 'Allow enterprise, and select non-enterprise, actions and reusable workflows')).toBe(
       cn ? '允许使用企业内部及选定的企业外部操作和可复用工作流' : '允許使用企業內部及選定的企業外部動作和可重複使用的工作流程'
     )
-    expect(translate('/organizations/enterprise/settings/actions', allowed)).toContain('enterprise')
+    expect(translate('/organizations/enterprise/settings/actions', allowed)).toBe(
+      cn ? '允许企业内的操作和可重用工作流' : '允許企業內的動作和可重複使用的工作流程'
+    )
     expect(translate('/settings/profile', 'Invite enterprise members')).toBeUndefined()
     start(
       '/get_started?with=secret-protection',

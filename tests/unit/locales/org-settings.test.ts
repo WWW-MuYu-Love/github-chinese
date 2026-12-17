@@ -1,3 +1,9 @@
+import { ORGANIZATION_SETTINGS_EXAMPLES } from './organization-settings-coverage-20261217-cases'
+import shared0 from '../../../src/locales/zh-CN/enterprise/audit'
+import shared1 from '../../../src/locales/zh-CN/enterprise/authentication'
+import shared2 from '../../../src/locales/zh-CN/enterprise/compliance'
+import shared3 from '../../../src/locales/zh-CN/enterprise/roles'
+import shared4 from '../../../src/locales/zh-CN/enterprise/security-policies'
 import { REPORTED_REGEXP_CASES } from './org-settings-reported-20261210-cases'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createMatcher, normalizeText } from '../../../src/core/matcher'
@@ -2110,8 +2116,10 @@ describe('org-settings 正则词条', () => {
   })
 
   it('每条正则都有首个命中它的正例', () => {
-    const rules = orgSettings.regexp ?? []
-    const inputs = [...HITS.map(([input]) => input), ...MERGED_INPUTS]
+    // 共用词典的正则由企业词典测试覆盖，本组检查组织自身新增的规则。
+    const shared = new Set([shared0, shared1, shared2, shared3, shared4].flatMap(part => part.regexp ?? []))
+    const rules = (orgSettings.regexp ?? []).filter(rule => !shared.has(rule))
+    const inputs = [...HITS.map(([input]) => input), ...MERGED_INPUTS, ...ORGANIZATION_SETTINGS_EXAMPLES.map(([source]) => source)]
     const covered = new Set(inputs.map(input => rules.findIndex(([pattern]) => pattern.test(input))))
     const uncovered = rules.filter((_, index) => !covered.has(index)).map(([pattern]) => String(pattern))
     expect(uncovered).toEqual([])

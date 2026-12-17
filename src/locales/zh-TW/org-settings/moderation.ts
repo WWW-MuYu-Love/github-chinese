@@ -139,15 +139,19 @@ export default {
     'Attribution Invitations': '歸屬邀請',
     'Attribution invitations': '歸屬邀請',
     'Below are the mannequin reattribution invitations that have been sent within this organization. If the state is "invited," then the user has not yet replied; if it is "completed," then the user has accepted and their contributions have been reattributed, and if it is "rejected," then the user opted not to be credited for that mannequin\'s contributions.':
-      '以下是此組織內已傳送的佔位帳號重新歸屬邀請。狀態為「invited」表示使用者尚未回覆；「completed」表示使用者已接受，其貢獻已重新歸屬；「rejected」表示使用者選擇不認領該佔位帳號的貢獻。',
+      '以下是此組織內已傳送的佔位帳號重新歸屬邀請。狀態為「已邀請」表示使用者尚未回覆；「已完成」表示使用者已接受，其貢獻已重新歸屬；「已拒絕」表示使用者選擇不認領該佔位帳號的貢獻。',
     'Below are the mannequin reattribution invitations that have been sent within this organization. If the state is "invited," then the user has not yet replied; if it is "completed," then the user has accepted and their contributions have been reattributed, and if it is "rejected," then the user opted not to be credited for that mannequin’s contributions.':
-      '以下是此組織內已傳送的佔位帳號重新歸屬邀請。狀態為「invited」表示使用者尚未回覆；「completed」表示使用者已接受，其貢獻已重新歸屬；「rejected」表示使用者選擇不認領該佔位帳號的貢獻。',
+      '以下是此組織內已傳送的佔位帳號重新歸屬邀請。狀態為「已邀請」表示使用者尚未回覆；「已完成」表示使用者已接受，其貢獻已重新歸屬；「已拒絕」表示使用者選擇不認領該佔位帳號的貢獻。',
     'No attribution invitations have been sent': '尚未傳送歸屬邀請',
     Reattribute: '重新歸屬',
     'Reattribute contributions': '重新歸屬貢獻',
     Mannequin: '佔位帳號'
   },
   scoped: {
+    invited: '已邀請',
+    completed: '已完成',
+    rejected: '已拒絕',
+
     // 阻止用户表格与对话框（与个人设置共用的短词）
     'Search by username, full name, or public email': '依使用者名稱、全名或公開電子郵件搜尋',
     'Learn more about blocking a user': '瞭解如何封鎖使用者',

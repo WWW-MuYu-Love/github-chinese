@@ -380,6 +380,46 @@ export default {
     'Failover network': '容錯移轉網路'
   },
   scoped: {
+    'Codespaces Policy': 'Codespaces 原則',
+    Cancelled: '已取消',
+
+    'To start using Codespaces, please': '若要開始使用 Codespaces，請',
+    'Codespaces policies': 'Codespaces 原則',
+    'Organization ownership of codespaces is disabled in': '組織擁有 Codespaces 的功能已停用於',
+    'your settings': '你的設定',
+    '. Any policies will not currently apply.': '。目前所有原則均不生效。',
+    'A policy is a set of constraints on how organization members can use codespaces. For instance, you can restrict the machine types or port visibility options for codespaces created from organization repositories. A limit on the total number of codespaces per user counts both running and stopped codespaces, and does not change the separate concurrent-running limit.':
+      '原則是一組針對組織成員使用 Codespaces 的限制。例如，你可以限制從組織儲存庫建立的 Codespaces 所用的機器類型或連接埠可見性。每個使用者的 Codespaces 總數限制包含執行中和已停止的 Codespaces，且不影響另外設定的同時執行數量上限。',
+    'Policies apply to codespaces billed to your organization.': '原則適用於由組織付費的 Codespaces。',
+    'Policies will not apply to codespaces billed directly to users, such as external users creating codespaces against public repositories.':
+      '原則不適用於直接向使用者收費的 Codespaces，例如外部使用者從公開儲存庫建立的 Codespaces。',
+    "You don't have any policies yet": '你還沒有原則',
+    'You can create a policy for specific purposes such as only allowing certain machine types, and apply them generally or only to specific repositories.':
+      '你可以為特定用途建立原則，例如僅允許某些機器類型，並將其套用至所有或特定儲存庫。',
+
+    'This default is enforced at the': '此預設值的強制執行層級為',
+    'enterprise level': '企業層級',
+    'Select organization repositories': '選取組織儲存庫',
+    'Selected repositories for immutable releases enforcement were updated.': '已更新強制執行不可變版本的所選儲存庫。',
+    'Commit comments settings were updated.': '已更新提交留言設定。',
+    'Ruleset bypass requests': '規則集略過要求',
+    'Organization properties': '組織屬性',
+    'Reset options': '重設選項',
+    'Reset to the last used value': '重設為上次使用的值',
+    'No change to undo': '沒有可復原的變更',
+    'This property cannot be empty': '此屬性不得空白',
+    'Organization custom properties': '組織自訂屬性',
+    'Add metadata to your organizations, such as compliance frameworks, data sensitivity, or project details.':
+      '為組織新增中繼資料，例如合規架構、資料敏感性或專案詳細資訊。',
+    'Add recommended templates': '新增建議範本',
+    'Choose which templates to recommend to your organization.': '選擇要向組織推薦的範本。',
+    'No templates found.': '找不到範本。',
+    'Unpin field': '取消釘選欄位',
+    '/ Create new': '/ 建立',
+    'Set up the required network settings for your GitHub-hosted compute with network configurations.':
+      '使用網路設定，為 GitHub 託管運算設定所需的網路選項。',
+    'No network configurations available': '沒有可用的網路設定',
+
     'Releases settings were updated.': '發行設定已更新。',
     'How long until data is deleted?': '資料將在多久後刪除？',
     'Was this repository migrated?': '此儲存庫是否經過移轉？',
@@ -542,6 +582,10 @@ export default {
     ]
   ],
   regexp: [
+    [/^(\d[\d,]*) out of (\d[\d,]*) templates added$/, '已新增 $1 個範本，共 $2 個'],
+    [/^(.{1,100}) will not be moved\.$/, '$1 不會移動。'],
+    [/^Verified domain ([\w.-]+) was deleted$/, '已刪除已驗證網域 $1'],
+
     // 议题字段、议题类型编辑页：标题「<a>议题字段</a> / Effort」「<a>议题类型</a> / Task」的后半段，单选选项、置顶字段的操作与拖动按钮
     [
       new RegExp(`^/ (${Object.keys({ ...PRESET_FIELDS, ...PRESET_TYPES }).join('|')})$`),
@@ -609,6 +653,12 @@ export default {
     [/^Type: (Text|Single select|Multi select|True\/false|URL)$/, (_, type: string) => `類型：${PROPERTY_TYPES[type]}`]
   ],
   inline: [
+    ['Inherit the value defined by the {}', '繼承{}定義的值'],
+    [
+      'Organization ownership of codespaces is disabled in {}. Any policies will not currently apply.',
+      '組織擁有 Codespaces 的功能已在{}中停用。目前所有原則均不生效。'
+    ],
+
     // 议题字段计数：「<span>2</span> Issue fields」
     ['{} Issue fields', '{} 個議題欄位'],
     ['{} Issue field', '{} 個議題欄位'],

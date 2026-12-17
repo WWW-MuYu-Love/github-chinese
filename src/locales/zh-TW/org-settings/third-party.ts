@@ -158,6 +158,9 @@ export default {
     'Organization owner': '組織擁有者'
   },
   scoped: {
+    'By default, fine-grained personal access tokens cannot access content owned by your enterprise via the Public API or Git. This includes both public and private resources such as repositories.':
+      '預設情況下，精細個人存取權杖無法透過公開 API 或 Git 存取企業擁有的內容，包括儲存庫等公開和私人資源。',
+
     // 已安装的 GitHub 应用（与个人设置共用）
     'Pending GitHub Apps installation requests': '待處理的 GitHub 應用程式安裝請求',
     'Pending installation requests': '待處理的安裝請求',

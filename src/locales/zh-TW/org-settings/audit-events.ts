@@ -329,6 +329,12 @@ export default {
     ]
   ],
   inline: [
+    [
+      /^(Created|Removed) runner group (\d+) for \{\}\. Name is "([^"]*)"\. Visibility is "(all|selected|private)"\. Allow public is "(true|false)"\. Restricted to workflows is "(true|false)"\.$/,
+      (_, action: string, id: string, name: string, visibility: string, allow: string, restricted: string) =>
+        `${action === 'Created' ? '已建立' : '已移除'}執行器群組 ${id}，所屬組織為 {}。名稱為「${name}」。可見性為「${({ all: '全部', selected: '所選', private: '私人' } as Record<string, string>)[visibility]}」。允許公開儲存庫：${allow === 'true' ? '是' : '否'}。僅限指定工作流程：${restricted === 'true' ? '是' : '否'}。`
+    ],
+
     ['Copilot review effort default changed from {} to {} for the {} repository', 'Copilot 預設審查強度從 {} 變更為 {} 適用於 {} 儲存庫'],
     ['Set actions cache retention duration to {}.', '將動作快取保留期間設定為 {}。'],
     ['Set actions cache storage limit to {}.', '將動作快取儲存上限設定為 {}。'],

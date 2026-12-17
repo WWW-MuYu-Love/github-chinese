@@ -994,6 +994,16 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 只放行详情页中可确认的固定形态；正文、代码行和动态分支名仍按忽略规则处理。
    */
   function isFixedUiCodeLabel(element: Element): boolean {
+    // 公告摘要中的固定布尔值和空日期可以翻译；消息、名称及其他 code 内容仍保持原样。
+    if (
+      isAuditLogPage() &&
+      safeMatches(element, '.audit-log-details-cont > .actor-and-action + div > code') &&
+      /^(true|false|none)$/.test(normalizeText(sourceTextOf(element))) &&
+      element.closest('.audit-log-details-cont')?.querySelector('.actor-and-action .audit-type a')?.textContent?.trim() ===
+        'enterprise_announcement.create' &&
+      !element.parentElement?.closest('.markdown-body, .comment-body, ' + HARD_SKIP_SELECTOR)
+    )
+      return true
     if (
       isAuditLogPage() &&
       safeMatches(element, '.audit-log-details-cont > .actor-and-action + div > span.context:last-child > code') &&
@@ -1486,6 +1496,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
       if (exact !== undefined || verb !== undefined) {
         contextualNodes.add(node)
         return exact ?? source.replace(/^(\s*)Delete(?=\s+\S)/, (_, space: string) => space + verb)
+      }
+    }
+    // 团队权限菜单的 Moderate 是角色；通用严重性词条中的同名词不能覆盖它。
+    if (pages.includes('organization') && parent?.closest('select-panel[id^="permission-select-team-"] [data-menu-button-text]')) {
+      const role = matcher.contextual(source, pages).find(([selector]) => parent.closest(selector))?.[1]
+      if (role !== undefined) {
+        contextualNodes.add(node)
+        return role
       }
     }
     const translated = translate(source)
@@ -2916,7 +2934,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
 
   function isRunnerRegistrationPage(): boolean {
     return (
-      (pages.includes('repo-settings') || pages.includes('enterprise')) &&
+      (pages.includes('repo-settings') || pages.includes('enterprise') || pages.includes('org-settings')) &&
       /^\/[^/]+\/[^/]+\/settings\/actions\/runners\/new\/?$/.test(host.location.pathname)
     )
   }
@@ -4341,7 +4359,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     ['programmatic_access_type', new Set(['personal access tokens (classic)'])],
     ['events', new Set(['installation_target, meta, security_advisory'])],
     ['owner_type', new Set(['User'])],
-    ['custom_pattern_scope', new Set(['repository'])],
+    ['custom_pattern_scope', new Set(['repository', 'organization'])],
     ['source', new Set(['mixed'])],
     ['type', new Set(['custom-pattern-backfill'])],
     ['query_suite', new Set(['default', 'extended'])],
@@ -4497,8 +4515,23 @@ export function createTranslator(options: TranslatorOptions): Translator {
         const key = normalizeText(keySource)
         // GitHub 用 <em>nil</em> 渲染空值；普通用户名或名称中的 nil 保留原文。
         const nilPlaceholder = node.parentElement?.localName === 'em' && node.parentElement.parentElement === value
-        const enumeration =
-          reviewEffortEvent && (key === 'current_value' || key === 'previous_value')
+        const domainState =
+          key === 'state' &&
+          [...table.querySelectorAll('tr')].some(row => {
+            const keyText = row.children[0] && auditDetailsText(row.children[0])
+            const valueText = row.children[1] && auditDetailsText(row.children[1])
+            const keyValue = keyText && sourceOf(keyText)
+            const valueValue = valueText && sourceOf(valueText)
+            return (
+              typeof keyValue === 'string' &&
+              typeof valueValue === 'string' &&
+              keyValue.trim() === 'action' &&
+              /^pages_protected_domain\.(create|delete)$/.test(valueValue.trim())
+            )
+          })
+        const enumeration = domainState
+          ? new Set(['unverified'])
+          : reviewEffortEvent && (key === 'current_value' || key === 'previous_value')
             ? auditReviewEfforts
             : unaffiliatedEvent && (key === 'new_value' || key === 'old_value')
               ? new Set(['stay_in_enterprise', 'remove_from_enterprise'])

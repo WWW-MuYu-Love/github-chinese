@@ -2,7 +2,35 @@ import type { PageDictionary } from '../../core/types'
 
 /** 企业与存储库机密扫描的自定义模式表单。输入中的正则表达式和示例保持原值。 */
 export default {
+  ignore: ['#generate-expressions-sidebar .js-generated-expression'],
   scoped: {
+    'This regular expression matches URLs that start with either "http://" or "https://". It looks for any characters that are not whitespace (using [^\\s]*) after the protocol but requires that the string "CompanyXYZ" appears somewhere in the URL before any additional non-whitespace characters follow. It effectively captures the desired pattern for valid URLs containing the specified word.':
+      '此規則運算式符合以「http://」或「https://」開頭的網址。通訊協定之後透過 [^\\s]* 比對非空白字元，並要求網址中包含「CompanyXYZ」，其後還可以有其他非空白字元，從而符合包含該詞的有效網址。',
+    'Delete pattern': '刪除模式',
+
+    'This regular expression matches URLs that start with either "http://" or "https://". It includes the term "CompanyXYZ" anywhere in the URL by allowing any character except whitespace characters before and after "CompanyXYZ".':
+      '此規則運算式符合以「http://」或「https://」開頭的網址。它允許「CompanyXYZ」前後出現空白字元以外的任意字元，因此網址中任意位置都可以包含「CompanyXYZ」。',
+    'This regular expression matches URLs that start with either "http://" or "https://". It looks for any characters that are not whitespace (using [^\\\\s]*) after the protocol but requires that the string "CompanyXYZ" appears somewhere in the URL before any additional non-whitespace characters follow. It effectively captures the desired pattern for valid URLs containing the specified word.':
+      '此規則運算式符合以「http://」或「https://」開頭的網址。通訊協定之後透過 [^\\\\s]* 比對非空白字元，並要求網址中包含「CompanyXYZ」，其後還可以有其他非空白字元，從而符合包含該詞的有效網址。',
+    'This regular expression matches URLs that start with either "http://" or "https://". It then continues with any characters that are not spaces (indicated by [^ ]*), ensuring that the URL includes the substring "CompanyXYZ" somewhere in its path or query. The expression allows for any characters to follow, ensuring it captures the full URL until a space is encountered.':
+      '此規則運算式符合以「http://」或「https://」開頭的網址，之後透過 [^ ]* 比對空格以外的任意字元，並確保路徑或查詢中包含「CompanyXYZ」。後續可以包含任意字元，直到遇到空格為止，以比對完整網址。',
+    'This regular expression matches URLs that start with either "http" or "https". The "s?" allows for the optional "s" in "https". The "://"" follows, indicating the start of a URL. The "[^ \\n]*" portion matches any characters except spaces and new lines, allowing any valid characters in the URL up until it encounters "CompanyXYZ". After "CompanyXYZ", it again matches any characters except spaces and new lines, allowing for the rest of the URL to be captured.':
+      '此規則運算式符合以「http」或「https」開頭的網址。「s?」表示「https」中的「s」可省略，接著是標示網址開頭的「://」。「[^ \\n]*」比對空格和換行字元以外的任意字元，直到遇到「CompanyXYZ」；其後再次比對空格和換行字元以外的任意字元，以包含網址的剩餘部分。',
+
+    Results: '結果',
+    'Use result': '使用此結果',
+    'Dry run': '試執行',
+    'Total matches': '符合項目總數',
+    'Expecting something? Try changing your secret format': '未得到預期結果？請嘗試變更機密格式',
+    'Discard this pattern': '捨棄此模式',
+    'Once you discard this pattern, dry run results will be lost.': '捨棄此模式後，試執行結果將遺失。',
+    'Discard pattern': '捨棄模式',
+    'Publish changes': '發佈變更',
+    'Dry run results are only from repositories that you have access to. There may be additional detections in other repositories.':
+      '試執行結果僅來自你有權存取的儲存庫。其他儲存庫中可能還偵測到更多符合項目。',
+    'Publishing will scan all repositories with secret scanning enabled and alert all related users. Broad patterns may cause significant noise.':
+      '發佈後，將掃描所有已啟用機密掃描的儲存庫，並向所有相關使用者傳送警示。過於寬泛的模式可能產生大量雜訊。',
+
     'Dry run queued': '試執行已加入佇列',
     'Update pattern': '更新模式',
     'No dry runs queued': '沒有排隊中的試執行',

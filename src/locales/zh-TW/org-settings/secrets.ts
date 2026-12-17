@@ -54,6 +54,16 @@ export default {
     'Edit private registry': '編輯私人登錄庫'
   },
   scoped: {
+    'Add Actions variables': '新增動作變數',
+    'Add Agents variables': '新增代理程式變數',
+    'Private and internal repositories': '私人和內部儲存庫',
+    'This secret may be used by any private orinternal repository in the organization.': '組織中的任何私人或內部儲存庫均可使用此機密。',
+    'This secret may be used by any private or internal repository in the organization.': '組織中的任何私人或內部儲存庫均可使用此機密。',
+    'This variable may be used by any repositoryin the organization.': '組織中的任何儲存庫均可使用此變數。',
+    'This variable may be used by any repository in the organization.': '組織中的任何儲存庫均可使用此變數。',
+    'This variable may be used by any private orinternal repository in the organization.': '組織中的任何私人或內部儲存庫均可使用此變數。',
+    'This variable may be used by any private or internal repository in the organization.': '組織中的任何私人或內部儲存庫均可使用此變數。',
+
     'Failed to add secret. Please try again.': '新增祕密失敗。請重試。',
     'Replaces base': '取代基礎來源',
     'GOPROXY server': 'GOPROXY 伺服器',

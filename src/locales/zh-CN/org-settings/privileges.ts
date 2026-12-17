@@ -251,6 +251,36 @@ export default {
     'Repository policy': '存储库策略'
   },
   scoped: {
+    'Members will be able to create internal repositories, visible to all': '成员将能够创建内部存储库，其内容可见对象为所有',
+    'enterprise members': '企业成员',
+    'If enabled, forking is allowed on private, internal, and public repositories. If disabled, forking is only allowed on public repositories. This setting is also configurable per-repository.':
+      '启用后，允许复刻专用、内部和公共存储库。禁用后，仅允许复刻公共存储库。也可以为各个存储库配置此设置。',
+    'Organizations within this enterprise': '此企业内的组织',
+    'Within the same organization': '同一组织内',
+    'Members can fork a repository only within the same organization (intra-org).': '成员只能在同一组织内复刻存储库。',
+    'User accounts and within the same organization': '用户帐户和同一组织内',
+    'Members can fork a repository to their user account or within the same organization.':
+      '成员可以将存储库复刻到自己的用户帐户或同一组织内。',
+    'User accounts and organizations within this enterprise': '用户帐户和此企业内的组织',
+    'User accounts': '用户帐户',
+    'Members can fork a repository to their user account.': '成员可以将存储库复刻到自己的用户帐户。',
+    Everywhere: '任何位置',
+    'Allow repository administrators to invite outside collaborators to repositories for this organization':
+      '允许存储库管理员邀请外部协作者加入此组织的存储库',
+    'If disabled, only organization owners may invite collaborators to repositories.': '禁用后，只有组织所有者可以邀请协作者加入存储库。',
+    'Learn more about managing permissions for outside collaborators.': '详细了解如何管理外部协作者的权限。',
+    'If disabled, only organization owners may view dependency insights, including aggregated information about security advisories and licenses in dependencies.':
+      '禁用后，只有组织所有者可以查看依赖项分析，包括依赖项安全公告和许可证的汇总信息。',
+    'Members can no longer create public, private, or internal repositories.': '成员不再能创建公共、专用或内部存储库。',
+    'Members can now invite outside collaborators.': '成员现在可以邀请外部协作者。',
+    'Members will not be able to invite outside collaborators.': '成员将无法邀请外部协作者。',
+    'App access requests are now restricted to members only. Outside collaborators can no longer make requests.':
+      '现在仅允许成员申请应用访问权限。外部协作者不再能提交申请。',
+    'App access requests are now disabled for everyone.': '现已禁止所有人申请应用访问权限。',
+    'Repository admins can no longer install GitHub Apps for their repositories.': '存储库管理员不再能为其存储库安装 GitHub 应用。',
+    'Members can now view dependency insights.': '成员现在可以查看依赖项分析。',
+    'Members can no longer view dependency insights.': '成员不再能查看依赖项分析。',
+
     // 限制名称的条件（Must match / Must not match）
     Condition: '条件',
     'No permission': '无权限',
@@ -286,6 +316,28 @@ export default {
       '创建、使用或删除部署密钥的脚本、应用或工作流将无法继续运行。'
   },
   regexp: [
+    [/^Members can fork a repository to an organization within ([\w.-]+)\.$/, '成员可以将存储库复刻到 $1 内的组织。'],
+    [
+      /^Members can fork a repository to their user account or an organization within ([\w.-]+)\.$/,
+      '成员可以将存储库复刻到自己的用户帐户或 $1 内的组织。'
+    ],
+    [
+      /^Members can fork a repository to their user account or an organization, either inside or outside of ([\w.-]+)\. Internal repositories can only be forked inside of \1\.$/,
+      '成员可以将存储库复刻到自己的用户帐户或组织，组织可以位于 $1 内部或外部。内部存储库只能在 $1 内部复刻。'
+    ],
+    [
+      /^Members can now create (public, private, and internal|public and internal|internal) repositories\.$/,
+      (_, kinds: string) =>
+        '成员现在可以创建' +
+        (
+          { 'public, private, and internal': '公共、专用和内部', 'public and internal': '公共和内部', internal: '内部' } as Record<
+            string,
+            string
+          >
+        )[kinds] +
+        '存储库。'
+    ],
+
     // 基本权限更改确认：This will change the base permissions for 2 projects.
     [/^This will change the base permissions for (\d+) projects?\.$/, '这将更改 $1 个项目的基本权限。'],
     // 策略列表计数：0 repository policies

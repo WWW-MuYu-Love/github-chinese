@@ -262,8 +262,8 @@ export default {
     'SSH Certificate Authorities': 'SSH 证书颁发机构',
     'SSH certificate authorities': 'SSH 证书颁发机构',
     'Provide SSH certificates that members can use to access your resources with Git': '提供 SSH 证书供成员通过 Git 访问你的资源',
-    'New CA': '新建 CA',
-    'Add CA': '添加 CA',
+    'New CA': '新建证书颁发机构',
+    'Add CA': '添加证书颁发机构',
     'Require SSH Certificates': '要求使用 SSH 证书',
     'I understand, please delete this CA': '我已了解，删除此 CA',
 
@@ -369,6 +369,65 @@ export default {
     'Cloud Security Alliance CAIQ self-assessment (CSA CAIQ - Level 1)': '云安全联盟 CAIQ 自评估 (CSA CAIQ - Level 1)'
   },
   scoped: {
+    'You must': '你必须',
+    'single sign-on': '进行单一登录验证',
+
+    'Manage your organization’s membership while adding another level of security with SAML.':
+      '使用 SAML 管理组织成员，并增加一层安全保障。',
+    'Enable SAML authentication for your organization through an identity provider like Azure, Okta, OneLogin, Ping Identity or your custom SAML 2.0 provider.':
+      '通过 Azure、Okta、OneLogin、Ping Identity 或自定义 SAML 2.0 标识提供者，为组织启用 SAML 身份验证。',
+    'Members will be forwarded here when signing in to your organization': '成员登录组织时会跳转到此处',
+    'Before enabling test your SAML SSO configuration': '启用前请测试 SAML 单一登录配置',
+    'Requiring SAML SSO will remove all members (excluding outside collaborators) who have not authenticated their accounts. Members will receive an email notifying them about the change. Leaving this option unchecked will allow you to test before requiring.':
+      '强制使用 SAML 单一登录会移除尚未验证帐户的所有成员（外部协作者除外）。成员会收到电子邮件通知。不勾选此选项，可在强制实施前进行测试。',
+    'Team synchronization': '团队同步',
+    'Team synchronization lets you manage team membership through your configured identity provider.':
+      '团队同步可让你通过配置的标识提供者管理团队成员。',
+    'Unsupported identity provider': '不支持的标识提供者',
+    "Currently, team synchronization is only supported for Entra ID and Okta. If you've configured SAML single sign-on with Entra ID or Okta, please contact support for help.":
+      '目前，团队同步仅支持 Entra ID 和 Okta。如果你已通过 Entra ID 或 Okta 配置 SAML 单一登录，请联系支持人员获取帮助。',
+    'There are no SSH certificate authorities associated with this organization.': '没有与此组织关联的 SSH 证书颁发机构。',
+    'Enabling will allow you to restrict access by IP address to resources owned by this organization.':
+      '启用后，你可以按 IP 地址限制对组织资源的访问。',
+    'Enabling will automatically set up IP allow list entries for installed GitHub Apps. You have no installed GitHub Apps that define their own IP allow list entries.':
+      '启用后，系统会自动为已安装的 GitHub 应用设置 IP 允许列表条目。你安装的 GitHub 应用均未定义自己的 IP 允许列表条目。',
+    'Automatic IP allow list configuration for GitHub Apps is enabled for the': 'GitHub 应用自动配置 IP 允许列表的启用位置为',
+    'enterprise and cannot be disabled for this organization.': '企业，无法为此组织禁用。',
+    'must be a valid URL': '必须是有效的网址',
+    'must be a valid X509 formatted certificate': '必须是有效的 X509 格式证书',
+    'new configurations must be tested before saving': '新配置必须经过测试才能保存',
+    'Enterprise configurations': '企业配置',
+    'Organization configurations': '组织配置',
+    'Learn more about custom patterns.': '详细了解自定义模式。',
+    'There are no custom patterns for this organization': '此组织没有自定义模式',
+    'Secret Protection repositories': '使用机密保护的存储库',
+    'GitHub Advanced Security features are billed per active committer in private and internal repositories. Active committers are users that have had one of their commits pushed to a repository':
+      'GitHub 高级安全功能按专用和内部存储库中的活跃提交者计费。活跃提交者是指至少有一个提交被推送到存储库的用户，统计时间为',
+    'in the last 90 days.': '最近 90 天。',
+    'Learn more about billing for GitHub Advanced Security': '详细了解 GitHub 高级安全的计费方式',
+    'In Use': '使用中',
+    'Used by unique committers in the organization': '组织中去重后的提交者使用的许可证',
+    Unused: '未使用',
+    'Licenses available': '可用许可证',
+    Purchased: '已购买',
+    'Licenses purchased by the enterprise': '企业购买的许可证',
+    Unlimited: '无限',
+    'This organization has no repositories using Secret Protection licenses.': '此组织没有使用机密保护许可证的存储库。',
+    'Code Security repositories': '使用代码安全的存储库',
+    'This organization has no repositories using Code Security licenses.': '此组织没有使用代码安全许可证的存储库。',
+    'Start AI scans': '启动 AI 扫描',
+    'Not now': '暂不',
+    'Inherit enterprisesetting': '继承企业设置',
+    'Inherit enterprise setting': '继承企业设置',
+    'Alert total percentage': '警报总数百分比',
+    'False positive rate': '误报率',
+    'View organization members without an approved or verified domain email': '查看未使用已批准或已验证域名邮箱的组织成员',
+    'Organization members without an eligible domain email': '未使用合格域名邮箱的组织成员',
+    'Email notifications will be restricted to only verified or approved domain emails in this organization. The following members will not receive':
+      '此组织仅向已验证或已批准域名下的邮箱发送通知。以下成员将无法收到',
+    'Enterprise domain': '企业域名',
+    'Enterprise domains': '企业域名',
+
     'Set up a security configuration': '设置安全配置',
     'New security configuration': '新建安全配置',
     'Define the runner label used for code scanning.': '指定用于代码扫描的运行器标签。',
@@ -710,6 +769,16 @@ export default {
     ['[data-testid="bulk-attachment-card"] .Time__f-OSaf', { finished: '已完成' }]
   ],
   regexp: [
+    [/^You can define up to (\d[\d,]*) patterns\.$/, '最多可定义 $1 个模式。'],
+    [
+      /^Pick up to (\d[\d,]*) repositories with Code Security enabled to scan now\.$/,
+      '最多选择 $1 个已启用代码安全的存储库，立即开始扫描。'
+    ],
+    [
+      /^before you can require SAML SSO for all members of the ([\w.-]+) organization\.$/,
+      '之后，才能要求组织 $1 的所有成员使用 SAML 单一登录。'
+    ],
+
     [/^(\$\d[\d,]*(?:\.\d+)?)\/active committer\.$/, '每位活跃提交者 $1。'],
 
     [
@@ -878,6 +947,15 @@ export default {
     BYPASS_ACTOR_ACTIONS_RULE
   ],
   inline: [
+    [
+      'You must {} before you can require SAML SSO for all members of the {} organization.',
+      '你必须先{}，才能要求组织 {} 的所有成员使用 SAML 单一登录。'
+    ],
+    [
+      'Automatic IP allow list configuration for GitHub Apps is enabled for the {} enterprise and cannot be disabled for this organization.',
+      '已为企业 {} 启用 GitHub 应用自动配置 IP 允许列表的功能，无法为此组织禁用。'
+    ],
+
     [/^Enable GitHub\{\}features for this ?configuration\.$/, '为此配置启用 GitHub {}功能。'],
     [/^Disable GitHub\{\}features for this ?configuration\.$/, '为此配置禁用 GitHub {}功能。'],
     [/^Do not override\{\}features for this ?configuration\.$/, '不覆盖此配置的{}功能设置。'],

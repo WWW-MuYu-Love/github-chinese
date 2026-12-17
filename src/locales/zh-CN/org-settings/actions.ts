@@ -1,5 +1,6 @@
 import type { PageDictionary } from '../../../core/types'
 import { DATE_SOURCE, joinCjk, translateDate } from '../helpers'
+import { runnerSteps } from '../repo-settings/actions'
 
 const ORG = '([\\w.-]+)'
 
@@ -223,6 +224,21 @@ export default {
     'dependencies and build outputs to improve workflow execution time.': '依赖项和构建输出，以缩短工作流执行时间。'
   },
   scoped: {
+    'Standard hosted runners can only be toggled at the parent enterprise': '只能在所属企业中启用或禁用标准托管运行器',
+    'Your enterprise has set a maximum limit of': '企业设置的上限为',
+    'Not available on Trial plans': '试用计划不支持',
+    'Runner group created.': '已创建运行器组。',
+    'Removing a runner group permanently removes it from your organization.': '移除运行器组会将其永久从组织中删除。',
+    'Runner group deleted.': '已删除运行器组。',
+    'Create runner group': '创建运行器组',
+    '/ New Runner Group': '/ 新建运行器组',
+    'Allow enterprise actions and reusable workflows': '允许企业内的操作和可重用工作流',
+    'Allow enterprise, and select non-enterprise, actions and reusable workflows': '允许企业内的以及选定的企业外操作和可重用工作流',
+    'Any action or reusable workflow defined in a repository within the enterprise can be used.':
+      '可以使用企业内存储库中定义的任何操作或可重用工作流。',
+    'Any action or reusable workflow that matches the specified criteria, plus those defined in a repository within the enterprise, can be used.':
+      '可以使用符合指定条件的任何操作或可重用工作流，以及企业内存储库中定义的操作或可重用工作流。',
+
     'GitHub restricts': 'GitHub 默认限制',
     'on public repositories by default. To allow the event trigger, configure an Actions policy.':
       '在公共存储库中触发。要允许此事件触发，请配置操作策略。',
@@ -325,8 +341,15 @@ export default {
     "` to your workflow's YAML to send jobs to this runner.": '` 添加到工作流 YAML 即可将作业发送到此运行器。',
     '` to your workflow’s YAML to send jobs to this runner.': '` 添加到工作流 YAML 即可将作业发送到此运行器。'
   },
-  contextual: [['[data-component="Flash"] > code', { pull_request_target: '拉取请求目标' }]],
+  contextual: [runnerSteps, ['[data-component="Flash"] > code', { pull_request_target: '拉取请求目标' }]],
   regexp: [
+    [/^Selected repositories \((\d[\d,]*)\), excluding public repositories$/, '选定的存储库（$1 个），不含公共存储库'],
+    [
+      /^Workflow "([^"\n]+)" is malformed\. Format should be: owner\/repo\/path\/to\/workflow\.yaml@ref$/,
+      '工作流“$1”的格式不正确。正确格式为：owner/repo/path/to/workflow.yaml@ref'
+    ],
+    [/^(\d[\d,]*) selected workflows?$/, '已选择 $1 个工作流'],
+
     [/^(\d+) custom propert(?:y|ies) selected$/, '已选择 $1 个自定义属性'],
     [/^No repositories with caches matched your query (.+)$/, '没有包含缓存的存储库与查询 $1 匹配'],
     // 操作策略列表计数、包含 / 排除模式与事件的删除按钮提示（事件名是标识符，照原文）

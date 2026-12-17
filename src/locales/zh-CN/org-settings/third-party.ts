@@ -156,6 +156,9 @@ export default {
     'Organization owner': '组织所有者'
   },
   scoped: {
+    'By default, fine-grained personal access tokens cannot access content owned by your enterprise via the Public API or Git. This includes both public and private resources such as repositories.':
+      '默认情况下，精细个人访问令牌无法通过公共 API 或 Git 访问企业拥有的内容，包括存储库等公共和专用资源。',
+
     // 已安装的 GitHub 应用（与个人设置共用）
     'Pending GitHub Apps installation requests': '待处理的 GitHub 应用安装请求',
     'Pending installation requests': '待处理的安装请求',

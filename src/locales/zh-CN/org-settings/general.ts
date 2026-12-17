@@ -1,3 +1,4 @@
+import { DATE_SOURCE, translateDate } from '../helpers'
 import type { PageDictionary } from '../../../core/types'
 
 const ORG = '([\\w.-]+)'
@@ -161,6 +162,26 @@ export default {
     'Delete organization': '删除组织'
   },
   scoped: {
+    'Critical message': '重要消息',
+    'Critical message for all members of this organization': '向此组织所有成员显示的重要消息',
+    'Expiration date': '到期日期',
+    'If set, the announcement will expire at midnight UTC at the start of the chosen day.':
+      '设置后，公告将在所选日期开始时的 UTC 午夜到期。',
+    'Allow users to dismiss the announcement': '允许用户关闭公告',
+    Guidelines: '指南',
+    'Use this announcement to display a critical message on all pages of this organization. For a non-critical message, start a':
+      '使用此公告在组织的所有页面上显示重要消息。如需发布非重要消息，请发起',
+    discussion: '讨论',
+    'Limit the message to 1-2 brief sentences to occupy less display space. Link to a discussion for more context, guidance, and optional conversation. Avoid adding headings because they can reduce accessibility.':
+      '请将消息限制为 1 至 2 个简短句子，以减少显示空间。可链接到讨论，提供更多背景、指导和交流机会。请避免添加标题，以免影响无障碍访问。',
+    'Publish announcement': '发布公告',
+    'Publishing announcement...': '正在发布公告...',
+    'Error setting announcement: announcements must either have an expiration date or be dismissible.':
+      '设置公告时出错：公告必须设置到期日期或允许用户关闭。',
+    'The announcement was successfully published. It will be displayed to all users of this organization.':
+      '公告已发布，将向此组织的所有用户显示。',
+    'The announcement banner will appear to users as shown above.': '用户看到的公告横幅将如上所示。',
+
     'on behalf of': '代表',
     'Terms of service updated!': '服务条款已更新！',
     // 签署客户条款区域的取消按钮（小写原文）
@@ -220,6 +241,10 @@ export default {
     'to confirm.': '以确认。'
   },
   regexp: [
+    [
+      new RegExp('^Posted to ([\\w.-]+) on (' + DATE_SOURCE + ')$'),
+      (_, org: string, date: string) => `${translateDate(date)}发布到 ${org}`
+    ],
     // 重命名完成页的按钮未拆开时：View <组织> settings（排除常见词，免得误伤“View organization settings”之类）
     [/^View (?!(?:organization|repository|team|account|all|your|the|my)\b)([\w.-]+) settings$/, '查看 $1 的设置'],
     [/^Link to social profile (\d+)$/, '社交帐户链接 $1'],

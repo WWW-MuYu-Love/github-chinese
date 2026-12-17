@@ -239,6 +239,15 @@ export default {
     'Enable GitHub Copilot': '启用 GitHub Copilot'
   },
   scoped: {
+    'No repositories are selected for Copilot cloud agent. Enrollment policies are read-only.':
+      '尚未为 Copilot 云端智能体选择存储库。注册策略为只读。',
+    'Pull request policies': '拉取请求策略',
+    'No pull request policies yet': '暂无拉取请求策略',
+    'Create a policy to automatically enroll matching pull requests in Agent merge.': '创建策略，将匹配的拉取请求自动注册到智能体合并。',
+    'GitHub Copilot Business requires a paid enterprise account': 'GitHub Copilot 商业版需要付费企业帐户',
+    'Contact your enterprise admin to upgrade to a paid enterprise account.': '请联系企业管理员，升级到付费企业帐户。',
+    "Automatic review can't be turned on until Copilot is enabled for this organization.": '必须先为此组织启用 Copilot，才能开启自动审查。',
+
     'Checks dependencies added in pull request diffs for known security vulnerabilities and advisories during code reviews.':
       '在代码审查期间，检查拉取请求差异中新增的依赖项是否存在已知安全漏洞和公告。',
     'Checks added dependencies for licenses outside a default set of commonly allowed open source licenses.':
@@ -355,7 +364,7 @@ export default {
     'Create an organization': '创建组织',
     'Requesting...': '申请中...',
     'Requesting…': '申请中…',
-    'Cancelling...': '取消中...',
+    'Cancelling...': '正在取消...',
     'Cancelling…': '取消中…',
     'Read more.': '了解更多。',
     'Upgrade plan': '升级计划',
@@ -407,6 +416,8 @@ export default {
     'Repositories and paths to exclude': '要排除的存储库和路径'
   },
   regexp: [
+    [/^(\d[\d,]*) repositor(?:y|ies) selected$/, '已选择 $1 个存储库'],
+
     [/^Invalid IP address '([^']+)'\. Must be a valid IPv4 address$/, 'IP 地址“$1”无效。必须是有效的 IPv4 地址'],
     // 自定义允许列表：删除规则按钮的无障碍名称（规则是域名、IP 或 URL）
     [/^Delete rule (\S+)$/, '删除规则 $1'],

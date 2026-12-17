@@ -254,6 +254,37 @@ export default {
     'Repository policy': '儲存庫政策'
   },
   scoped: {
+    'Members will be able to create internal repositories, visible to all': '成員將能建立內部儲存庫，其內容可見對象為所有',
+    'enterprise members': '企業成員',
+    'If enabled, forking is allowed on private, internal, and public repositories. If disabled, forking is only allowed on public repositories. This setting is also configurable per-repository.':
+      '啟用後，允許分叉私人、內部和公開儲存庫。停用後，僅允許分叉公開儲存庫。也可以為個別儲存庫設定此選項。',
+    'Organizations within this enterprise': '此企業內的組織',
+    'Within the same organization': '同一組織內',
+    'Members can fork a repository only within the same organization (intra-org).': '成員只能在同一組織內分叉儲存庫。',
+    'User accounts and within the same organization': '使用者帳號和同一組織內',
+    'Members can fork a repository to their user account or within the same organization.':
+      '成員可以將儲存庫分叉至自己的使用者帳號或同一組織內。',
+    'User accounts and organizations within this enterprise': '使用者帳號和此企業內的組織',
+    'User accounts': '使用者帳號',
+    'Members can fork a repository to their user account.': '成員可以將儲存庫分叉至自己的使用者帳號。',
+    Everywhere: '任何位置',
+    'Allow repository administrators to invite outside collaborators to repositories for this organization':
+      '允許儲存庫管理員邀請外部共同作業者加入此組織的儲存庫',
+    'If disabled, only organization owners may invite collaborators to repositories.':
+      '停用後，只有組織擁有者可以邀請共同作業者加入儲存庫。',
+    'Learn more about managing permissions for outside collaborators.': '深入瞭解如何管理外部共同作業者的權限。',
+    'If disabled, only organization owners may view dependency insights, including aggregated information about security advisories and licenses in dependencies.':
+      '停用後，只有組織擁有者可以檢視相依性深入解析，包括相依性安全性公告和授權的彙整資訊。',
+    'Members can no longer create public, private, or internal repositories.': '成員不再能建立公開、私人或內部儲存庫。',
+    'Members can now invite outside collaborators.': '成員現在可以邀請外部共同作業者。',
+    'Members will not be able to invite outside collaborators.': '成員將無法邀請外部共同作業者。',
+    'App access requests are now restricted to members only. Outside collaborators can no longer make requests.':
+      '現在僅允許成員申請應用程式存取權。外部共同作業者不再能提出申請。',
+    'App access requests are now disabled for everyone.': '現已禁止所有人申請應用程式存取權。',
+    'Repository admins can no longer install GitHub Apps for their repositories.': '儲存庫管理員不再能為其儲存庫安裝 GitHub 應用程式。',
+    'Members can now view dependency insights.': '成員現在可以檢視相依性深入解析。',
+    'Members can no longer view dependency insights.': '成員不再能檢視相依性深入解析。',
+
     // 限制名称的条件（Must match / Must not match）
     Condition: '條件',
     'No permission': '無權限',
@@ -289,6 +320,28 @@ export default {
       '建立、使用或刪除部署金鑰的指令碼、應用程式或工作流程將無法再運作。'
   },
   regexp: [
+    [/^Members can fork a repository to an organization within ([\w.-]+)\.$/, '成員可以將儲存庫分叉至 $1 內的組織。'],
+    [
+      /^Members can fork a repository to their user account or an organization within ([\w.-]+)\.$/,
+      '成員可以將儲存庫分叉至自己的使用者帳號或 $1 內的組織。'
+    ],
+    [
+      /^Members can fork a repository to their user account or an organization, either inside or outside of ([\w.-]+)\. Internal repositories can only be forked inside of \1\.$/,
+      '成員可以將儲存庫分叉至自己的使用者帳號或組織，組織可以位於 $1 內部或外部。內部儲存庫只能在 $1 內部分叉。'
+    ],
+    [
+      /^Members can now create (public, private, and internal|public and internal|internal) repositories\.$/,
+      (_, kinds: string) =>
+        '成員現在可以建立' +
+        (
+          { 'public, private, and internal': '公開、私人和內部', 'public and internal': '公開和內部', internal: '內部' } as Record<
+            string,
+            string
+          >
+        )[kinds] +
+        '儲存庫。'
+    ],
+
     // 基本权限更改确认：This will change the base permissions for 2 projects.
     [/^This will change the base permissions for (\d+) projects?\.$/, '這將變更 $1 個專案的基本權限。'],
     // 策略列表计数：0 repository policies

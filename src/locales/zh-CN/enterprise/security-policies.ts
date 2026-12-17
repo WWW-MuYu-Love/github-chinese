@@ -6,6 +6,11 @@ import customPatterns from '../secret-patterns'
 export default mergeDictionaries(customPatterns, {
   contextual: [
     [
+      '[role="menuitemradio"][data-telemetry-action="shared.filter.select_qualifier"] [data-component="ActionList.Item.Label"]',
+      { 'GitHub default': 'GitHub 默认' }
+    ],
+    ['[data-testid="inherited-setting"]', { 'GitHub default': 'GitHub 默认' }],
+    [
       '[role="menuitemradio"][data-telemetry-action="security.push_protection.inherit"] [data-component="ActionList.Item.Label"]',
       { 'GitHub default': 'GitHub 默认' }
     ],
@@ -81,7 +86,7 @@ export default mergeDictionaries(customPatterns, {
       '允许此策略后，存储库管理员可以为组织的存储库启用或禁用机密扫描、推送保护和有效性检查。',
     'Secret scanning for Actions workflow logs': '扫描 Actions 工作流日志中的机密',
     'Scan GitHub Actions workflow logs for secrets in all repositories with secret scanning enabled.':
-      '在所有已启用机密扫描的存储库中，扫描 GitHub Actions 工作流日志中的机密。',
+      '在所有已启用机密扫描的存储库中，扫描 GitHub 操作工作流日志中的机密。',
     'Workflow logs are scanned for secrets.': '扫描工作流日志中的机密。',
     'Workflow logs are not scanned for secrets.': '不扫描工作流日志中的机密。',
     'AI detection in secret scanning': '机密扫描中的 AI 检测',

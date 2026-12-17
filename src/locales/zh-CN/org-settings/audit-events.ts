@@ -328,6 +328,12 @@ export default {
     ]
   ],
   inline: [
+    [
+      /^(Created|Removed) runner group (\d+) for \{\}\. Name is "([^"]*)"\. Visibility is "(all|selected|private)"\. Allow public is "(true|false)"\. Restricted to workflows is "(true|false)"\.$/,
+      (_, action: string, id: string, name: string, visibility: string, allow: string, restricted: string) =>
+        `${action === 'Created' ? '已创建' : '已移除'}运行器组 ${id}，所属组织为 {}。名称为“${name}”。可见性为“${({ all: '全部', selected: '选定', private: '专用' } as Record<string, string>)[visibility]}”。允许公共存储库：${allow === 'true' ? '是' : '否'}。仅限指定工作流：${restricted === 'true' ? '是' : '否'}。`
+    ],
+
     ['Copilot review effort default changed from {} to {} for the {} repository', 'Copilot 默认审查力度从 {} 更改为 {} 适用于 {} 存储库'],
     ['Set actions cache retention duration to {}.', '将操作缓存保留期限设置为 {}。'],
     ['Set actions cache storage limit to {}.', '将操作缓存存储限额设置为 {}。'],

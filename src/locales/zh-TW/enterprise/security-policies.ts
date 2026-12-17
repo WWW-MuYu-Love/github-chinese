@@ -6,6 +6,11 @@ import customPatterns from '../secret-patterns'
 export default mergeDictionaries(customPatterns, {
   contextual: [
     [
+      '[role="menuitemradio"][data-telemetry-action="shared.filter.select_qualifier"] [data-component="ActionList.Item.Label"]',
+      { 'GitHub default': 'GitHub 預設' }
+    ],
+    ['[data-testid="inherited-setting"]', { 'GitHub default': 'GitHub 預設' }],
+    [
       '[role="menuitemradio"][data-telemetry-action="security.push_protection.inherit"] [data-component="ActionList.Item.Label"]',
       { 'GitHub default': 'GitHub 預設' }
     ],

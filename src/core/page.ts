@@ -289,6 +289,7 @@ const ORG_POLICY_SECTIONS: ReadonlySet<string> = new Set(['policies', 'rules', '
 function hasRepositoryFilter(parts: readonly string[], at: number): boolean {
   return (
     ORG_POLICY_SECTIONS.has(parts[at] ?? '') ||
+    (parts[at] === 'security_analysis' && parts[at + 1] === 'pattern_configurations') ||
     (parts[at] === 'actions' && parts[at + 1] === 'rules') ||
     (parts[at] === 'copilot' && parts[at + 1] === 'coding_agent')
   )

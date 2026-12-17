@@ -267,8 +267,8 @@ export default {
     'SSH Certificate Authorities': 'SSH 憑證授權單位',
     'SSH certificate authorities': 'SSH 憑證授權單位',
     'Provide SSH certificates that members can use to access your resources with Git': '提供 SSH 憑證供成員透過 Git 存取你的資源',
-    'New CA': '新增 CA',
-    'Add CA': '新增 CA',
+    'New CA': '新增憑證授權單位',
+    'Add CA': '新增憑證授權單位',
     'Require SSH Certificates': '要求使用 SSH 憑證',
     'I understand, please delete this CA': '我瞭解，刪除此 CA',
 
@@ -376,6 +376,65 @@ export default {
     'Cloud Security Alliance CAIQ self-assessment (CSA CAIQ - Level 1)': '雲端安全聯盟 CAIQ 自我評估 (CSA CAIQ - Level 1)'
   },
   scoped: {
+    'You must': '你必須',
+    'single sign-on': '進行單一登入驗證',
+
+    'Manage your organization’s membership while adding another level of security with SAML.':
+      '使用 SAML 管理組織成員，並增加一層安全性保障。',
+    'Enable SAML authentication for your organization through an identity provider like Azure, Okta, OneLogin, Ping Identity or your custom SAML 2.0 provider.':
+      '透過 Azure、Okta、OneLogin、Ping Identity 或自訂 SAML 2.0 識別提供者，為組織啟用 SAML 驗證。',
+    'Members will be forwarded here when signing in to your organization': '成員登入組織時會重新導向此處',
+    'Before enabling test your SAML SSO configuration': '啟用前請測試 SAML 單一登入設定',
+    'Requiring SAML SSO will remove all members (excluding outside collaborators) who have not authenticated their accounts. Members will receive an email notifying them about the change. Leaving this option unchecked will allow you to test before requiring.':
+      '強制使用 SAML 單一登入會移除尚未驗證帳號的所有成員（外部共同作業者除外）。成員會收到電子郵件通知。不勾選此選項，即可在強制執行前先測試。',
+    'Team synchronization': '團隊同步',
+    'Team synchronization lets you manage team membership through your configured identity provider.':
+      '團隊同步可讓你透過已設定的識別提供者管理團隊成員。',
+    'Unsupported identity provider': '不支援的識別提供者',
+    "Currently, team synchronization is only supported for Entra ID and Okta. If you've configured SAML single sign-on with Entra ID or Okta, please contact support for help.":
+      '目前，團隊同步僅支援 Entra ID 和 Okta。如果你已透過 Entra ID 或 Okta 設定 SAML 單一登入，請聯絡支援人員尋求協助。',
+    'There are no SSH certificate authorities associated with this organization.': '沒有與此組織關聯的 SSH 憑證授權單位。',
+    'Enabling will allow you to restrict access by IP address to resources owned by this organization.':
+      '啟用後，你可以依 IP 位址限制對組織資源的存取。',
+    'Enabling will automatically set up IP allow list entries for installed GitHub Apps. You have no installed GitHub Apps that define their own IP allow list entries.':
+      '啟用後，系統會自動為已安裝的 GitHub 應用程式設定 IP 允許清單項目。你安裝的 GitHub 應用程式均未定義自己的 IP 允許清單項目。',
+    'Automatic IP allow list configuration for GitHub Apps is enabled for the': 'GitHub 應用程式自動設定 IP 允許清單的啟用位置為',
+    'enterprise and cannot be disabled for this organization.': '企業，無法為此組織停用。',
+    'must be a valid URL': '必須是有效的網址',
+    'must be a valid X509 formatted certificate': '必須是有效的 X509 格式憑證',
+    'new configurations must be tested before saving': '新設定必須經過測試才能儲存',
+    'Enterprise configurations': '企業設定',
+    'Organization configurations': '組織設定',
+    'Learn more about custom patterns.': '深入瞭解自訂模式。',
+    'There are no custom patterns for this organization': '此組織沒有自訂模式',
+    'Secret Protection repositories': '使用機密保護的儲存庫',
+    'GitHub Advanced Security features are billed per active committer in private and internal repositories. Active committers are users that have had one of their commits pushed to a repository':
+      'GitHub 進階安全性功能依私人和內部儲存庫中的活躍提交者計費。活躍提交者是指至少有一筆提交被推送至儲存庫的使用者，統計期間為',
+    'in the last 90 days.': '最近 90 天。',
+    'Learn more about billing for GitHub Advanced Security': '深入瞭解 GitHub 進階安全性的計費方式',
+    'In Use': '使用中',
+    'Used by unique committers in the organization': '組織中不重複提交者使用的授權',
+    Unused: '未使用',
+    'Licenses available': '可用授權',
+    Purchased: '已購買',
+    'Licenses purchased by the enterprise': '企業購買的授權',
+    Unlimited: '無限',
+    'This organization has no repositories using Secret Protection licenses.': '此組織沒有使用機密保護授權的儲存庫。',
+    'Code Security repositories': '使用程式碼安全性的儲存庫',
+    'This organization has no repositories using Code Security licenses.': '此組織沒有使用程式碼安全性授權的儲存庫。',
+    'Start AI scans': '開始 AI 掃描',
+    'Not now': '暫時不要',
+    'Inherit enterprisesetting': '繼承企業設定',
+    'Inherit enterprise setting': '繼承企業設定',
+    'Alert total percentage': '警示總數百分比',
+    'False positive rate': '誤判率',
+    'View organization members without an approved or verified domain email': '檢視未使用已核准或已驗證網域電子郵件的組織成員',
+    'Organization members without an eligible domain email': '未使用合格網域電子郵件的組織成員',
+    'Email notifications will be restricted to only verified or approved domain emails in this organization. The following members will not receive':
+      '此組織僅向已驗證或已核准網域下的電子郵件地址傳送通知。下列成員將無法收到',
+    'Enterprise domain': '企業網域',
+    'Enterprise domains': '企業網域',
+
     'Set up a security configuration': '設定安全性設定',
     'New security configuration': '新增安全性設定',
     'Define the runner label used for code scanning.': '指定程式碼掃描使用的執行器標籤。',
@@ -721,6 +780,16 @@ export default {
     ['[data-testid="bulk-attachment-card"] .Time__f-OSaf', { finished: '已完成' }]
   ],
   regexp: [
+    [/^You can define up to (\d[\d,]*) patterns\.$/, '最多可定義 $1 個模式。'],
+    [
+      /^Pick up to (\d[\d,]*) repositories with Code Security enabled to scan now\.$/,
+      '最多選取 $1 個已啟用程式碼安全性的儲存庫，立即開始掃描。'
+    ],
+    [
+      /^before you can require SAML SSO for all members of the ([\w.-]+) organization\.$/,
+      '之後，才能要求組織 $1 的所有成員使用 SAML 單一登入。'
+    ],
+
     [/^(\$\d[\d,]*(?:\.\d+)?)\/active committer\.$/, '每位活躍提交者 $1。'],
 
     [
@@ -898,6 +967,15 @@ export default {
     BYPASS_ACTOR_ACTIONS_RULE
   ],
   inline: [
+    [
+      'You must {} before you can require SAML SSO for all members of the {} organization.',
+      '你必須先{}，才能要求組織 {} 的所有成員使用 SAML 單一登入。'
+    ],
+    [
+      'Automatic IP allow list configuration for GitHub Apps is enabled for the {} enterprise and cannot be disabled for this organization.',
+      '已為企業 {} 啟用 GitHub 應用程式自動設定 IP 允許清單的功能，無法為此組織停用。'
+    ],
+
     [/^Enable GitHub\{\}features for this ?configuration\.$/, '為此設定啟用 GitHub {}功能。'],
     [/^Disable GitHub\{\}features for this ?configuration\.$/, '為此設定停用 GitHub {}功能。'],
     [/^Do not override\{\}features for this ?configuration\.$/, '不覆寫此設定的{}功能。'],

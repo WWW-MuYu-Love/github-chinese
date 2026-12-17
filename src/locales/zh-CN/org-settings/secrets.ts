@@ -52,6 +52,16 @@ export default {
     'Edit private registry': '编辑专用注册表'
   },
   scoped: {
+    'Add Actions variables': '添加操作变量',
+    'Add Agents variables': '添加智能体变量',
+    'Private and internal repositories': '专用和内部存储库',
+    'This secret may be used by any private orinternal repository in the organization.': '组织中的任何专用或内部存储库均可使用此机密。',
+    'This secret may be used by any private or internal repository in the organization.': '组织中的任何专用或内部存储库均可使用此机密。',
+    'This variable may be used by any repositoryin the organization.': '组织中的任何存储库均可使用此变量。',
+    'This variable may be used by any repository in the organization.': '组织中的任何存储库均可使用此变量。',
+    'This variable may be used by any private orinternal repository in the organization.': '组织中的任何专用或内部存储库均可使用此变量。',
+    'This variable may be used by any private or internal repository in the organization.': '组织中的任何专用或内部存储库均可使用此变量。',
+
     'Failed to add secret. Please try again.': '添加机密失败。请重试。',
     'Replaces base': '替换基础源',
     'GOPROXY server': 'GOPROXY 服务器',

@@ -363,7 +363,17 @@ export default {
     'Mixed roles': '混合角色'
   },
   scoped: {
-    'Group teams': '分組團隊',
+    'Create a role by inheriting a pre-defined role and adding permissions to it.': '繼承預先定義的角色並新增權限，建立新角色。',
+    'You do not have any custom roles.': '你還沒有自訂角色。',
+    'Roles are used to grant access and permissions for teams and members. Begin by choosing a role to inherit and adding permissions to create a role that fits your needs.':
+      '角色用於授予團隊和成員存取權限。先選擇要繼承的角色，再新增權限，建立符合需求的角色。',
+    'Learn more about custom repository roles.': '深入瞭解自訂儲存庫角色。',
+    'Add permissions to create a role that fits your needs.': '新增權限，建立符合需求的角色。',
+    'Create a role and add permissions to it.': '建立角色並為其新增權限。',
+    'Create a new custom organizationrole': '建立自訂組織角色',
+    'Create a new custom organization role': '建立自訂組織角色',
+
+    'Group teams': '團隊分組',
     'All read permissions': '所有讀取權限',
     'All write permissions': '所有寫入權限',
     'All triage permissions': '所有分類權限',
@@ -434,6 +444,15 @@ export default {
     'Are you sure you want to remove this role assignment?': '確定要移除此角色指派嗎？'
   },
   regexp: [
+    [
+      /^Organization roles are used to grant access to specific organization and repository settings\. Repository permissions are granted across every repository in the organization\. You can create up to (\d[\d,]*) custom roles in your organization\.$/,
+      '組織角色用於授予特定組織和儲存庫設定的存取權限。儲存庫權限適用於組織中的每個儲存庫。你最多可以建立 $1 個自訂角色。'
+    ],
+    [
+      /^Organization roles are used to grant access to subsets of organization settings to teams and members\. You can create up to (\d[\d,]*) custom roles to fit your needs\.$/,
+      '組織角色用於授予團隊和成員部分組織設定的存取權限。你最多可以建立 $1 個自訂角色，以符合需求。'
+    ],
+
     // 角色分配：计数、分页标题、角色说明按钮、分配 / 移除提示（用户名、团队名、组织名照录）
     [/^(\d+) roles? assigned$/, '已指派 $1 個角色'],
     [

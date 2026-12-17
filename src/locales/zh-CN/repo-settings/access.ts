@@ -2,7 +2,7 @@ import type { PageDictionary } from '../../../core/types'
 
 import { REPOSITORY_PERMISSIONS, ROLE_DETAIL_PERMISSIONS } from '../org-settings/roles'
 
-const ROLES: Readonly<Record<string, string>> = {
+export const ROLES: Readonly<Record<string, string>> = {
   read: '读取',
   Read: '读取',
   Triage: '分类',

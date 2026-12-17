@@ -42,6 +42,20 @@ export const alertFilterDescriptions: Readonly<Record<string, string>> = {
 /** 企业安全概览、扫描指标、覆盖范围和风险。 */
 export default {
   scoped: {
+    'Organization repositories are only shown for organizations where you have permissions to fully manage code security.':
+      '僅顯示你有權完整管理程式碼安全性的組織中的儲存庫。',
+    'Repositories are shown only for organizations where you are an owner or security manager.':
+      '僅顯示你擔任擁有者或安全性管理員的組織中的儲存庫。',
+    'Secret scanning alerts are shown only for organizations where you are an owner or security manager.':
+      '僅顯示你擔任擁有者或安全性管理員的組織中的機密掃描警示。',
+    'No managed organizations.': '沒有可管理的組織。',
+    'Only repositories where you have access to manage security products are shown on this page.':
+      '此頁僅顯示你有權管理安全性產品的儲存庫。',
+    'Learn more about viewing the coverage page': '深入瞭解如何檢視涵蓋範圍頁面',
+    'Only repositories in organizations you can manage are shown on this page.': '此頁僅顯示你可以管理的組織中的儲存庫。',
+    'Learn more about viewing the risk page': '深入瞭解如何檢視風險頁面',
+    'Trends of security feature enablement across your enterprise.': '企業內安全性功能的啟用趨勢。',
+
     'Net resolve rate': '淨解決率',
     'Alert activity': '警示活動',
     'CodeQL alerts on pull requests': '拉取請求中的 CodeQL 警示',

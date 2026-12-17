@@ -1720,8 +1720,8 @@ describe('应用设置页的 Web 钩子请求记录', () => {
   it.each([
     ['Recent deliveries', '最近请求', '最近请求'],
     ['Recent Deliveries', '最近请求', '最近请求'],
-    ['Redeliver', '重新请求', '重新传递'],
-    ['redelivery', '重新请求', '重新传递'],
+    ['Redeliver', '重新请求', '重新请求'],
+    ['redelivery', '重新请求', '重新请求'],
     ['Redeliver payload?', '重新请求有效负载？', '重新传递有效负载？'],
     ['Yes, redeliver this payload', '是，重新请求此有效负载', '是，重新传递此有效负载']
   ])('%s：个人与组织应用设置页为 %s，组织 Web 钩子页为 %s', (input, app, hook) => {

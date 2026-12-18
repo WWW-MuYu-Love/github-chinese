@@ -41,10 +41,14 @@ body:
     id: current
     attributes:
       label: 当前译文
+    validations:
+      required: true
   - type: input
     id: suggestion
     attributes:
       label: 建议译文
+    validations:
+      required: true
   - type: textarea
     id: screenshot
     attributes:

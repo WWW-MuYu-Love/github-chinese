@@ -24,3 +24,5 @@ body:
     id: reason
     attributes:
       label: 原因
+    validations:
+      required: true

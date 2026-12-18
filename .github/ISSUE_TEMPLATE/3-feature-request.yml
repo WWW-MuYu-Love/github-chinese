@@ -13,3 +13,5 @@ body:
     id: context
     attributes:
       label: 使用场景
+    validations:
+      required: true

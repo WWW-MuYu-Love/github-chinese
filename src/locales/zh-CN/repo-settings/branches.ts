@@ -271,6 +271,11 @@ export default {
     [/^Applies to (\d+) tags?(\.?)$/, (_, count: string, dot: string) => `适用于 ${count} 个标签${dot ? '。' : ''}`]
   ],
   inline: [
+    // 入门提示把默认分支名放在 strong 中；分支名和引用的模式值都保留原文。
+    [
+      /^To start, we recommend protecting your\{\}branch by setting the ["“]branch name pattern["”] to ["“]([^"“”]+)["”] and selecting ["“]Require a pull request before merging\.["”]$/,
+      '首先，建议保护 {} 分支，将“分支名称模式”设为“$1”，并选择“合并前必须提交拉取请求”。'
+    ],
     // 专用存储库分支保护未生效横幅：Your protected branch rules for your <strong>main</strong> branch won't be enforced …
     [
       "Your protected branch rules for your {} branch won't be enforced on this private repository until you upgrade your organization account to a GitHub Team or Enterprise account.",

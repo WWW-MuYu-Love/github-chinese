@@ -169,9 +169,15 @@ describe('detectPages', () => {
       'https://github.com/orgs/vuejs/security/campaigns/new',
       ['common', 'organization', 'security', 'org-security', 'enterprise-security-filters']
     ],
-    ['https://github.com/enterprises/acme/security', ['common', 'security', 'enterprise']],
-    ['https://github.com/enterprises/acme/security/coverage', ['common', 'security', 'enterprise', 'enterprise-security-filters']],
-    ['https://github.com/enterprises/acme/security/risk', ['common', 'security', 'enterprise', 'enterprise-security-filters']],
+    ['https://github.com/enterprises/acme/security', ['common', 'security', 'org-security', 'enterprise']],
+    [
+      'https://github.com/enterprises/acme/security/coverage',
+      ['common', 'security', 'org-security', 'enterprise', 'enterprise-security-filters']
+    ],
+    [
+      'https://github.com/enterprises/acme/security/risk',
+      ['common', 'security', 'org-security', 'enterprise', 'enterprise-security-filters']
+    ],
     ['https://github.com/enterprises/acme', ['common', 'enterprise']],
     ['https://github.com/enterprises/acme/people', ['common', 'enterprise']],
     ['https://github.com/enterprises/acme/billing/ai_usage', ['common', 'org-settings', 'enterprise', 'enterprise-ai-usage']],

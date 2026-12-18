@@ -172,6 +172,9 @@ export const LABEL_SELECTORS: readonly string[] = [
 export const IGNORE_SELECTORS: readonly string[] = [
   ...EXIT_SELECTORS,
 
+  // 组织公告：日期说明属于界面，公告正文属于用户内容。
+  '.orghead .js-notice .flex-1 > p:not(.f6)',
+
   // Markdown 渲染内容：README、议题 / 评论正文、Wiki、发行说明
   // （赞助档位上方的自定义金额提示也带这两个类，但文字由 GitHub 生成，不忽略；
   // 市场开发人员协议等 details-dialog 法律文本的正文 .Box-body.overflow-auto、

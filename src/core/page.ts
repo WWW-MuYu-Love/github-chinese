@@ -283,7 +283,14 @@ const ORG_APP_SECTIONS: ReadonlySet<string> = new Set(['apps', 'applications', '
  * 存储库策略（settings/policies/*）、规则集与规则洞察（settings/rules/*）、安全配置（settings/security_products）、代码质量（settings/code-quality）、
  * 操作策略（settings/actions/rules/*）、Copilot 编码智能体（settings/copilot/coding_agent）
  */
-const ORG_POLICY_SECTIONS: ReadonlySet<string> = new Set(['policies', 'rules', 'code-quality', 'security_products'])
+const ORG_POLICY_SECTIONS: ReadonlySet<string> = new Set([
+  'policies',
+  'pull-requests',
+  'custom-properties',
+  'rules',
+  'code-quality',
+  'security_products'
+])
 
 /** settings/ 之后的路径是否带目标存储库筛选框 */
 function hasRepositoryFilter(parts: readonly string[], at: number): boolean {
@@ -432,8 +439,10 @@ export function detectPages(url: UrlLike): PageKey[] {
   }
   if (first === 'enterprises') {
     const sections = own(ENTERPRISE_SECTION, third) ?? []
+    // 图表词典也含漏斗查询规则；警报建议菜单由专用词典处理。
+    const reports: PageKey[] = third === 'security' && parts[3] !== 'alerts' ? ['org-security'] : []
     const settings = third === 'settings' ? (own(ENTERPRISE_SETTINGS_SECTION, parts[3] ?? '') ?? []) : []
-    const pages: PageKey[] = ['common', ...sections, ...settings, 'enterprise']
+    const pages: PageKey[] = ['common', ...sections, ...reports, ...settings, 'enterprise']
     if (third === 'settings' && parts[3] === 'policies' && parts[4] === 'actions') pages.push('enterprise-actions-policy')
     if (third === 'billing' && parts[3] === 'ai_usage') pages.push('enterprise-ai-usage')
     if (

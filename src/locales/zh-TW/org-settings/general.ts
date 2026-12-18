@@ -12,6 +12,14 @@ const ORG = '([\\w.-]+)'
  */
 export default {
   static: {
+    'The announcement message is empty.': '公告內容為空。',
+
+    'Member appearance': '成員顯示方式',
+    'Profile name visibility': '個人檔案名稱顯示設定',
+    "If enabled, members' profile names will be visible with their handles in places like repositories, issues, pull requests, and discussions.":
+      '啟用後，儲存庫、議題、拉取請求及討論等處會同時顯示成員的個人檔案名稱和使用者名稱。',
+    'Learn more about showing member profile names.': '進一步瞭解如何顯示成員的個人檔案名稱。',
+
     // 产品指南和推荐
     'Allow GitHub to use product usage data to provide members of your organization with personalized product guidance and recommendations.':
       '允許 GitHub 使用產品使用資料，為組織成員提供個人化的產品指引和建議。',

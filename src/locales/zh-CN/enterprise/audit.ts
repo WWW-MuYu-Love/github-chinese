@@ -71,6 +71,12 @@ export default {
     [
       '.audit-log-details-cont > .actor-and-action + div',
       {
+        'Created an SSH certificate authority for the': '已创建 SSH 证书颁发机构 组织为',
+        'with fingerprint': '指纹为',
+        'Disabled the SSH certificate requirement for Git authentication for': '已禁用 Git 身份验证的 SSH 证书要求 组织为',
+        'Enabled the SSH certificate requirement for Git authentication for': '已启用 Git 身份验证的 SSH 证书要求 组织为',
+        'Copilot cloud agent has been enabled for': '已启用 Copilot 云端智能体 适用对象为',
+        'Copilot cloud agent has been disabled for': '已禁用 Copilot 云端智能体 适用对象为',
         'Enabled the push protection for the repo-level custom pattern': '已启用存储库级自定义模式的推送保护',
         'Disabled the push protection for the repo-level custom pattern': '已禁用存储库级自定义模式的推送保护',
         'Published the repo-level custom pattern': '已发布存储库级自定义模式',
@@ -178,6 +184,7 @@ export default {
     [
       '.entry-details-table th',
       {
+        openssh_public_key: 'OpenSSH 公钥',
         domain: '域名',
         state: '状态',
         custom_pattern: '自定义模式',
@@ -398,6 +405,8 @@ export default {
     ['Created the {} enterprise', '创建了企业 {}']
   ],
   regexp: [
+    [/^by ([\w-]+)\.$/, '操作人 $1。'],
+
     [
       /^Enable API request events to be streamed via audit log streaming\. These events have a retention period of (\d[\d,]*) hours?\.$/,
       '允许通过审核日志流式传输 API 请求事件。这些事件保留 $1 小时。'

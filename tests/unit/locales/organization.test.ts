@@ -1,3 +1,4 @@
+import { SETTINGS_SCOPE_CASES } from './settings-scope-followup-20261217-cases'
 import { afterEach, describe, expect, it } from 'vitest'
 import { IGNORE_SELECTORS } from '../../../src/core/ignore'
 import { patternKey } from '../../../src/core/inline-key'
@@ -620,6 +621,8 @@ describe('organization 正则词条', () => {
     const rules = organization.regexp ?? []
     const inputs = [
       ...HITS.map(([input]) => input),
+      ...SETTINGS_SCOPE_CASES.map(([, source]) => source),
+      'octo-org Team',
       'Delete filter 12: False positives, EqualTo, 48',
       'Role: Read',
       '. Added to octocat by an enterprise administrator.',

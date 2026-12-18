@@ -1,3 +1,4 @@
+import { formatDate } from '../helpers'
 import type { PageDictionary, RegExpRule } from '../../../core/types'
 
 const ORG = '([\\w.-]+)'
@@ -369,6 +370,37 @@ export default {
     'Cloud Security Alliance CAIQ self-assessment (CSA CAIQ - Level 1)': '云安全联盟 CAIQ 自评估 (CSA CAIQ - Level 1)'
   },
   scoped: {
+    'I understand, please delete this CA': '我已了解，删除此 CA',
+
+    'SSH certificate authority created': 'SSH 证书颁发机构已创建',
+    'This is a list of SSH certificate authorities associated with this organization.': '以下是与此组织关联的 SSH 证书颁发机构。',
+    'SHA256 Fingerprint': 'SHA256 指纹',
+    "Require members and collaborators to use SSH certificates when accessing this organizations's repositories via Git. This will disable Git access using personal access tokens. Access by authorized third-party integrations will not be affected.":
+      '要求成员和协作者通过 Git 访问此组织的存储库时使用 SSH 证书。这将禁止使用个人访问令牌通过 Git 访问。已授权第三方集成的访问不受影响。',
+    'SSH certificate authority settings have been updated': 'SSH 证书颁发机构设置已更新',
+    'Are you sure you want to delete this CA?': '确定要删除此 CA 吗？',
+    'be undone. This will permanently delete the CA and if you’d like to use it in the future, you will need to upload it again.':
+      '撤销。这将永久删除此 CA，将来若要使用，需要重新上传。',
+    "Disable the 'Require SSH Certificate' feature before deleting the last CA": '删除最后一个 CA 前，请先禁用“要求 SSH 证书”功能',
+    'SSH certificate authority destroyed': 'SSH 证书颁发机构已删除',
+    'Openssh public key is already in use': 'OpenSSH 公钥已在使用',
+    'Standard bill rate may not apply if a coupon or discount is available.': '如有优惠券或折扣，可能不适用标准费率。',
+    'Code scanning default setup': '代码扫描默认设置',
+    Eligible: '符合条件',
+    license: '个许可证',
+    'GHAS repository actions': 'GitHub 高级安全存储库操作',
+    "To update dependencies, Dependabot accesses all public and selected private repositories. The contents of these repositories become visible to all users in your organization through Dependabot updates. Consider using private registries if you don't want to share these repositories with everyone in your organization.":
+      '为更新依赖项，Dependabot 会访问所有公共存储库及选定的专用存储库。通过 Dependabot 更新，组织中的所有用户都可以看到这些存储库的内容。如果不想与组织中的所有人共享这些存储库，请考虑使用专用注册表。',
+    'By default, personal access tokens (classic) can access content owned by your enterprise via the GitHub API or Git over HTTPS. This includes both public and private resources such as repositories.':
+      '默认情况下，个人访问令牌（经典）可通过 GitHub API 或基于 HTTPS 的 Git 访问企业拥有的内容，包括存储库等公共和专用资源。',
+    "If you centrally manage your users' identities and applications with an identity provider (IdP), you can":
+      '如果通过身份提供商 (IdP) 集中管理用户身份和应用程序，你可以',
+    'configure SAML single sign-on': '配置 SAML 单一登录',
+    "to protect your organization's resources on GitHub.": '来保护组织在 GitHub 上的资源。',
+    'When you select “Enable SAML authentication,” you’ll be asked for some': '选择“启用 SAML 身份验证”时，你需要提供一些',
+    'details about your identity provider (IdP)': '身份提供商 (IdP) 的详细信息',
+    'Read a step-by-step guide': '阅读分步指南',
+
     'You must': '你必须',
     'single sign-on': '进行单一登录验证',
 
@@ -756,6 +788,8 @@ export default {
     'Approve domain': '批准域'
   },
   contextual: [
+    ['details-dialog:has(form[action*="/settings/ssh_certificate_authorities/"]) .Box-body', { 'This action': '此操作', CANNOT: '无法' }],
+
     ['a[href*="/people?query=two-factor"]', { members: '成员' }],
     ['a[aria-label*="of repositories protected"] + span[data-size="small"]', { 'of repositories protected': '的存储库受到保护' }],
     [
@@ -769,6 +803,19 @@ export default {
     ['[data-testid="bulk-attachment-card"] .Time__f-OSaf', { finished: '已完成' }]
   ],
   regexp: [
+    [
+      /^You are currently on a GitHub Advanced Security trial until (\d{4}-\d{2}-\d{2})\. No charges will be incurred during that trial\.$/,
+      (_, date: string) =>
+        '你目前的 GitHub 高级安全试用期截至 ' +
+        formatDate(...(date.split('-').map(Number) as [number, number, number])) +
+        '。试用期间不会产生费用。'
+    ],
+
+    [/^manage ([\w.-]+) configurations in enterprise settings$/, '在企业设置中管理 $1 的配置'],
+    [/^in the last (\d[\d,]*) days$/, '最近 $1 天'],
+    [/^(\d[\d,]*) active committers?$/, '$1 个活跃提交者'],
+    [/^(\d[\d,]*) unique committers?$/, '$1 个唯一提交者'],
+
     [/^You can define up to (\d[\d,]*) patterns\.$/, '最多可定义 $1 个模式。'],
     [
       /^Pick up to (\d[\d,]*) repositories with Code Security enabled to scan now\.$/,
@@ -947,6 +994,11 @@ export default {
     BYPASS_ACTOR_ACTIONS_RULE
   ],
   inline: [
+    [
+      'This action {} be undone. This will permanently delete the CA and if you’d like to use it in the future, you will need to upload it again.',
+      '此操作{}撤销。这将永久删除此 CA，将来若要使用，需要重新上传。'
+    ],
+
     [
       'You must {} before you can require SAML SSO for all members of the {} organization.',
       '你必须先{}，才能要求组织 {} 的所有成员使用 SAML 单一登录。'

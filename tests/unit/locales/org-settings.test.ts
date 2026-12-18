@@ -1,3 +1,5 @@
+import pullPolicies from '../../../src/locales/zh-CN/repo-settings/pull-policies'
+import { SETTINGS_SCOPE_CASES } from './settings-scope-followup-20261217-cases'
 import { ORGANIZATION_SETTINGS_EXAMPLES } from './organization-settings-coverage-20261217-cases'
 import shared0 from '../../../src/locales/zh-CN/enterprise/audit'
 import shared1 from '../../../src/locales/zh-CN/enterprise/authentication'
@@ -2117,9 +2119,14 @@ describe('org-settings 正则词条', () => {
 
   it('每条正则都有首个命中它的正例', () => {
     // 共用词典的正则由企业词典测试覆盖，本组检查组织自身新增的规则。
-    const shared = new Set([shared0, shared1, shared2, shared3, shared4].flatMap(part => part.regexp ?? []))
+    const shared = new Set([shared0, shared1, shared2, shared3, shared4, pullPolicies].flatMap(part => part.regexp ?? []))
     const rules = (orgSettings.regexp ?? []).filter(rule => !shared.has(rule))
-    const inputs = [...HITS.map(([input]) => input), ...MERGED_INPUTS, ...ORGANIZATION_SETTINGS_EXAMPLES.map(([source]) => source)]
+    const inputs = [
+      ...HITS.map(([input]) => input),
+      ...MERGED_INPUTS,
+      ...ORGANIZATION_SETTINGS_EXAMPLES.map(([source]) => source),
+      ...SETTINGS_SCOPE_CASES.map(([, source]) => source)
+    ]
     const covered = new Set(inputs.map(input => rules.findIndex(([pattern]) => pattern.test(input))))
     const uncovered = rules.filter((_, index) => !covered.has(index)).map(([pattern]) => String(pattern))
     expect(uncovered).toEqual([])
@@ -2820,7 +2827,7 @@ describe('org-policies 存储库策略页', () => {
       ['Attached', '已附加', '已附加'],
       ['Removed by enterprise', '已由企业移除', '已由企業移除'],
       ['Enterprise enforced', '由企业强制实施', '由企業強制執行'],
-      ['Actions policy limiting', 'Actions 策略限制', 'Actions 原則限制'],
+      ['Actions policy limiting', '操作策略限制', '動作原則限制'],
       ['Advanced Security disabled', '高级安全已禁用', '已停用進階安全性'],
       ['Billing enablement lock', '账单启用锁定', '帳單啟用鎖定'],
       ['Code Security disabled', '代码安全已禁用', '已停用程式碼安全性'],

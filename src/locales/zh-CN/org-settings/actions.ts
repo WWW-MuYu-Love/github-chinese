@@ -224,6 +224,9 @@ export default {
     'dependencies and build outputs to improve workflow execution time.': '依赖项和构建输出，以缩短工作流执行时间。'
   },
   scoped: {
+    'Restore the policy to this version': '将策略恢复到此版本',
+    'New Runner Group': '新建运行器组',
+
     'Standard hosted runners can only be toggled at the parent enterprise': '只能在所属企业中启用或禁用标准托管运行器',
     'Your enterprise has set a maximum limit of': '企业设置的上限为',
     'Not available on Trial plans': '试用计划不支持',
@@ -341,7 +344,15 @@ export default {
     "` to your workflow's YAML to send jobs to this runner.": '` 添加到工作流 YAML 即可将作业发送到此运行器。',
     '` to your workflow’s YAML to send jobs to this runner.': '` 添加到工作流 YAML 即可将作业发送到此运行器。'
   },
-  contextual: [runnerSteps, ['[data-component="Flash"] > code', { pull_request_target: '拉取请求目标' }]],
+  contextual: [
+    ['selected-item-count [data-target="selected-item-count.description"]', { selected: '个所选' }],
+    [
+      'selected-item-count [data-target="selected-item-count.singularItemDescription"], selected-item-count [data-target="selected-item-count.pluralItemsDescription"]',
+      { workflow: '工作流', workflows: '工作流' }
+    ],
+    runnerSteps,
+    ['[data-component="Flash"] > code', { pull_request_target: '拉取请求目标' }]
+  ],
   regexp: [
     [/^Selected repositories \((\d[\d,]*)\), excluding public repositories$/, '选定的存储库（$1 个），不含公共存储库'],
     [
@@ -398,6 +409,9 @@ export default {
   ],
   // 策略说明：Applies to <strong>public</strong> repositories only，only 在片段里译不出来，整句收录
   inline: [
+    ['{#} selected workflows', '{#} 个所选工作流'],
+    ['{#} selected workflow', '{#} 个所选工作流'],
+
     [
       'GitHub restricts {} on public repositories by default. To allow the event trigger, configure an Actions policy.',
       'GitHub 默认限制在公共存储库中触发 {}。要允许此事件触发，请配置操作策略。'

@@ -27,6 +27,9 @@ const EVENTS: Readonly<Record<string, string>> = {
  */
 export default {
   scoped: {
+    "We couldn't deliver this payload:": '無法傳送此承載：',
+    'failed to connect to host': '無法連線至主機',
+
     'Closure requests for license compliance alerts': '授權合規警示關閉要求',
     'Code scanning analyses': '程式碼掃描分析',
     'Code scanning analysis processing completed. This event is triggered when an uploaded SARIF analysis has finished processing.':

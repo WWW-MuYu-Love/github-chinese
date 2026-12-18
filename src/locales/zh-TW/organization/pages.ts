@@ -621,7 +621,7 @@ export default {
   ignore: [
     // 组织名、描述（所在地由全局忽略规则处理）
     '.orghead h1',
-    '.orghead .flex-1 > .color-fg-muted',
+    '.orghead .flex-1:not(:has(> b)) > .color-fg-muted',
     // 关注者列表中的简介、公司、所在地（赞助标签页的赞助时间是 span，照常翻译）
     '.d-table.table-fixed .d-table-cell .color-fg-muted.text-small:not(span)',
     // 页头面包屑首项的组织名；只取链接；href 限相对路径

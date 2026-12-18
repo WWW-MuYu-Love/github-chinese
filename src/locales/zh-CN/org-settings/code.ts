@@ -380,6 +380,10 @@ export default {
     'Failover network': '故障转移网络'
   },
   scoped: {
+    'Inherit the value defined by the organization': '继承组织定义的值',
+
+    'Properties updated successfully.': '属性已成功更新。',
+
     'Codespaces Policy': '代码空间策略',
     Cancelled: '已取消',
 

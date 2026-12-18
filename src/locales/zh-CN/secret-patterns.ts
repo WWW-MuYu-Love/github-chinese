@@ -4,6 +4,29 @@ import type { PageDictionary } from '../../core/types'
 export default {
   ignore: ['#generate-expressions-sidebar .js-generated-expression'],
   scoped: {
+    'Edit pattern': '编辑模式',
+    'Showing all time activity.': '显示所有时间的活动。',
+    'View open alerts': '查看未解决的警报',
+    'View closed alerts': '查看已关闭的警报',
+    'Closed as false positive': '已作为误报关闭',
+    'View false positive alerts': '查看误报警报',
+    'Push protection insights': '推送保护分析',
+    'Published. Any alerts no longer matching the updated pattern will be closed.': '已发布。不再匹配更新后模式的警报将被关闭。',
+    'Are you sure you want to delete this pattern?': '确定要删除此模式吗？',
+    'Delete all alerts associated with the pattern': '删除与此模式关联的所有警报',
+    'Alerts will not be accessible, not appear in overview counts and will not be recoverable.':
+      '警报将无法访问，不再计入概览数量，且无法恢复。',
+    'Close alerts associated with the pattern as resolved': '将与此模式关联的警报关闭为已解决',
+    'Alerts will be accessible and appear in overview counts. You will no longer have the option to delete those alerts.':
+      '警报仍可访问并计入概览数量。你将无法再删除这些警报。',
+    'Yes, delete this pattern': '是，删除此模式',
+
+    'Push protection is disabled.': '推送保护已禁用。',
+    'custom pattern from all repositories with GitHub Advanced Security enabled. If this pattern created alerts, choose whether to delete or close them.':
+      '自定义模式，它将从所有已启用 GitHub 高级安全的存储库中移除。如果此模式创建过警报，请选择删除还是关闭这些警报。',
+    'Dry run successfully cancelled.': '已成功取消试运行。',
+    'Dry run cancelled': '试运行已取消',
+
     'This regular expression matches URLs that start with either "http://" or "https://". It looks for any characters that are not whitespace (using [^\\s]*) after the protocol but requires that the string "CompanyXYZ" appears somewhere in the URL before any additional non-whitespace characters follow. It effectively captures the desired pattern for valid URLs containing the specified word.':
       '此正则表达式匹配以“http://”或“https://”开头的网址。协议之后通过 [^\\s]* 匹配非空白字符，并要求网址中包含“CompanyXYZ”，其后还可以有其他非空白字符，从而匹配包含该词的有效网址。',
     'Delete pattern': '删除模式',
@@ -90,6 +113,8 @@ export default {
     'to learn more about its performance.': '以了解其表现。'
   },
   regexp: [
+    [/^(\d[\d,]*) patterns?$/, '$1 个模式'],
+
     [/^-\s*(\d[\d,]*) match(?:es)?$/, '－ $1 个匹配项'],
     [/^(.{1,100}) custom pattern$/, '$1 自定义模式']
   ]

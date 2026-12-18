@@ -157,6 +157,15 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       [
+        "Congratulations, you've created the first discussion in octo-org Organization Discussions!",
+        '恭喜，你已在 octo-org 的组织讨论中创建了第一个讨论！'
+      ]
+    ],
+    misses: ["Congratulations, you've created the first discussion in octo-org Organization Discussions"]
+  },
+  {
+    hits: [
+      [
         "Congratulations, you've created the first discussion in octo-org/hello-world!",
         '恭喜，你已在 octo-org/hello-world 中创建了第一个讨论！'
       ],
@@ -241,6 +250,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     ],
     misses: ['Create new label', 'Create new label “000"']
   },
+  { hits: [['octo-org Admin', 'octo-org 管理员']], misses: ['Sample Organization Admin'] },
   // compose：选择类别页的按钮名称
   {
     hits: [

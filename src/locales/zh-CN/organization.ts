@@ -1,6 +1,7 @@
 import type { PageDictionary } from '../../core/types'
 import { mergeDictionaries } from './helpers'
 import pages from './organization/pages'
+import onboarding from './organization/onboarding'
 import reposFilter from './organization/repos-filter'
 import reposList from './organization/repos-list'
 import teamAccess from './organization/team-access'
@@ -13,4 +14,4 @@ import teamAccess from './organization/team-access'
  * /<name> 同时套用 profile 与 organization 词典，个人主页的项目、关注者标签页也由这里补充。
  * 正则按合并顺序匹配：筛选框的宽泛规则（<值>, <键> 等）排在最后。
  */
-export default mergeDictionaries(pages, reposList, reposFilter, teamAccess) satisfies PageDictionary
+export default mergeDictionaries(pages, onboarding, reposList, reposFilter, teamAccess) satisfies PageDictionary

@@ -6,6 +6,14 @@ import customPatterns from '../secret-patterns'
 export default mergeDictionaries(customPatterns, {
   contextual: [
     [
+      '[role="menuitem"][data-telemetry-action="shared.filter.add_filter"] [data-component="ActionList.Item.Label"]',
+      { 'GitHub default': 'GitHub 默认' }
+    ],
+    [
+      '[role="menuitemradio"][data-telemetry-action="security.push_protection.inherit"] [data-component="Label"]',
+      { 'GitHub default': 'GitHub 默认' }
+    ],
+    [
       '[role="menuitemradio"][data-telemetry-action="shared.filter.select_qualifier"] [data-component="ActionList.Item.Label"]',
       { 'GitHub default': 'GitHub 默认' }
     ],
@@ -20,6 +28,7 @@ export default mergeDictionaries(customPatterns, {
   ],
   attributeRules: [['#pattern-configs-filter-results [role="option"]', 'aria-label', /^GitHub default, Filter$/, 'GitHub 默认，筛选器']],
   scoped: {
+    'Pattern configurations filter': '模式配置筛选器',
     'Exclude name': '排除名称',
     'Exclude github-default': '排除 GitHub 默认',
     'Exclude organization-setting': '排除组织设置',

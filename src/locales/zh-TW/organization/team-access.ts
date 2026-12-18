@@ -14,6 +14,8 @@ export default {
   },
   contextual: [['select-panel[id^="permission-select-team-"] [data-menu-button-text]', ROLES]],
   regexp: [
+    [/^([\w.-]+) Team$/, '$1 團隊'],
+
     [/^\. Added to ([\w.-]+) by an enterprise administrator\.$/, '。由企業管理員新增至 $1。'],
     [/^Role: (Read|Triage|Moderate|Write|Maintain|Admin)$/, (_, role: string) => '角色：' + ROLES[role]],
     [

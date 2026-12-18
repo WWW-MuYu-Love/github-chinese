@@ -48,6 +48,10 @@ const regexp: readonly RegExpRule[] = [
       `本讨论由议题 #${number}${date ? ` 于 ${translateTime(date)}` : ''} 转换而来${period ? '。' : ''}`
   ],
   [/^This user is sponsoring ([^\s()]+)\.$/, '此用户正在赞助 $1。'],
+  [
+    /^Congratulations, you['’]ve created the first discussion in ([\w.-]+) Organization Discussions!$/,
+    '恭喜，你已在 $1 的组织讨论中创建了第一个讨论！'
+  ],
   [/^Congratulations, you['’]ve created the first discussion in (.+)!$/, '恭喜，你已在 $1 中创建了第一个讨论！'],
   // 登录后评论的按钮名称：Upvote: (86): octocat, 09:00AM on May 12, 2022 / Write a reply: octocat, 01:16PM today
   [

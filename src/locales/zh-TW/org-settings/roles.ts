@@ -363,6 +363,8 @@ export default {
     'Mixed roles': '混合角色'
   },
   scoped: {
+    'Organization Role Assignments': '組織角色指派',
+
     'Create a role by inheriting a pre-defined role and adding permissions to it.': '繼承預先定義的角色並新增權限，建立新角色。',
     'You do not have any custom roles.': '你還沒有自訂角色。',
     'Roles are used to grant access and permissions for teams and members. Begin by choosing a role to inherit and adding permissions to create a role that fits your needs.':

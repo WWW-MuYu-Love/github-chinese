@@ -2,6 +2,8 @@ import type { PageDictionary, RegExpRule } from '../../../core/types'
 import { withCategory } from './categories'
 
 const regexp: readonly RegExpRule[] = [
+  [/^([\w.-]+) Admin$/, '$1 管理员'],
+
   // 选择类别页的按钮名称：Get started with Q&A category
   [/^Get started with (.+) category$/, (_, name) => withCategory('开始使用', name, '类别')],
   // 投票选项输入框：Option 3
@@ -49,6 +51,13 @@ export default {
     'Category selection': '选择类别'
   },
   scoped: {
+    "Sorry, we didn't recognize that category! Please choose one of the following valid categories.":
+      '未识别此类别！请从下方有效类别中选择。',
+    "You're starting a discussion as": '你正以此身份开始讨论',
+    'Start discussion as': '以此身份开始讨论',
+    "You're commenting as": '你正以此身份发表评论',
+    'Comment as': '以此身份评论',
+
     "Check out the repository's": '请查看此存储库的',
     'Check out the repository’s': '请查看此存储库的',
     'Get started': '开始使用',

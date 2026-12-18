@@ -380,6 +380,10 @@ export default {
     'Failover network': '容錯移轉網路'
   },
   scoped: {
+    'Inherit the value defined by the organization': '繼承組織定義的值',
+
+    'Properties updated successfully.': '屬性已成功更新。',
+
     'Codespaces Policy': 'Codespaces 原則',
     Cancelled: '已取消',
 

@@ -18,6 +18,7 @@ import security from './org-settings/security'
 import teams from './org-settings/teams'
 import thirdParty from './org-settings/third-party'
 import webhooks from './org-settings/webhooks'
+import pullPolicies from './repo-settings/pull-policies'
 import rulesetImport from './repo-settings/ruleset-import'
 import rulesetInsights from './repo-settings/ruleset-insights'
 import rulesetRules from './repo-settings/ruleset-rules'
@@ -57,6 +58,7 @@ export default mergeDictionaries(
   rulesetRules,
   rulesetInsights,
   rulesetImport,
+  pullPolicies,
   // 企业与组织设置复用这些原生表单；已有组织词条优先，避免只覆盖企业路径。
   sharedRoles,
   sharedAuthentication,

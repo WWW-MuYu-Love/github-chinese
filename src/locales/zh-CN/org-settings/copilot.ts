@@ -239,6 +239,8 @@ export default {
     'Enable GitHub Copilot': '启用 GitHub Copilot'
   },
   scoped: {
+    'No rulesets': '暂无规则集',
+
     'No repositories are selected for Copilot cloud agent. Enrollment policies are read-only.':
       '尚未为 Copilot 云端智能体选择存储库。注册策略为只读。',
     'Pull request policies': '拉取请求策略',

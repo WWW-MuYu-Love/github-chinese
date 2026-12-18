@@ -20,6 +20,15 @@ export default {
     ]
   ],
   scoped: {
+    'Enrollment policies apply only to repositories selected for Copilot cloud agent. Your account does not have an eligible Copilot license. You can still manage enrollment policies for eligible pull request authors.':
+      '自动加入策略仅适用于为 Copilot 云端智能体选择的存储库。你的帐户没有符合条件的 Copilot 许可证。仍可为符合条件的拉取请求作者管理自动加入策略。',
+    'Enrollment policies apply only to repositories selected for Copilot cloud agent.':
+      '自动加入策略仅适用于为 Copilot 云端智能体选择的存储库。',
+    'Repositories that match the matching pattern will be targeted by this policy.': '此策略将应用于符合匹配模式的存储库。',
+    'Enable Organization Policy': '启用组织策略',
+    'Apply this policy to matching pull requests in the selected repositories.': '将此策略应用于所选存储库中匹配的拉取请求。',
+    'You have unsaved changes. Are you sure you want to leave this page?': '你有未保存的更改。确定要离开此页面吗？',
+
     'New pull request policy': '新建拉取请求策略',
     '/ New pull request policy': '/ 新建拉取请求策略',
     'Policy status': '策略状态',

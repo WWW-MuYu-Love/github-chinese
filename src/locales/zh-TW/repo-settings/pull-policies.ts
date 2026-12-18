@@ -20,6 +20,15 @@ export default {
     ]
   ],
   scoped: {
+    'Enrollment policies apply only to repositories selected for Copilot cloud agent. Your account does not have an eligible Copilot license. You can still manage enrollment policies for eligible pull request authors.':
+      '自動加入原則僅適用於為 Copilot 雲端代理程式選取的儲存庫。你的帳號沒有符合資格的 Copilot 授權。仍可為符合資格的拉取請求作者管理自動加入原則。',
+    'Enrollment policies apply only to repositories selected for Copilot cloud agent.':
+      '自動加入原則僅適用於為 Copilot 雲端代理程式選取的儲存庫。',
+    'Repositories that match the matching pattern will be targeted by this policy.': '此原則將套用至符合比對模式的儲存庫。',
+    'Enable Organization Policy': '啟用組織原則',
+    'Apply this policy to matching pull requests in the selected repositories.': '將此原則套用至所選儲存庫中相符的拉取請求。',
+    'You have unsaved changes. Are you sure you want to leave this page?': '你有尚未儲存的變更。確定要離開此頁面嗎？',
+
     'New pull request policy': '新增拉取請求原則',
     '/ New pull request policy': '/ 新增拉取請求原則',
     'Policy status': '原則狀態',

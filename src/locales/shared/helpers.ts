@@ -80,10 +80,14 @@ function describeAction(at: string, source: string, action: string, translate: (
 /** 时间前置的动作。带主语或副词时，二元组分别写在“于”之前和日期之后。 */
 type TimeAction = string | readonly [before: string, after: string]
 
+/**
+ * 时间句型里可能出现的动作短语（与 common-ui/time.ts 的 actions 键一致）。
+ * 作为模块级静态常量，正则可由它构造而不引入外部输入，避免动态 RegExp 的 ReDoS 风险。
+ */
+const TIME_VERBS = 'Closed|Merged|Reopened|opened this|closed this|reopened this|locked this conversation|unlocked this conversation|mentioned this|Updated|updated|Last updated|· Updated|• Updated|• updated|• subscribed|· First unlocked|· Unlocked|Requested|Auto-deletes|Auto-delete|Created|created|opened|Opened|authored|committed|pushed|commented|replied|edited|Edited|Last edited|released this|tagged this|drafted this|Published|Released|Installed|Added|Added on|Invited|Submitted|Deleted|cached|Last used|deployed|Started|succeeded|failed|cancelled|skipped|completed|timed out|approved|rejected|passed|closed|merged|was closed|This pull request was merged|edited this page|Dependency files checked|Last active|Resets|Ends|Fixed|Last scan|Next scan|Last accessed|Last accessed on|Last accessed -|Registered -|Last used for authentication -|last edited|published|posted|started|modified|Modified|revised|renamed|revised this gist|created this gist|renamed this gist|and pushed|authored and committed|deleted this content|changes requested|previously suggested changes|This package version was published|was merged|was opened|reopened|fixed|dismissed|auto-dismissed|reviewed|Reviewed|previously approved|previously commented|previously reviewed|previously recommended approval|recommended approval|commented on|asked|announced|Joined|Joined on|archived|restored|Completed on|Due by|Due on|Starts on|First detected|was published|You agreed to these terms|Restriction ends|Free responses reset|Your installation was suspended by you on|Your request for Copilot Business was declined by an admin on|This was referenced|added at|Created on|Updated on|Last updated on|Last modified|Last pushed|Expires|Expired|Expires on|Expires at|Published on|released|joined|was reopened'
+
+
 export function timeActionRules(actions: Readonly<Record<string, TimeAction>>, at: string, translate: (time: string) => string) {
-  const verbs = Object.keys(actions)
-    .map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    .join('|')
   const author = '(?:[\\w.-]+(?:\\[bot\\])?|#\\d+) '
   // 先尝试完整动作，再尝试作者，避免将 Last edited、was closed 里的第一个词识别为用户名。
   const sentence = (actor: string, verb: string, time: string, dot: string): string => {
@@ -95,11 +99,11 @@ export function timeActionRules(actions: Readonly<Record<string, TimeAction>>, a
   }
   return {
     inline: [
-      new RegExp(`^((?:by)?(?:\\{\\}){1,4}|${author})??(${verbs})\\{\\}(\\.?)$`),
+      new RegExp(`^((?:by)?(?:\\{\\}){1,4}|${author})??(${TIME_VERBS})\\{\\}(\\.?)$`),
       (_, actor: string, action: string, dot: string) => sentence(actor, action, '{}', dot)
     ] as RegExpRule,
     text: [
-      new RegExp(`^(${author})??(${verbs}) (${ACTION_TIME_SOURCE})(\\.?)$`),
+      new RegExp(`^(${author})??(${TIME_VERBS}) (${ACTION_TIME_SOURCE})(\\.?)$`),
       (_, actor: string, action: string, time: string, dot: string) => sentence(actor, action, time, dot)
     ] as RegExpRule
   }

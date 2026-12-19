@@ -44,8 +44,10 @@ export const alertFilterDescriptions: Readonly<Record<string, string>> = {
 export default {
   scoped: {
     Total: '总计',
+    'Number of alerts': '警报数量',
     'Number of open alerts': '未解决的警报数',
     day: '天',
+    days: '天',
     'Net alert activity': '警报净变化',
     'Data unavailable': '数据不可用',
     'No data exists for this metric with the given filters.': '当前筛选条件下没有此指标的数据。',

@@ -1,6 +1,6 @@
 import { lookupTable } from '../../../core/table'
 import type { PageDictionary } from '../../../core/types'
-import regions, { AMBIGUOUS_COUNTRIES, AMBIGUOUS_US_STATES } from '../common/regions'
+import regions, { AMBIGUOUS_COUNTRIES, AMBIGUOUS_US_STATES, CITY_NAMES } from '../common/regions'
 import { joinCjk } from '../helpers'
 
 const regionText = lookupTable(regions.static)
@@ -65,13 +65,14 @@ function eventLocation(_: string, city: string, region: string, country: string)
   return parts
     .map(part => {
       if (part === country) return countryName
+      const city = ownName(CITY_NAMES, part)
       const local =
-        country === 'China'
+        country === 'China' && part === region
           ? ownName(CHINA_PROVINCES, part)
           : country === 'United States' && part === region
             ? ownName(AMBIGUOUS_US_STATES, part)
             : undefined
-      return local ?? regionText(part) ?? part
+      return local ?? (part === region ? regionText(part) : undefined) ?? city ?? regionText(part) ?? part
     })
     .join(' ')
 }
@@ -116,13 +117,14 @@ const FILTER_TARGET: Readonly<Record<string, string>> = {
   actor: '執行者',
   country: '國家/地區',
   'created date': '建立日期',
+  date: '日期',
   operation: '操作類型',
   organization: '組織',
   repository: '儲存庫',
   user: '使用者'
 }
 
-const FILTER_TARGET_SOURCE = '(action|actor|country|created date|operation|organization|repository|user)'
+const FILTER_TARGET_SOURCE = '(action|actor|country|created date|date|operation|organization|repository|user)'
 
 /** 令牌事件中的应用类型 */
 const APP_KIND: Readonly<Record<string, string>> = { 'GitHub App': 'GitHub 應用程式', 'OAuth app': 'OAuth 應用程式' }
@@ -331,7 +333,68 @@ export default {
   },
   contextual: [
     ['.js-delivery-time-summary-text', REMINDER_TIME_LABELS],
-    ['label.SelectMenu-item:has(input.js-delivery-time-input)', REMINDER_TIME_LABELS]
+    ['label.SelectMenu-item:has(input.js-delivery-time-input)', REMINDER_TIME_LABELS],
+    [
+      '.audit-log-details-cont > .actor-and-action + div',
+      {
+        'Updated repositories that Dependabot can access': '已更新 Dependabot 可以存取的儲存庫',
+        'Removed deployment branch pattern with value': '已刪除部署分支模式 值為',
+        'Added deployment tag pattern with value': '已新增部署標籤模式 值為',
+        'Removed deployment tag pattern with value': '已刪除部署標籤模式 值為',
+        'Removed deployment branch protection rule for': '已刪除以下環境的部署分支保護規則',
+        'Updated deployment branch protection rule for': '已更新以下環境的部署分支保護規則',
+        'to only allow protected branches to deploy.': '以僅允許受保護分支部署。',
+        'CSV export generated for Security Overview Dashboard page.': '已產生安全管理儀表板頁面的 CSV 匯出。',
+        'Removed a parent issue from an issue': '已從議題中移除父議題',
+        'Added a parent issue to an issue': '已向議題新增父議題',
+        'Removed a sub-issue from an issue': '已從議題中移除子議題',
+        'Added a sub-issue to an issue': '已向議題新增子議題',
+        'Removed a sub-issue from': '已從以下議題移除子議題',
+        'Added a sub-issue to': '已向以下議題新增子議題',
+        'Changed GitHub Pages visibility to private': '已將 GitHub Pages 可見性變更為私人',
+        'Updated secret': '已更新機密',
+        'Created a variable': '已建立變數',
+        'Verify public key failed for': '公開金鑰驗證失敗 公開金鑰為',
+        'key is invalid. You must supply a key in OpenSSH public key format in': '金鑰無效。必須提供 OpenSSH 公開金鑰格式的金鑰 儲存庫為',
+        'repository with admin permission': '儲存庫 授予管理員權限',
+        Removed: '已移除',
+        'from being a billing manager of the': '的帳務管理員身分 所屬企業為',
+        'as a billing manager of the': '為帳務管理員 所屬企業為',
+        'as a member of the': '為成員 所屬企業為',
+        'Removed all of': '已移除所有',
+        '’s connections to the': '與以下企業的連線',
+        'from being an owner of the': '的所有者身分 所屬企業為',
+        enterprise: '企業',
+        'Two factor recovery codes viewed': '已查看雙因素復原代碼',
+        'Two factor recovery codes downloaded': '已下載雙因素復原代碼',
+        'Changed their password': '已變更密碼',
+        'Disconnected Patreon account': '已中斷 Patreon 帳戶',
+        'with email address': '電子郵件地址為',
+        'Created the': '建立了',
+        'Cost Center with ID': '成本中心 ID 為',
+        was: '曾為'
+      }
+    ],
+    [
+      '.entry-details-table th',
+      {
+        environment_id: '環境 ID',
+        old_value: '舊值',
+        new_value: '新值',
+        title: '標題',
+        end_date: '結束日期',
+        filename: '檔案名稱',
+        query: '查詢',
+        requested_at: '請求時間',
+        start_date: '開始日期',
+        patreon_email: 'Patreon 電子郵件',
+        patreon_username: 'Patreon 使用者名稱',
+        ruleset_bypass_actors: '規則集略過參與者',
+        enabled: '已啟用',
+        ruleset_conditions: '規則集條件',
+        ruleset_rules: '規則集規則'
+      }
+    ]
   ],
   regexp: [
     [/^Found (\d+) events?$/, '找到 $1 個事件'],

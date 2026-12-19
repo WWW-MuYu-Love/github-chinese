@@ -1,6 +1,6 @@
 import { lookupTable } from '../../../core/table'
 import type { PageDictionary } from '../../../core/types'
-import regions, { AMBIGUOUS_COUNTRIES, AMBIGUOUS_US_STATES } from '../common/regions'
+import regions, { AMBIGUOUS_COUNTRIES, AMBIGUOUS_US_STATES, CITY_NAMES } from '../common/regions'
 import { joinCjk } from '../helpers'
 
 const regionText = lookupTable(regions.static)
@@ -65,13 +65,14 @@ function eventLocation(_: string, city: string, region: string, country: string)
   return parts
     .map(part => {
       if (part === country) return countryName
+      const city = ownName(CITY_NAMES, part)
       const local =
-        country === 'China'
+        country === 'China' && part === region
           ? ownName(CHINA_PROVINCES, part)
           : country === 'United States' && part === region
             ? ownName(AMBIGUOUS_US_STATES, part)
             : undefined
-      return local ?? regionText(part) ?? part
+      return local ?? (part === region ? regionText(part) : undefined) ?? city ?? regionText(part) ?? part
     })
     .join(' ')
 }
@@ -113,13 +114,14 @@ const FILTER_TARGET: Readonly<Record<string, string>> = {
   actor: '参与者',
   country: '国家/地区',
   'created date': '创建日期',
+  date: '日期',
   operation: '操作类型',
   organization: '组织',
   repository: '存储库',
   user: '用户'
 }
 
-const FILTER_TARGET_SOURCE = '(action|actor|country|created date|operation|organization|repository|user)'
+const FILTER_TARGET_SOURCE = '(action|actor|country|created date|date|operation|organization|repository|user)'
 
 /** 令牌事件中的应用类型 */
 const APP_KIND: Readonly<Record<string, string>> = { 'GitHub App': 'GitHub 应用', 'OAuth app': 'OAuth 应用' }
@@ -324,7 +326,68 @@ export default {
   },
   contextual: [
     ['.js-delivery-time-summary-text', REMINDER_TIME_LABELS],
-    ['label.SelectMenu-item:has(input.js-delivery-time-input)', REMINDER_TIME_LABELS]
+    ['label.SelectMenu-item:has(input.js-delivery-time-input)', REMINDER_TIME_LABELS],
+    [
+      '.audit-log-details-cont > .actor-and-action + div',
+      {
+        'Updated repositories that Dependabot can access': '已更新 Dependabot 可以访问的存储库',
+        'Removed deployment branch pattern with value': '已删除部署分支模式 值为',
+        'Added deployment tag pattern with value': '已添加部署标签模式 值为',
+        'Removed deployment tag pattern with value': '已删除部署标签模式 值为',
+        'Removed deployment branch protection rule for': '已删除以下环境的部署分支保护规则',
+        'Updated deployment branch protection rule for': '已更新以下环境的部署分支保护规则',
+        'to only allow protected branches to deploy.': '以仅允许受保护分支部署。',
+        'CSV export generated for Security Overview Dashboard page.': '已生成安全概览仪表板页面的 CSV 导出。',
+        'Removed a parent issue from an issue': '已从议题中移除父议题',
+        'Added a parent issue to an issue': '已向议题添加父议题',
+        'Removed a sub-issue from an issue': '已从议题中移除子议题',
+        'Added a sub-issue to an issue': '已向议题添加子议题',
+        'Removed a sub-issue from': '已从以下议题移除子议题',
+        'Added a sub-issue to': '已向以下议题添加子议题',
+        'Changed GitHub Pages visibility to private': '已将 GitHub 页面可见性更改为专用',
+        'Updated secret': '已更新机密',
+        'Created a variable': '已创建变量',
+        'Verify public key failed for': '公钥验证失败 公钥为',
+        'key is invalid. You must supply a key in OpenSSH public key format in': '密钥无效。必须提供 OpenSSH 公钥格式的密钥 存储库为',
+        'repository with admin permission': '存储库 授予管理员权限',
+        Removed: '已移除',
+        'from being a billing manager of the': '的计费管理员身份 所属企业为',
+        'as a billing manager of the': '为计费管理员 所属企业为',
+        'as a member of the': '为成员 所属企业为',
+        'Removed all of': '已移除所有',
+        '’s connections to the': '与以下企业的连接',
+        'from being an owner of the': '的所有者身份 所属企业为',
+        enterprise: '企业',
+        'Two factor recovery codes viewed': '已查看双因素恢复代码',
+        'Two factor recovery codes downloaded': '已下载双因素恢复代码',
+        'Changed their password': '已更改密码',
+        'Disconnected Patreon account': '已断开 Patreon 帐户',
+        'with email address': '电子邮件地址为',
+        'Created the': '创建了',
+        'Cost Center with ID': '成本中心 ID 为',
+        was: '曾为'
+      }
+    ],
+    [
+      '.entry-details-table th',
+      {
+        environment_id: '环境 ID',
+        old_value: '旧值',
+        new_value: '新值',
+        title: '标题',
+        end_date: '结束日期',
+        filename: '文件名',
+        query: '查询',
+        requested_at: '请求时间',
+        start_date: '开始日期',
+        patreon_email: 'Patreon 电子邮件',
+        patreon_username: 'Patreon 用户名',
+        ruleset_bypass_actors: '规则集绕过参与者',
+        enabled: '已启用',
+        ruleset_conditions: '规则集条件',
+        ruleset_rules: '规则集规则'
+      }
+    ]
   ],
   regexp: [
     [/^Found (\d+) events?$/, '找到 $1 个事件'],

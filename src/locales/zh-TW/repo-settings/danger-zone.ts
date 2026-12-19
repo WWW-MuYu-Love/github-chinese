@@ -117,6 +117,7 @@ export default {
     'Security features will be unavailable:': '安全性功能將無法使用：',
     'Security features will be interrupted:': '安全性功能將中斷：',
     'Code scanning will be paused': '程式碼掃描將暫停',
+    'Dependabot alerts will be paused': 'Dependabot 警示將暫停',
     'Updating any repository settings': '更新任何儲存庫設定',
     'Closing all open issues and pull requests': '關閉所有開放中的議題和拉取請求',
     'Making a note in your README': '在你的讀我檔案中新增說明',
@@ -128,6 +129,7 @@ export default {
     'Unarchive repository': '取消封存儲存庫',
     'Once unarchived, the following can be modified and commented on:': '取消封存後，以下內容可以修改並留言：',
     'Security features will become available:': '安全性功能將可供使用：',
+    'Dependabot alerts will resume': 'Dependabot 警示將恢復',
     'I understand the consequences, unarchive this repository': '我瞭解後果，取消封存此儲存庫',
 
     // 删除

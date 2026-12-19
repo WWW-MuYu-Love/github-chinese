@@ -39,6 +39,13 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [['Granted by direct assignment and Review team', '由直接分配和 Review 团队授予']],
     misses: ['Granted by direct assignment and Review']
   },
+  {
+    hits: [
+      ['Granted by 123 team', '由 123 团队授予'],
+      ['Granted by Review team', '由 Review 团队授予']
+    ],
+    misses: ['Granted by direct assignment and Review', 'Granted by someone']
+  },
   { hits: [["octocat's access for octo-org", 'octocat 在 octo-org 的访问权限']], misses: ["octocat's access for custom organization"] },
   {
     hits: [['1,234 enterprise owners in the octo-enterprise enterprise', 'octo-enterprise 企业中的 1,234 位企业所有者']],

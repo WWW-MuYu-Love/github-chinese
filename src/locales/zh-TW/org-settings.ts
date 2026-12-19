@@ -1,6 +1,7 @@
 import type { PageDictionary } from '../../core/types'
 import { mergeDictionaries } from './helpers'
 import actions from './org-settings/actions'
+import auditActions from './org-settings/audit-actions'
 import archive from './org-settings/archive'
 import auditEvents from './org-settings/audit-events'
 import billing from './org-settings/billing'
@@ -54,6 +55,7 @@ export default mergeDictionaries(
   developer,
   archive,
   auditEvents,
+  auditActions,
   people,
   teams,
   rulesets,

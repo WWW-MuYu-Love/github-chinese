@@ -545,15 +545,16 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       // 国家/地区在前，去掉空项与重名；城市、地区没有收录时照录
       ['Hong Kong, , Hong Kong', '中国香港'],
-      ['Tokyo, Tokyo, Japan', '日本 Tokyo'],
-      ['Austin, Texas, United States', '美国 得克萨斯州 Austin'],
+      ['Tokyo, Tokyo, Japan', '日本 东京'],
+      ['Austin, Texas, United States', '美国 得克萨斯州 奥斯汀'],
       // 有歧义的国名按所在一段译：国家/地区一段是国名，美国的地区一段是州名
       ['Tbilisi, , Georgia', '格鲁吉亚 Tbilisi'],
-      ['Atlanta, Georgia, United States', '美国 佐治亚州 Atlanta'],
+      ['Atlanta, Georgia, United States', '美国 佐治亚州 亚特兰大'],
       ['Amman, , Jordan', '约旦 Amman'],
       ['N’Djamena, , Chad', '乍得 N’Djamena'],
       // 中国：省级行政区用简称，直辖市作城市时同样译出，其余城市照录
-      ['Wuxi, Jiangsu, China', '中国 江苏 Wuxi'],
+      ['Wuxi, Jiangsu, China', '中国 江苏 无锡'],
+      ['New Taipei City, , Taiwan', '中国台湾 新北市'],
       ['Shanghai, , China', '中国 上海'],
       ['Beijing, Beijing, China', '中国 北京']
     ],
@@ -671,6 +672,21 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ]
     ],
     misses: ['Overage policy was unknown for policy type product and name sandbox.']
+  },
+  // 审核日志筛选下拉的未收录事件代码
+  {
+    hits: [
+      ['action:business.add_admin', '操作：企业：添加管理员'],
+      ['action:user.change_password', '操作：用户：更改密码']
+    ],
+    misses: ['action:unknown']
+  },
+  {
+    hits: [
+      ['business.add_admin', '企业：添加管理员'],
+      ['user.change_password', '用户：更改密码']
+    ],
+    misses: ['unknown']
   },
   // 已授权的应用
   {

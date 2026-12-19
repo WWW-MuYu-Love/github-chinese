@@ -19,6 +19,13 @@ const DEPENDABOT_RULE: Readonly<Record<string, string>> = { 'Dismiss package mal
 /** 事件摘要中的动作，不作为可误中用户名或时间片段的短词条收录。 */
 const CODESPACE_ACTION: Readonly<Record<string, string>> = { Created: '建立了', Started: '啟動了', Stopped: '停止了', Deleted: '刪除了' }
 const BUDGET_ACTION: Readonly<Record<string, string>> = { created: '建立了', updated: '更新了', deleted: '刪除了' }
+/** 組織層級專案基本角色的取值 */
+const PROJECT_ROLE: Readonly<Record<string, string>> = {
+  none: '無',
+  project_reader: '專案讀取者',
+  project_writer: '專案寫入者',
+  project_admin: '專案管理員'
+}
 
 /**
  * 审核日志事件说明：组织审核日志（/organizations/<组织>/settings/audit-log）与个人安全日志（/settings/security-log）共用。
@@ -59,6 +66,9 @@ export default {
       {
         'no entities': '無實體',
         'all entities': '所有實體',
+        'no repositories': '無儲存庫',
+        'selected repositories': '選取的儲存庫',
+        'all repositories': '所有儲存庫',
         public: '公開',
         private: '私人',
         internal: '內部'
@@ -67,7 +77,43 @@ export default {
     ['.audit-log-details-cont > .actor-and-action + div .context', { 'Agent Secrets': '代理機密' }],
     // 僅在稽核記錄事件說明中翻譯片段，避免把一般介系詞套用到其他頁面。
     // 动作与组织名分属两个 context 元素，不能把链接中的同名用户当成动作。
-    ['.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))', { Prevented: '已禁止' }],
+    [
+      '.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))',
+      { Prevented: '已禁止', Allowed: '已允許' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.set_actions_fork_pr_approvals_policy"]) > .actor-and-action + div > span.context:not(:has(a))',
+      {
+        'all outside collaborators': '所有外部協作者',
+        'first-time contributors': '首次貢獻者',
+        'first-time contributors new to GitHub': 'GitHub 新使用者中的首次貢獻者',
+        'users without write access': '沒有寫入權限的使用者'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Aorg.code_quality_entity_policy_update"], [href*="action%3Aorg.code_quality_access_policy_update"], [href*="action%3Arepo.code_quality_entity_policy_update"])) > .actor-and-action + div > span.context',
+      { true: '是', false: '否' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Arepo.set_fork_pr_workflows_policy"]) > .actor-and-action + div > span.context',
+      { 'DISABLED.': '已停用。', 'ENABLED.': '已啟用。', DISABLED: '已停用', ENABLED: '已啟用' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.update_repo_self_hosted_runners_policy"]) > .actor-and-action + div > span.context',
+      { all: '全部', selected: '選取的' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Ahook.create"], [href*="action%3Ahook.config_changed"])) > .actor-and-action + div > span.context',
+      {
+        webhook: 'Web 鉤子',
+        push: '推送',
+        'installation_target, meta, security_advisory': '安裝目標、中繼資料、安全性公告'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Abilling.budget_create"], [href*="action%3Abilling.budget_update"], [href*="action%3Abilling.budget_delete"])) > .actor-and-action + div > span.context',
+      { PreventFurtherUsage: '阻止繼續使用', ProductPricing: '產品計費', BundlePricing: '組合計費' }
+    ],
     ['.audit-log-details-cont > .actor-and-action + div', { in: '於' }],
     // 仅由详情表白名单处理器读取；字段值不能进入通用词典遍历。
     [
@@ -168,6 +214,7 @@ export default {
         old_color: '原色彩',
         old_description: '原描述',
         old_enabled: '原啟用狀態',
+        enabled: '已啟用',
         old_issue_type_name: '原議題類型名稱',
         enablement: '啟用狀態',
         business: '企業',
@@ -185,6 +232,9 @@ export default {
         old_login: '原登入名稱',
         old_permission: '原權限',
         permission: '權限',
+        new_project_base_role: '新的專案基本角色',
+        old_project_base_role: '原專案基本角色',
+        reason: '原因',
         visibility: '可見度',
         blocked_user: '遭封鎖的使用者',
         oauth_application: 'OAuth 應用程式',
@@ -277,6 +327,11 @@ export default {
         PreventFurtherUsage: '阻止繼續使用',
         ProductPricing: '產品計費',
         BundlePricing: '組合計費',
+        project_admin: '專案管理員',
+        project_writer: '專案寫入者',
+        project_reader: '專案讀取者',
+        repo_archived: '儲存庫已封存',
+        form: '表單',
         'installation_target, meta, security_advisory': '安裝目標、中繼資料、安全性公告',
         // 由计算机规格的数字槽位填充，普通文本不按这些片段拆译。
         '{} cores, {} GB RAM, {} GB storage': '{} 核心、{} GB 記憶體、{} GB 儲存空間'
@@ -286,8 +341,9 @@ export default {
   mergeText: ['.audit-log-details-cont > .actor-and-action + div'],
   regexp: [
     [
-      /^Copilot cloud agent repository access updated to (enable|disable) access to all repositories by ([\w-]+)\.$/,
-      (_, action: string, login: string) => `${login} 已${action === 'enable' ? '啟用' : '停用'} Copilot 雲端代理對所有儲存庫的存取權。`
+      /^Copilot cloud agent repository access updated to (enable|disable) access to (all|selected) repositories by ([\w-]+)\.$/,
+      (_, action: string, scope: string, login: string) =>
+        `${login} 已${action === 'enable' ? '啟用' : '停用'} Copilot 雲端代理對${scope === 'selected' ? '選取的' : '所有'}儲存庫的存取權。`
     ],
     [/^Updated (.+?) in (.+?) organization$/, '更新了 $1，所屬組織為 $2'],
     [/^Created (.+?) in (.+?) organization$/, '建立了 $1，所屬組織為 $2'],
@@ -350,6 +406,17 @@ export default {
     ],
     ['Updated Actions access permissions from {} to all entities for {}', '將動作存取權限從 {} 更新為所有實體 適用於 {}'],
     ['Updated Actions access permissions from {} to no entities for {}', '將動作存取權限從 {} 更新為無實體 適用於 {}'],
+    [
+      'Updated Codespaces access to disabled on all internal and private repositories in {}',
+      '已將所有內部和私人儲存庫的程式碼空間存取權更新為已停用 適用於 {}'
+    ],
+    ['Members can no longer view dependency insights in the {} organization.', '成員無法再檢視 {} 組織中的相依性深入解析。'],
+    ['Members can no longer delete or transfer repositories in the {} organization.', '成員無法再刪除或轉移 {} 組織中的儲存庫。'],
+    ['Disabled members from changing repository visibilities in the {} organization.', '已停用成員變更 {} 組織中的儲存庫可見度。'],
+    ['Repository admins can no longer install GitHub Apps for their repositories in {}', '儲存庫管理員無法再為其儲存庫安裝 GitHub 應用程式 適用於 {}'],
+    ['App access requests are now disabled for everyone in {}', '現已禁止所有人申請應用程式存取請求 適用於 {}'],
+    ['App access requests are now limited to members only in {}', '現在僅限成員提出應用程式存取請求 適用於 {}'],
+    ['Members can no longer publish public GitHub Pages in the {} organization.', '成員無法再發佈 {} 組織中的公開 GitHub 頁面。'],
     ['canceled invitation for {} to {}', '取消了向 {} 發出的邀請 所屬儲存庫為 {}'],
     ['invited {} to {}', '邀請了 {} 加入 {}'],
     ['Transferred {} to {}', '將 {} 轉移至 {}'],
@@ -364,6 +431,11 @@ export default {
     [/^Removed the \{\} secret (COPILOT_MCP_[A-Z0-9_]+)$/, '移除了 {} 中的機密 $1'],
     ['Removed the {} secret {}', '移除了 {} 中的機密 {}'],
     ['Updated immutable releases settings policy from {} to {} for {}', '已將不可變發行版設定原則從 {} 更新為 {} 所屬組織為 {}'],
+    [
+      /^Updated organization-wide project base role from (\w+) to (\w+) for \{\}$/,
+      (_: string, from: string, to: string) =>
+        `已將組織層級專案基本角色從 ${PROJECT_ROLE[from] ?? from} 變更為 ${PROJECT_ROLE[to] ?? to}，適用於 {}`
+    ],
 
     // 組織稽核記錄事件：組織名稱和設定名稱由連結或 span 單獨承載，整句翻譯以正確處理介詞 in。
     ['Updated {} in {} organization', '更新了 {} 所屬組織為 {}'],
@@ -402,10 +474,6 @@ export default {
       'Allowed the creation of only public and private repositories by members of the {} organization',
       '允許 {} 組織的成員僅建立公開和私人儲存庫'
     ],
-    [
-      'Changed the base repository permission setting from {} to {} for the {} organization.',
-      '已將 {} 組織的基本儲存庫權限設定從 {} 變更為 {}。'
-    ],
     ['Removed themselves as a moderator for the {} organization', '已將自己從 {} 組織的版主中移除'],
     ['Added themselves as a moderator for the {} organization', '已將自己新增為 {} 組織的版主'],
     ['Unblocked {} from the {} organization', '將 {} 從 {} 組織中解除封鎖'],
@@ -430,6 +498,8 @@ export default {
     ],
 
     ['Updated the {} issue type in the {} organization.', '更新了議題類型 {}，所屬組織為 {}。'],
+    ['Created the {} issue type in the {} organization.', '建立了議題類型 {}，所屬組織為 {}。'],
+    ['Deleted the {} issue type in the {} organization.', '刪除了議題類型 {}，所屬組織為 {}。'],
     ['Deleted the label {}', '刪除了標籤 {}'],
     // 代码空间与页面站点：末尾链接后不一定有文本节点，译文全部放在链接前。
     ['Created codespace for {}', '建立了以下儲存庫的程式碼空間 {}'],
@@ -526,6 +596,10 @@ export default {
     ['Uninstalled {} for {}', '解除安裝了 {} 於 {}'],
     ['Set policy to default workflow token can create or approve PR to true for {}', '為 {} 允許預設工作流程權杖建立或核准 PR'],
     ['Set policy to default workflow token permission to write for {}', '為 {} 將預設工作流程權杖權限政策設為讀寫'],
+    ['Updated Code Quality entity policy to {} for {}', '已將程式碼品質實體政策設為 {} 適用對象為 {}'],
+    // 真實頁面裡 true/false 與審批策略取值是普通文字，不是元素槽位。
+    ['Updated Code Quality entity policy to true for {}', '已將程式碼品質實體政策設為是 適用對象為 {}'],
+    ['Updated Code Quality entity policy to false for {}', '已將程式碼品質實體政策設為否 適用對象為 {}'],
     [
       'Set policy to require approval for private fork pull request workflows from {} for {}.',
       '將政策設為來自 {} 的私人分叉拉取請求工作流程需經核准，適用於 {}。'
@@ -533,6 +607,26 @@ export default {
     [
       'Set policy to require approval for fork pull request workflows from {} for {}.',
       '將政策設為來自 {} 的分叉拉取請求工作流程需經核准，適用於 {}。'
+    ],
+    [
+      'Set policy to require approval for private fork pull request workflows from all outside collaborators for {}.',
+      '將政策設為來自所有外部協作者的私人分叉拉取請求工作流程需經核准，適用於 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from all outside collaborators for {}.',
+      '將政策設為來自所有外部協作者的分叉拉取請求工作流程需經核准，適用於 {}。'
+    ],
+    [
+      'Set policy to require approval for private fork pull request workflows from first-time contributors for {}.',
+      '將政策設為來自首次貢獻者的私人分叉拉取請求工作流程需經核准，適用於 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from first-time contributors for {}.',
+      '將政策設為來自首次貢獻者的分叉拉取請求工作流程需經核准，適用於 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from first-time contributors new to GitHub for {}.',
+      '將政策設為來自 GitHub 新使用者中的首次貢獻者的分叉拉取請求工作流程需經核准，適用於 {}。'
     ],
     ['Set fork pull request workflows policy to {}', '將分叉拉取請求工作流程政策設為 {}'],
     ['Set artifact and log retention duration to {}', '將成品和記錄保留期限設為 {}'],
@@ -570,6 +664,8 @@ export default {
     ['Stopped allowing themselves to use Codespaces for the {} organization', '不再允許自己在 {} 組織中使用程式碼空間'],
     ['Created custom property {}', '建立了自訂屬性 {}'],
     ['Deleted custom property {}', '刪除了自訂屬性 {}'],
+    ['Updated custom property {}', '已更新自訂屬性 {}'],
+    ['Added custom property {} to OIDC token claims', '已將自訂屬性 {} 新增至 OIDC 權杖宣告'],
     // 成员权限、版主、组织角色（槽位：成员或团队、角色、组织）
     ['Added themselves as a moderator for the {} organization', '將自己新增為 {} 組織的版主'],
     ['Removed themselves as a moderator for the {} organization', '將自己從 {} 組織的版主中移除'],
@@ -590,6 +686,13 @@ export default {
       '{} the creation of only public and private repositories by members of the {} organization',
       '{} {} 組織的成員僅可建立公開和私人儲存庫'
     ],
+    ['{} the creation of only internal repositories by members of the {} organization', '{} {} 組織的成員僅建立內部儲存庫'],
+    [
+      '{} the creation of only public and internal repositories by members of the {} organization',
+      '{} {} 組織的成員僅建立公開和內部儲存庫'
+    ],
+    ['{} members to invite outside collaborators to repositories in the {} organization', '{} {} 組織的成員邀請外部協作者加入儲存庫'],
+    ['Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.', '只有至少具有 {} 組織中儲存庫分類權限的使用者才能在這些儲存庫中建立新討論。'],
     [
       'Changed the base repository permission setting from {} to {} for the {} organization.',
       '將基本儲存庫權限設定從 {} 變更為 {}，適用於 {} 組織。'
@@ -606,7 +709,8 @@ export default {
     ['Created the team {}', '建立了團隊 {}'],
     ['Renamed organization from {} to {}', '將組織從 {} 重新命名為 {}'],
     ['Created the ruleset {} in {}', '建立了規則集 {} 於 {}'],
-    ['Updated Codespaces ownership to User in {}', '在 {} 中將程式碼空間擁有權更新為使用者'],
+    ['Updated Codespaces ownership to User in {}', '將程式碼空間擁有權更新為使用者 適用於 {}'],
+    ['Updated Codespaces ownership to Organization in {}', '將程式碼空間擁有權更新為組織 適用於 {}'],
     ['Created the {} organization', '建立了 {} 組織'],
     ['Added themselves to the {} organization with {} permission', '將自己加入 {} 組織並取得 {} 權限'],
     ['Created the label {}', '建立了標籤 {}'],

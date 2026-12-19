@@ -12,6 +12,7 @@ export default {
     'Membership:': '成員身分：',
     'on this repository': '在此儲存庫中',
     'GitHub · Where software is built': 'GitHub · 打造軟體的平台',
+    'Edit invitation': '編輯邀請',
     'You can invite an existing member of your enterprise without using a seat .': '你可以邀請企業的現有成員，無須使用名額。',
     'You can invite an existing member of your enterprise without using a seat.': '你可以邀請企業的現有成員，無須使用名額。',
     'The demo repository for your task could not be created. Please try again later.': '無法建立工作的示範儲存庫。請稍後再試。',
@@ -30,6 +31,7 @@ export default {
     [/^Made ([\w-]+) an owner\.$/, '已將 $1 設為擁有者。'],
     [/^invitation to ([\w.-]+)$/, '加入 $1 的邀請'],
     [/^Granted by direct assignment and (.+?) team$/, '透過直接指派和 $1 團隊授與'],
+    [/^Granted by (.+?) team$/, '透過 $1 團隊授與'],
     [/^([\w-]+)(?:['’]|&#39;)s access for ([\w.-]+)$/, '$1 在 $2 的存取權限'],
     [
       new RegExp('^Posted to ([\\w.-]+) on (' + DATE_SOURCE + ')$'),

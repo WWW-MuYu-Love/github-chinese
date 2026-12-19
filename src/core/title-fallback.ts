@@ -110,7 +110,10 @@ export function fallbackTitle(pathname: string): string | undefined {
   }
   if (kind === 'enterprises' || kind === 'organizations' || kind === 'orgs') {
     if (/^settings\/permissions\/integrations\/[^/]+\/managers$/.test(path)) return 'App managers'
-    if (kind !== 'enterprises') return ORGANIZATION_TITLES.get(path)
+    if (kind !== 'enterprises') {
+      if (/^invitations\/[^/]+\/edit$/.test(path)) return 'Edit invitation'
+      return ORGANIZATION_TITLES.get(path)
+    }
     if (/^teams\/[^/]+$/.test(path)) return 'Team members'
     if (/^teams\/[^/]+\/organizations$/.test(path)) return 'Team organizations'
     if (/^teams\/[^/]+\/roles$/.test(path)) return 'Team roles'

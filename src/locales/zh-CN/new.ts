@@ -310,6 +310,7 @@ const base = {
     'Skip this step': '跳过此步骤',
 
     // 存储库转让（/:owner/:repo/transfer）
+    'This will disable member organization discussions for': '这将禁用以下组织的成员组织讨论',
     'Transfer repository': '转让存储库',
     'Transfer repository:': '转让存储库：',
     'Transfer this repository to another user or to an organization where you have the ability to create repositories.':
@@ -678,6 +679,7 @@ const base = {
       '极速云端开发环境，提供灵活的算力和预配置容器，开发人员可在任意浏览器中编码、协作和调试。按使用量付费，计算费用低至每小时 $1，存储费用为每月每 GB $2。'
     ],
     // 转让与邀请页
+    [/^This will disable member organization discussions for ([\w.-]+)\.$/, '这将禁用 $1 的成员组织讨论。'],
     [/^Transfer repository: ([\w.-]+\/[\w.-]+)$/, '转让存储库：$1'],
     [/^There (?:is|are) (\d+) codespaces? that may be affected by this transfer\.$/, '有 $1 个代码空间可能会受到此次转让的影响。'],
     [/^There (?:is|are)$/, '当前有'],

@@ -3,9 +3,9 @@ import type { PageDictionary } from '../../../core/types'
 /** 企业审核日志、流式传输和事件保留期限。 */
 export default {
   ignore: [
-    '.audit-log-details-cont > .actor-and-action + div a',
+    '.audit-log-details-cont > .actor-and-action + div a:not([href*="/settings/hooks/"])',
     '.audit-log-details-cont:has(a[href*="action%3Aorg.add_member"]) > .actor-and-action + div > span.context:not(:last-child)',
-    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"], [href*="action%3Aorg.add_member"], [href*="action%3Adependabot_repository_access.default_access_level_updated"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
+    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"], [href*="action%3Aorg.add_member"], [href*="action%3Adependabot_repository_access.default_access_level_updated"], [href*="action%3Aorg.update_immutable_releases_settings_policy"], [href*="action%3Aorg.update_member_repository_creation_permission"], [href*="action%3Aorg.update_member_repository_invitation_permission"], [href*="action%3Aorg.update_default_repository_permission"], [href*="action%3Aorg.update_actions_settings"], [href*="action%3Acopilot.code_review_effort_default_changed"], [href*="action%3Arepo.set_fork_pr_workflows_policy"], [href*="action%3Arepo.update_actions_settings"], [href*="action%3Ahook.create"], [href*="action%3Ahook.config_changed"], [href*="action%3Aorg.update_repo_self_hosted_runners_policy"], [href*="action%3Acopilot.swe_agent_repo_enablement_updated"], [href*="action%3Abilling.budget_create"], [href*="action%3Abilling.budget_update"], [href*="action%3Abilling.budget_delete"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
   ],
   scoped: {
     'Log streaming': '日志流式传输',
@@ -19,7 +19,8 @@ export default {
     "Enabling will allow you to view IP addresses of current members for enterprise and organization audit log events. As this feature makes your users' IP addresses automatically available, you should review this change with your legal team to determine whether any user notification is required.":
       '启用后 你可以在企业和组织的审核日志事件中查看当前成员的 IP 地址。由于此功能会自动提供用户的 IP 地址 请与法务团队评估此更改 确定是否需要通知用户。',
     'API Requests': 'API 请求',
-    'Enable API Request Events': '启用 API 请求事件'
+    'Enable API Request Events': '启用 API 请求事件',
+    'GitHub System': 'GitHub 系统'
   },
   contextual: [
     [
@@ -35,7 +36,15 @@ export default {
         'pull_requests:': '拉取请求：',
         'statuses:': '状态：',
         'vulnerability_alerts:': '漏洞警报：',
-        'workflows:': '工作流：'
+        'workflows:': '工作流：',
+        'pull:': '拉取：',
+        'push:': '推送：',
+        'admin:': '管理员：',
+        'triage:': '分类：',
+        'maintain:': '维护：',
+        'url:': 'URL：',
+        'content_type:': '内容类型：',
+        'insecure_ssl:': '不安全 SSL：'
       }
     ],
     [
@@ -65,7 +74,11 @@ export default {
       { Allowed: '允许', Prevented: '禁止' }
     ],
     [
-      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"])) > .actor-and-action + div > span.context',
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Aorg.code_quality_entity_policy_update"], [href*="action%3Aorg.code_quality_access_policy_update"], [href*="action%3Arepo.code_quality_entity_policy_update"])) > .actor-and-action + div > span.context',
+      { true: '是', false: '否' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Aorg.update_default_repository_permission"])) > .actor-and-action + div > span.context',
       {
         write: '写入',
         read: '读取',
@@ -110,6 +123,7 @@ export default {
         The: '该',
         'app was installed automatically.': '应用已自动安装。',
         'Created an SSH certificate authority for the': '已创建 SSH 证书颁发机构 组织为',
+        'Deleted an SSH certificate authority from the': '已删除 SSH 证书颁发机构 企业为',
         'with fingerprint': '指纹为',
         'Disabled the SSH certificate requirement for Git authentication for': '已禁用 Git 身份验证的 SSH 证书要求 组织为',
         'Enabled the SSH certificate requirement for Git authentication for': '已启用 Git 身份验证的 SSH 证书要求 组织为',
@@ -206,6 +220,8 @@ export default {
         'organization to the': '添加到企业',
         'enterprise through an organization to enterprise upgrade.': '，此次变更源于组织升级为企业。',
         'Created the': '创建了',
+        'Cost Center with ID': '成本中心 ID 为',
+        was: '曾为',
         enterprise: '企业',
         'Members can no longer create and use deploy keys to repositories in all the organizations in the':
           '成员不再能为以下企业所有组织的存储库创建和使用部署密钥'
@@ -250,11 +266,14 @@ export default {
         new_repo_permission: '新的存储库权限',
         old_permissions: '原权限',
         old_repo_base_role: '原存储库基本角色',
+        new_project_base_role: '新的项目基本角色',
+        old_project_base_role: '原项目基本角色',
         old_repo_permission: '原存储库权限',
         team: '团队',
         team_type: '团队类型',
         repository_security_configuration_failure_reason: '存储库安全配置失败原因',
         repository_security_configuration_state: '存储库安全配置状态',
+        reason: '原因',
         remove_existing_unaffiliated_users: '移除现有未关联用户',
         users_removed_count: '已移除的用户数',
         ip_allow_list_entry: 'IP 允许列表条目',
@@ -307,7 +326,12 @@ export default {
         code_security_only: '仅代码安全',
         secret_protection_only: '仅机密保护',
         read: '读取',
-        write: '写入'
+        write: '写入',
+        project_admin: '项目管理员',
+        project_writer: '项目写入者',
+        project_reader: '项目读取者',
+        repo_archived: '存储库已存档',
+        form: '表单'
       }
     ]
   ],
@@ -370,6 +394,18 @@ export default {
     ['Enabled secret scanning automatic validity checks for {}', '已启用机密扫描自动有效性检查 存储库为 {}'],
     ['Enabled Dependabot security updates for {}', '已启用 Dependabot 安全更新 存储库为 {}'],
     ['Enabled Dependabot Vulnerability alerts for {}', '已启用 Dependabot 漏洞警报 存储库为 {}'],
+    [
+      'Disabled Dependabot Vulnerability alerts for {} because the repository was archived',
+      '已禁用 {} 的 Dependabot 漏洞警报 因为该存储库已存档'
+    ],
+    [
+      'Disabled Dependabot Vulnerability alerts for {} because the repository was unarchived',
+      '已禁用 {} 的 Dependabot 漏洞警报 因为该存储库已取消存档'
+    ],
+    [
+      'Enabled Dependabot Vulnerability alerts for {} because the repository was unarchived',
+      '已启用 {} 的 Dependabot 漏洞警报 因为该存储库已取消存档'
+    ],
     ['Enabled dependency graph for {}', '已启用依赖关系图 存储库为 {}'],
     ['Enabled secret scanning push protection for {}', '已启用机密扫描推送保护 存储库为 {}'],
     ['Enabled secret scanning for {}', '已启用机密扫描 存储库为 {}'],
@@ -435,6 +471,7 @@ export default {
     ['Removed {} from the {} team', '已将 {} 移出团队 {}'],
     ['Removed {} from being a billing manager of the {} enterprise', '已移除 {} 在企业 {} 的账单管理员身份'],
     ['Added {} as a billing manager of the {} enterprise', '已将 {} 添加为企业 {} 的账单管理员'],
+    ['Updated Code Quality entity policy to {} for {}', '已将代码质量实体策略设为 {} 适用对象为 {}'],
     ['Updated Advanced Security access policy to {} for {}', '已将高级安全访问策略设为 {} 适用对象为 {}'],
     [
       'Changed the base repository permission setting from {} to {} for all organizations in the {} enterprise.',

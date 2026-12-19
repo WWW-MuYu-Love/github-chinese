@@ -93,10 +93,13 @@ describe.each([
     if (key === 'operation_type') return locale.access
     if (key === 'public_repo') return '是'
     if (key === 'machine_type') return locale.machine
+    if (source === 'true') return '是'
+    if (source === 'false') return '否'
+    if (source === 'nil' || source === 'none') return locale.none
     return source
   }
 
-  it.each(FIELDS)('%s 字段名称译出，字段值按白名单处理且不重建节点', (key, cn, tw, source) => {
+  it.each(FIELDS)('%s 字段名称译出，布尔与空值按值匹配且不重建节点', (key, cn, tw, source) => {
     document.body.innerHTML = table(row(key, escape(source)))
     const original = document.body.innerHTML
     const nodes = nodesWithin(document.body)
@@ -109,7 +112,7 @@ describe.each([
     expect(nodesWithin(document.body)).toEqual(nodes)
   })
 
-  it('兼容无专属类名的 th/td，未知字段与用户原始数据保持逐字一致', () => {
+  it('兼容无专属类名的 th/td，布尔空值按值匹配且用户原始数据保持逐字一致', () => {
     const values = ['true', 'false', 'access', 'created', 'nil']
     document.body.innerHTML = table(
       row('operation_type', 'access', 'operation', false) +
@@ -131,8 +134,19 @@ describe.each([
     expect($('#operation td').textContent).toBe(locale.access)
     expect($('#public td').textContent).toBe('否')
     expect($('#unknown th').textContent).toBe('unknown_field')
+    const expected = (id: string, value: string): string => {
+      if (id === 'operation') return locale.access
+      if (value === 'true') return '是'
+      if (value === 'false') return '否'
+      if (value === 'nil' || value === 'none') return locale.none
+      return value
+    }
     for (const [id, value] of originals) {
-      if (id !== 'operation' && id !== 'public') expect($('#' + id + ' td').innerHTML, id).toBe(value)
+      if (id === 'repo' || id === 'json') {
+        expect($('#' + id + ' td').innerHTML, id).toBe(value)
+        continue
+      }
+      expect($('#' + id + ' td').innerHTML, id).toBe(expected(id, value))
     }
     expect($('#repo a')).toBe(link)
     expect(link.getAttribute('href')).toBe('/true/access')
@@ -140,7 +154,7 @@ describe.each([
     expect(document.body.innerHTML).toBe(original)
   })
 
-  it('只有原生 em nil 占位符翻译，actor/name 的字面 nil 保留', () => {
+  it('原生 em nil、字面 nil 与 span 包裹的 nil 均译出', () => {
     document.body.innerHTML = table(
       row('devcontainer_path', '<em>nil</em>', 'placeholder') +
         row('actor', 'nil', 'actor-nil') +
@@ -151,8 +165,8 @@ describe.each([
     const t = start(locale.bundle)
     expect(em.textContent).toBe(locale.none)
     expect($('#placeholder em')).toBe(em)
-    expect($('#actor-nil td').textContent).toBe('nil')
-    expect($('#name-nil span').textContent).toBe('nil')
+    expect($('#actor-nil td').textContent).toBe(locale.none)
+    expect($('#name-nil span').textContent).toBe(locale.none)
     t.stop()
     expect(document.body.innerHTML).toBe(original)
   })
@@ -320,7 +334,7 @@ describe.each([
       expect($('#operation td').textContent).toBe(expected('access', locale.access))
       expect($('#actor-access td').textContent).toBe('access')
       expect($('#actor-created td').textContent).toBe('created')
-      expect($('#literal-name td').textContent).toBe('nil')
+      expect($('#literal-name td').textContent).toBe(expected('nil', locale.none))
     }
     t.setFeatures({ bilingual: true, bilingualStyle: style })
     assertBilingual()
@@ -371,11 +385,15 @@ describe.each([
       expect($('#field-' + i + ' td').textContent).toBe(
         key === 'operation_type'
           ? '存取'
-          : key === 'public_repo'
+          : key === 'public_repo' || source === 'true'
             ? '是'
-            : key === 'machine_type'
-              ? '2 核心、8 GB 記憶體、32 GB 儲存空間'
-              : source
+            : source === 'false'
+              ? '否'
+              : source === 'nil'
+                ? '無'
+                : key === 'machine_type'
+                  ? '2 核心、8 GB 記憶體、32 GB 儲存空間'
+                  : source
       )
     })
     expect($('#nil em').textContent).toBe('無')
@@ -385,11 +403,15 @@ describe.each([
       expect($('#field-' + i + ' td').textContent).toBe(
         key === 'operation_type'
           ? '访问'
-          : key === 'public_repo'
+          : key === 'public_repo' || source === 'true'
             ? '是'
-            : key === 'machine_type'
-              ? '2 核心、8 GB 内存、32 GB 存储空间'
-              : source
+            : source === 'false'
+              ? '否'
+              : source === 'nil'
+                ? '无'
+                : key === 'machine_type'
+                  ? '2 核心、8 GB 内存、32 GB 存储空间'
+                  : source
       )
     })
     expect($('#nil em').textContent).toBe('无')

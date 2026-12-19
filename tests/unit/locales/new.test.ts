@@ -304,6 +304,10 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
   // 转让与邀请页
   {
+    hits: [['This will disable member organization discussions for 19622574512.', '这将禁用 19622574512 的成员组织讨论。']],
+    misses: ['This will disable member organization discussions for 19622574512']
+  },
+  {
     hits: [['Transfer repository: octocat/hello', '转让存储库：octocat/hello']],
     misses: ['Transfer repository: hello']
   },

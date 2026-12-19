@@ -332,16 +332,16 @@ describe.each([
     ['public_private', '公共和专用', '公開和私人'],
     ['all', '全部', '全部'],
     ['none', '无', '無']
-  ])('审核 visibility 值 %s 仅按创建权限事件翻译', async (source, cn, tw) => {
+  ])('审核 visibility 值 %s 按事件与值匹配翻译', async (source, cn, tw) => {
     const t = start(
       '/enterprises/example/settings/audit-log',
       `<table class="entry-details-table"><tbody><tr><th>action</th><td id="action">business.update_member_repository_creation_permission</td></tr><tr><th>visibility</th><td id="value">${source}</td></tr><tr><th>title</th><td id="title">${source}</td></tr></tbody></table>`
     )
     expect($('#value').textContent).toBe(locale.index === 1 ? cn : tw)
-    expect($('#title').textContent).toBe(source)
+    expect($('#title').textContent).toBe(source === 'none' ? (locale.index === 1 ? '无' : '無') : source)
     $('#action').textContent = 'custom_property_value.create'
     await settle()
-    expect($('#value').textContent).toBe(source)
+    expect($('#value').textContent).toBe(source === 'none' ? (locale.index === 1 ? cn : tw) : source)
     t.stop()
     expect($('#title').textContent).toBe(source)
   })

@@ -36,6 +36,9 @@ const SECTIONS: Readonly<Record<string, string>> = {
  */
 export default {
   static: {
+    'GitHub Apps now trust Actions workflows as credentials': 'GitHub 應用程式現在信任 Actions 工作流程作為憑證',
+    'Gemini Helium in GitHub Copilot': 'GitHub Copilot 中的 Gemini Helium',
+    'AI Scan adds alerts for weak and classical cryptography': 'AI 掃描新增針對弱式加密與傳統密碼學的警示',
     'Corrected VS Code agent counts in Copilot usage metrics': '已修正 Copilot 使用量指標中的 VS Code 代理程式計數',
     'GitHub Copilot app versions now available in the usage metrics API': '使用量指標 API 現已提供 GitHub Copilot 應用程式版本',
     'List GitHub Code Quality findings with the GitHub MCP server': '使用 GitHub MCP 伺服器列出 GitHub 程式碼品質發現的問題',

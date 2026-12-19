@@ -12,6 +12,7 @@ export default {
     'Membership:': '成员身份：',
     'on this repository': '在此存储库中',
     'GitHub · Where software is built': 'GitHub · 构建软件的平台',
+    'Edit invitation': '编辑邀请',
     'You can invite an existing member of your enterprise without using a seat .': '你可以邀请企业的现有成员，无需占用席位。',
     'You can invite an existing member of your enterprise without using a seat.': '你可以邀请企业的现有成员，无需占用席位。',
     'The demo repository for your task could not be created. Please try again later.': '无法创建任务的演示存储库。请稍后重试。',
@@ -30,6 +31,7 @@ export default {
     [/^Made ([\w-]+) an owner\.$/, '已将 $1 设为所有者。'],
     [/^invitation to ([\w.-]+)$/, '加入 $1 的邀请'],
     [/^Granted by direct assignment and (.+?) team$/, '由直接分配和 $1 团队授予'],
+    [/^Granted by (.+?) team$/, '由 $1 团队授予'],
     [/^([\w-]+)(?:['’]|&#39;)s access for ([\w.-]+)$/, '$1 在 $2 的访问权限'],
     [
       new RegExp('^Posted to ([\\w.-]+) on (' + DATE_SOURCE + ')$'),

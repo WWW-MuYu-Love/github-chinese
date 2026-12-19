@@ -277,6 +277,15 @@ const DASHBOARD_RELEASE_READ_MORE_SELECTOR = '.markdown-body a[href]'
 const DASHBOARD_RELEASE_PATH_RE = /^\/[^/]+\/[^/]+\/releases\/tag\/[^/]+\/?$/
 const DASHBOARD_MERGED_PULL_REQUEST_PATH_RE = /^\/[^/]+\/[^/]+\/pull\/\d+\/?$/
 const MARKDOWN_ALERT_TITLE_SELECTOR = 'div.markdown-alert > p.markdown-alert-title'
+/** 审核日志摘要里只有这些固定取值可以放进元素槽位中翻译；成员名和原始数据不参与。 */
+const AUDIT_SUMMARY_SLOT_VALUES: ReadonlySet<string> = new Set([
+  'all outside collaborators',
+  'first-time contributors',
+  'first-time contributors new to GitHub',
+  'users without write access',
+  'true',
+  'false'
+])
 const ISSUE_FILE_PREVIEW_LINE_SELECTOR = 'div.Box.Box--condensed > div.Box-header > p.color-fg-muted'
 const ISSUE_FILE_PREVIEW_LINE_RE = /^(?:Line \d+|Lines \d+ to \d+) in$/
 /** 仅放行这四类 Markdown 渲染器标题；Note、正文与自定义标题继续保留原文。 */
@@ -1415,6 +1424,36 @@ export function createTranslator(options: TranslatorOptions): Translator {
         }
       }
     }
+    // 审核日志筛选建议的二级项把限定符与动态值拼在一起（如 country:中国香港），只译限定符前缀。
+    if (
+      (pages.includes('org-settings') || pages.includes('settings')) &&
+      parent?.matches('audit-log-filter .js-navigation-item[role="option"][data-value] > .text-bold')
+    ) {
+      const match = /^(action|actor|country|created|operation|org|repo|token_id|user|hashed_token):(\S.*)$/.exec(normalizeText(source))
+      if (match) {
+        const exact = matcher.contextual(source, pages).find(([selector]) => parent.closest(selector))?.[1]
+        // 未收录的事件代码由页面词典按命名空间生成译名，优先于只译限定符的后备。
+        const translated = exact ?? translate(source)
+        const prefix = matcher.contextual(match[1] + ':', pages).find(([selector]) => parent.closest(selector))?.[1]
+        if (translated !== undefined || prefix !== undefined) {
+          contextualNodes.add(node)
+          return translated ?? prefix! + match[2]
+        }
+      }
+    }
+    // 审核日志建议接口是原生 li[role=option] 列表，沿用同一套操作码译名。
+    if (
+      (pages.includes('settings') || pages.includes('org-settings') || pages.includes('enterprise')) &&
+      /\/suggestions\/?$/.test(host.location.pathname) &&
+      parent?.matches('li[role="option"]')
+    ) {
+      const exact = matcher.contextual(source, pages).find(([selector]) => parent.closest(selector) !== null)?.[1]
+      const translated = exact ?? translate(source)
+      if (translated !== undefined) {
+        contextualNodes.add(node)
+        return translated
+      }
+    }
     // 内置事件代码在事件菜单中优先使用动作译名，同名工作流仍由忽略规则保护。
     if (pages.includes('actions') && parent && /^\s*[a-z_]+\s*$/.test(source)) {
       const event = matcher.contextual(source, ['actions']).find(([selector]) => parent.closest(selector))?.[1]
@@ -1504,6 +1543,19 @@ export function createTranslator(options: TranslatorOptions): Translator {
       if (role !== undefined) {
         contextualNodes.add(node)
         return role
+      }
+    }
+    // 审核日志摘要的语境 span 优先使用语境词条（例如 selected repositories），
+    // 避免组织设置通用词条把计数用的「个所选存储库」套到单个取值上。
+    if (
+      parent?.matches('.audit-log-details-cont > .actor-and-action + div > .context') &&
+      matcher.hasContextual(pages)
+    ) {
+      for (const [selector, hit] of matcher.contextual(source, pages)) {
+        if (parent.closest(selector) !== null) {
+          contextualNodes.add(node)
+          return hit
+        }
       }
     }
     const translated = translate(source)
@@ -1959,6 +2011,13 @@ export function createTranslator(options: TranslatorOptions): Translator {
     applyRun,
     noteRunMiss,
     translateInline: key => matcher.translateInline(key, pages),
+    translateSlot: (node, source) => {
+      const slot = node.parentElement
+      if (!slot || slot.closest('a') || !AUDIT_SUMMARY_SLOT_VALUES.has(normalizeText(source))) return undefined
+      // 真实页面的取值槽位未必带 context 类，也可能嵌在一层包装元素里；只要位于审核日志摘要事件区即可。
+      const entry = slot.closest('.audit-log-details-cont')
+      return entry !== null && entry.querySelector('.actor-and-action') !== null ? translateNode(node, source) : undefined
+    },
     inlineEnabled: () => inlineEnabled,
     touch: node => fitting.touch(node),
     skipped: element => insideSkipped(element)
@@ -4358,6 +4417,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
     ].map(key => [key, new Set(['true', 'false'])] as const),
     ['programmatic_access_type', new Set(['personal access tokens (classic)'])],
     ['events', new Set(['installation_target, meta, security_advisory'])],
+    ['new_project_base_role', new Set(['none', 'project_reader', 'project_writer', 'project_admin'])],
+    ['old_project_base_role', new Set(['none', 'project_reader', 'project_writer', 'project_admin'])],
+    ['reason', new Set(['repo_archived'])],
+    ['content_type', new Set(['form'])],
     ['owner_type', new Set(['User'])],
     ['custom_pattern_scope', new Set(['repository', 'organization'])],
     ['source', new Set(['mixed'])],
@@ -4442,7 +4505,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
   }
 
   function auditDetailsText(cell: Element): Text | null {
-    return cell.closest(HARD_SKIP_SELECTOR) ? null : labelTextOf(cell)
+    if (cell.closest(HARD_SKIP_SELECTOR)) return null
+    const node = labelTextOf(cell)
+    // 链接文字是名称或标识，即使恰好是 true/false 也不按枚举改写。
+    return node?.parentElement?.closest('a') ? null : node
   }
 
   /** 直接查详情区域词条，避免通用短词条把用户名、事件代码或原始 JSON 改写。 */
@@ -4497,6 +4563,21 @@ export function createTranslator(options: TranslatorOptions): Translator {
           valueSource.trim() === 'business.update_member_repository_creation_permission'
         )
       })
+      // 议题类型的 enabled 字段是真枚举，其余事件里的同名字段可能是用户原始数据。
+      const issueTypeEvent = [...table.querySelectorAll('tr')].some(row => {
+        if (row.closest('table') !== table || row.children.length !== 2) return false
+        const key = auditDetailsText(row.children[0]!)
+        const value = auditDetailsText(row.children[1]!)
+        if (!key || !value) return false
+        const keySource = sourceOf(key),
+          valueSource = sourceOf(value)
+        return (
+          keySource !== CONTESTED &&
+          valueSource !== CONTESTED &&
+          keySource.trim() === 'action' &&
+          /^issue_type\./.test(valueSource.trim())
+        )
+      })
       for (const row of table.querySelectorAll('tr')) {
         if (row.closest('table') !== table || row.children.length !== 2) continue
         const header = row.children[0]!
@@ -4507,30 +4588,40 @@ export function createTranslator(options: TranslatorOptions): Translator {
         const keySource = sourceOf(keyNode)
         if (keySource === CONTESTED) continue
         const keyTranslation = auditDetailsTranslation(keySource, header)
-        if (keyTranslation === undefined) continue
-        writeTranslation(keyNode, keySource, keyTranslation)
-        written.add(keyNode)
+        if (keyTranslation !== undefined) {
+          writeTranslation(keyNode, keySource, keyTranslation)
+          written.add(keyNode)
+        }
 
         const key = normalizeText(keySource)
-        // 安装事件的 permissions 是 strong 字段名、纯文本权限值与 br 组成的列表。
-        // 只处理词典认可的直属字段和 read/write，未知权限及其他字段里的同名文本保持原文。
-        if (key === 'permissions') {
+        // 字段名先译出；只有议题类型事件才放行同名字段下的布尔值，避免改写原始数据。
+        if (key === 'enabled' && !issueTypeEvent) continue
+        // 安装、权限与配置事件的列表值是 strong 字段名、纯文本值与 br 组成的多文本单元格。
+        // 只处理词典认可的直属字段和白名单值，未知权限及其他字段里的同名文本保持原文。
+        if (key === 'permissions' || key === 'old_permissions' || key === 'config') {
           for (const label of value.querySelectorAll(':scope > strong')) {
             const labelNode = auditDetailsText(label)
-            const permissionNode = label.nextSibling
-            if (!labelNode || permissionNode?.nodeType !== 3) continue
+            const fieldNode = label.nextSibling
+            if (!labelNode || fieldNode?.nodeType !== 3) continue
             const labelSource = sourceOf(labelNode)
-            const permissionSource = sourceOf(permissionNode as Text)
-            if (labelSource === CONTESTED || permissionSource === CONTESTED) continue
+            const fieldSource = sourceOf(fieldNode as Text)
+            if (labelSource === CONTESTED || fieldSource === CONTESTED) continue
             const labelTranslation = auditDetailsTranslation(labelSource, label)
             if (labelTranslation === undefined) continue
             writeTranslation(labelNode, labelSource, labelTranslation)
             written.add(labelNode)
-            if (['read', 'write'].includes(normalizeText(permissionSource))) {
-              const permissionTranslation = auditDetailsTranslation(permissionSource, value)
-              if (permissionTranslation !== undefined) {
-                writeTranslation(permissionNode as Text, permissionSource, permissionTranslation)
-                written.add(permissionNode as Text)
+            const fieldValue = normalizeText(fieldSource)
+            const translateValue =
+              key === 'permissions'
+                ? ['read', 'write'].includes(fieldValue)
+                : key === 'old_permissions'
+                  ? ['true', 'false'].includes(fieldValue)
+                  : normalizeText(labelSource) === 'content_type:' && fieldValue === 'form'
+            if (translateValue) {
+              const fieldTranslation = auditDetailsTranslation(fieldSource, value)
+              if (fieldTranslation !== undefined) {
+                writeTranslation(fieldNode as Text, fieldSource, fieldTranslation)
+                written.add(fieldNode as Text)
               }
             }
           }
@@ -4562,15 +4653,19 @@ export function createTranslator(options: TranslatorOptions): Translator {
               ? new Set(['stay_in_enterprise', 'remove_from_enterprise'])
               : repositoryCreationEvent && key === 'visibility'
                 ? new Set(['public', 'private', 'internal', 'private_internal', 'public_internal', 'public_private', 'all', 'none'])
-                : auditDetailsEnums.get(key)
+                : issueTypeEvent && key === 'enabled'
+                  ? new Set(['true', 'false'])
+                  : auditDetailsEnums.get(key)
         const source = sourceOf(node)
         if (source === CONTESTED) continue
         const normalized = normalizeText(source)
+        // 审核日志详情表的布尔值与空值占位符不依赖字段名，按值直接匹配。
+        const universalEnum = normalized === 'true' || normalized === 'false' || normalized === 'none' || normalized === 'nil'
         const securityConfigurationTimestamp =
           /^security_configuration_(?:created_at|updated_at)$/.test(key) && /^Created on [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(normalized)
-        if (!nilPlaceholder && enumeration === undefined && key !== 'machine_type' && !securityConfigurationTimestamp) continue
+        if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp) continue
         let translated: string | undefined
-        if ((nilPlaceholder && normalized === 'nil') || enumeration?.has(normalized)) {
+        if (universalEnum || enumeration?.has(normalized)) {
           translated = auditDetailsTranslation(source, value)
         } else if (securityConfigurationTimestamp) {
           translated = matcher.translate(normalized, pages)

@@ -1,4 +1,5 @@
 import type { PageDictionary } from '../../../core/types'
+import { DATE_SOURCE, joinCjk, translateDate } from '../helpers'
 
 /** 内容排除继承规则的层级、下载记忆对话框的实体类型 */
 const ENTITY_TYPES: Readonly<Record<string, string>> = { enterprise: '企业', organization: '组织' }
@@ -419,6 +420,10 @@ export default {
     'Repositories and paths to exclude': '要排除的存储库和路径'
   },
   regexp: [
+    [
+      new RegExp(`^Starting (${DATE_SOURCE}), Default uses Adaptive instead of Balanced\\.$`),
+      (_, date: string) => `自${joinCjk(translateDate(date) ?? date, '起')}，默认使用自适应而非均衡。`
+    ],
     [/^(\d[\d,]*) repositor(?:y|ies) selected$/, '已选择 $1 个存储库'],
 
     [/^Invalid IP address '([^']+)'\. Must be a valid IPv4 address$/, 'IP 地址“$1”无效。必须是有效的 IPv4 地址'],

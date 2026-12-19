@@ -104,6 +104,7 @@ describe('行内句上限与引擎拆句一致', () => {
         keys.push(key)
         return undefined
       },
+      translateSlot: () => undefined,
       inlineEnabled: () => true,
       touch: () => undefined,
       skipped: () => false
@@ -120,5 +121,33 @@ describe('行内句上限与引擎拆句一致', () => {
     }
     expect(lookups(MAX_SENTENCE_KEY).map(key => key.length)).toEqual([MAX_SENTENCE_KEY])
     expect(lookups(MAX_SENTENCE_KEY + 1)).toEqual([])
+  })
+
+  it('行内句命中时宿主可先译出固定取值槽位', () => {
+    const records = createRecordStore(() => 0)
+    const fragments = createInlineFragments({
+      records,
+      textSource: node => records.textSource(node),
+      translate: () => undefined,
+      writeTranslation: (node, source, translated) => records.writeText(node, source, translated),
+      sourceTextOf: element => element.textContent ?? '',
+      applyRun: () => undefined,
+      noteRunMiss: () => undefined,
+      translateInline: key => (key === patternKey('from {} done.') ? '来自 {} 完成' : undefined),
+      translateSlot: (node, source) => (source === 'all outside collaborators' ? '所有外部协作者' : undefined),
+      inlineEnabled: () => true,
+      touch: () => undefined,
+      skipped: () => false
+    })
+    const host = document.createElement('div')
+    const slot = document.createElement('span')
+    slot.className = 'context'
+    slot.textContent = 'all outside collaborators'
+    host.append('from ', slot, ' done.')
+    fragments.beginRound()
+    fragments.claimRun([host.firstChild as Text], false)
+    fragments.endRound()
+    expect(slot.textContent).toBe('所有外部协作者')
+    expect(host.textContent).toBe('来自 所有外部协作者 完成')
   })
 })

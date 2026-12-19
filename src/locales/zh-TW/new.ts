@@ -313,6 +313,7 @@ const base = {
     'Skip this step': '略過此步驟',
 
     // 存储库转让（/:owner/:repo/transfer）
+    'This will disable member organization discussions for': '這將停用以下組織的成員組織討論',
     'Transfer repository': '轉移儲存庫',
     'Transfer repository:': '轉移儲存庫：',
     'Transfer this repository to another user or to an organization where you have the ability to create repositories.':
@@ -682,6 +683,7 @@ const base = {
       '極速雲端開發環境，具備彈性運算和預先設定的容器，開發人員可在任何瀏覽器中撰寫程式碼、協作並偵錯。依使用量付費，運算費用每小時 $1 起，儲存費用為每月每 GB $2。'
     ],
     // 转让与邀请页
+    [/^This will disable member organization discussions for ([\w.-]+)\.$/, '這將停用 $1 的成員組織討論。'],
     [/^Transfer repository: ([\w.-]+\/[\w.-]+)$/, '轉移儲存庫：$1'],
     [/^There (?:is|are) (\d+) codespaces? that may be affected by this transfer\.$/, '有 $1 個程式碼空間可能會受到這次轉移影響。'],
     [/^There (?:is|are)$/, '目前有'],

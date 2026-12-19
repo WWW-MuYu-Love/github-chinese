@@ -5,7 +5,8 @@
  * 第一个 kbd 之前、最后一个 kbd 之后都有文字时整句匹配，译文按 kbd 文字切分后写回各段文字。
  *
  * 行内句：宿主（不含 kbd）的直接子节点中，元素是槽位，槽位之间的文字是一段。句型键（各段原文 + 槽位字符）
- * 命中行内句规则时，译文按槽位切分写回各段；槽位元素不改动，其中的文字照常处理。
+ * 命中行内句规则时，译文按槽位切分写回各段；槽位元素一般不改动，其中的文字照常处理。
+ * 固定取值槽位（如审核日志策略的 context 元素）由宿主回调先行译出，避免行内句整句写入后只留下原文值。
  * 未命中时各段照常处理（逐段翻译、逐段记未翻译）；曾按整句写入的宿主不再命中时各段立即照常重算。
  * 槽位内的变化使槽位字符改变（数字槽位与普通槽位之间）时，宿主整句重算。
  *
@@ -384,6 +385,8 @@ export interface InlineHost {
   noteRunMiss(nodes: readonly Text[], source: string): void
   /** 行内句：句型键 → 用 {} 标出槽位的译文；未命中返回 undefined */
   translateInline(key: string): string | undefined
+  /** 行内句槽位中的固定界面文字（如审核日志策略取值）；返回 undefined 时槽位照常处理 */
+  translateSlot(node: Text, source: string): string | undefined
   /** 当前页面范围内有无行内句规则 */
   inlineEnabled(): boolean
   /** 本轮改了显示的节点（轮末转换的孤立标点）：轮末重算它所在各层元素前后紧邻的文本（见 fit.ts） */
@@ -522,6 +525,23 @@ export function createInlineFragments(host: InlineHost): InlineFragments {
     for (const span of kbdSpans(parent)) processKbdSpan(span)
   }
 
+  /** 行内句槽位中的固定取值：宿主放行时先按原文译出，避免整句写入后槽位仍留英文。 */
+  function writeSlots(sentence: Sentence): void {
+    for (const slot of sentence.slots) {
+      if (slot.closest('a')) continue
+      // 槽位里可能还有一层包装 span；逐个叶子文本处理，但链接文字仍保持原文。
+      const texts: Text[] = []
+      collectTexts(slot, texts)
+      for (const child of texts) {
+        if (child.parentElement?.closest('a')) continue
+        const source = host.textSource(child)
+        if (source === CONTESTED) continue
+        const translated = host.translateSlot(child, source)
+        if (translated !== undefined) host.writeTranslation(child, source, translated, { host: slot })
+      }
+    }
+  }
+
   /**
    * 第 i 段写入第 i 组的第一个文本节点、其余置空。整句开头、结尾保留原文的空白（那一端是全角标点时不保留），
    * 槽位两侧的空白按译文；原文与该段都只有空白的组照常处理（保持原文，紧邻全角标点时置空，见 fit.ts）
@@ -609,6 +629,7 @@ export function createInlineFragments(host: InlineHost): InlineFragments {
     const texts = sources.map(group => group.join(''))
     const segments = matchSentence(sentence, texts)
     if (segments) {
+      writeSlots(sentence)
       writeSentence(parent, groups, sources, texts, segments)
       activeHosts.add(parent)
       return true

@@ -426,8 +426,9 @@ export default {
   ],
   ignore: [
     // 保留事件、参与者和包含 / 排除项的原名。企业策略的事件由选择器翻译，带按钮的警告提示照常翻译。
-    'body:not(:has(form[action*="/settings/policies/actions"])) [class*="settingsEditable"] li.Box-row:not(:has(> input[name="allowed_events[]"])) > span.wb-break-word:not(:has(> button))',
+    // 拉取请求策略的初始操作是内置操作名，使用同一可编辑列表组件，不走这里的标识符保留。
+    'body:not(:has(form[action*="/settings/policies/actions"])):not(:has(form[action*="pull_request"])):not(:has(form[action*="pull-request"])) [class*="settingsEditable"] li.Box-row:not(:has(> input[name="allowed_events[]"])) > span.wb-break-word:not(:has(> button))',
     'body:has(form[action*="/settings/policies/actions"]) [class*="settingsEditable"] li.Box-row:not(:has(> input[name="allowed_events[]"])):not(:has(> button[data-telemetry-action="repo.ruleset_form.delete_option"])) > span.wb-break-word:not(:has(> button))',
-    'form:not([action*="/settings/policies/actions"]) li.Box-row:has(> input[name="allowed_events[]"]) > span.wb-break-word:not(:has(> button))'
+    'form:not([action*="/settings/policies/actions"]):not([action*="pull_request"]):not([action*="pull-request"]) li.Box-row:has(> input[name="allowed_events[]"]) > span.wb-break-word:not(:has(> button))'
   ]
 } satisfies PageDictionary

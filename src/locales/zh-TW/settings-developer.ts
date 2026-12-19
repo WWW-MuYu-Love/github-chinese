@@ -1,5 +1,6 @@
 import type { PageDictionary } from '../../core/types'
 import { mergeDictionaries } from './helpers'
+import auditActions from './org-settings/audit-actions'
 import applications from './settings-developer/applications'
 import apps from './settings-developer/apps'
 import codeSecurity from './settings-developer/code-security'
@@ -29,6 +30,7 @@ export default mergeDictionaries(
   copilot,
   logs,
   auditEvents,
+  auditActions,
   applications,
   apps,
   tokens,

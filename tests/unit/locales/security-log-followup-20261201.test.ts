@@ -220,6 +220,7 @@ describe.each([
       .replace('<th>actor</th>', `<th>${locale.language === '简体' ? '参与者' : '參與者'}</th>`)
       .replace('<th>action</th>', '<th>操作</th>')
       .replace('<th>status</th>', `<th>${locale.language === '简体' ? '状态' : '狀態'}</th>`)
+      .replace('<th>enabled</th>', `<th>${locale.language === '简体' ? '已启用' : '已啟用'}</th>`)
     // 后续插入的用户内容与初始化时的原始字段表遵循同样的保护。
     $('#code').textContent = message
     $('#markdown').textContent = message

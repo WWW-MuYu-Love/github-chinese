@@ -123,7 +123,7 @@ describe.each([
     expect(document.body.innerHTML).toBe(html)
   })
 
-  it('只翻译审核详情表的表头和 events 白名单值，保留原始配置和未知事件', () => {
+  it('只翻译审核详情表的表头、events 白名单值与布尔空值，保留原始配置和未知事件', () => {
     const rows = fields.map(([key, value]) => `<tr><th>${key}</th><td>${value}</td></tr>`).join('')
     const html = `<table class="entry-details-table"><tbody>${rows}<tr><th>events</th><td>unknown, meta</td></tr></tbody></table>`
     const t = start(audit, html)
@@ -131,7 +131,15 @@ describe.each([
     fields.forEach(([key, value, zh, tw], i) => {
       expect(cells[i]!.firstElementChild!.textContent).toBe(cn ? zh : tw)
       expect(cells[i]!.lastElementChild!.innerHTML).toBe(
-        key === 'events' ? (cn ? '安装目标、元数据、安全公告' : '安裝目標、中繼資料、安全性公告') : value
+        key === 'events'
+          ? cn
+            ? '安装目标、元数据、安全公告'
+            : '安裝目標、中繼資料、安全性公告'
+          : value === 'none'
+            ? cn
+              ? '无'
+              : '無'
+            : value
       )
     })
     expect(cells[fields.length]!.lastElementChild!.textContent).toBe('unknown, meta')

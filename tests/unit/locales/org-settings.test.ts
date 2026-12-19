@@ -50,6 +50,10 @@ interface RegExpCase {
 /** 按词典中的正则顺序排列，每条正则至少一个正例、一个反例 */
 const REGEXP_CASES: readonly RegExpCase[] = [
   {
+    hits: [['Starting January 14, 2027, Default uses Adaptive instead of Balanced.', '自2027年1月14日起，默认使用自适应而非均衡。']],
+    misses: ['Starting January 14, 2027, Default uses Adaptive.']
+  },
+  {
     hits: [
       ['1 day left', '还剩 1 天'],
       ['18 days left to try out Enterprise and GitHub Advanced Security features.', '企业版和 GitHub 高级安全功能的试用期还剩 18 天。']
@@ -1985,7 +1989,21 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     ],
     misses: ['org-config updated to default configuration for repositories']
   },
-  { hits: [['Created on December 10, 2026', '于 2026年12月10日创建']], misses: ['Created on'] }
+  { hits: [['Created on December 10, 2026', '于 2026年12月10日创建']], misses: ['Created on'] },
+  {
+    hits: [
+      ['action:business.add_admin', '操作：企业：添加管理员'],
+      ['action:user.change_password', '操作：用户：更改密码']
+    ],
+    misses: ['action:unknown']
+  },
+  {
+    hits: [
+      ['business.add_admin', '企业：添加管理员'],
+      ['user.change_password', '用户：更改密码']
+    ],
+    misses: ['unknown']
+  }
 ]
 
 /** 合并进来的存储库设置规则集词典，顺序与 org-settings.ts 的合并顺序一致 */

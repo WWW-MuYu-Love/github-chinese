@@ -88,7 +88,11 @@ describe.each([
 ] as const)('安全日志补充详情字段（$name）', locale => {
   function expectedValue(key: string, source: string): string {
     const found = ENUMS.find(([field, value]) => field === key && value === source)
-    return found ? (locale.column === 1 ? found[2] : found[3]) : source
+    if (found) return locale.column === 1 ? found[2] : found[3]
+    if (source === 'true') return '是'
+    if (source === 'false') return '否'
+    if (source === 'nil' || source === 'none') return locale.none
+    return source
   }
 
   it.each(FIELDS)('%s 字段名译出，值按字段含义处理，停用恢复原文和节点', (key, cn, tw, source) => {
@@ -104,18 +108,19 @@ describe.each([
     expect(nodesWithin(document.body)).toEqual(nodes)
   })
 
-  it.each(ENUMS)('%s=%s 仅在对应字段译出，actor/name 的同名值保留', (key, source, cn, tw) => {
+  it.each(ENUMS)('%s=%s 按字段译出，actor/name 的同名布尔值按值匹配', (key, source, cn, tw) => {
     document.body.innerHTML = table(row(key, source) + row('actor', source, 'actor') + row('name', source, 'name'))
     const original = document.body.innerHTML
     const t = start(locale.bundle)
+    const expected = source === 'true' ? '是' : source === 'false' ? '否' : source
     expect($('#field td').textContent).toBe(locale.column === 1 ? cn : tw)
-    expect($('#actor td').textContent).toBe(source)
-    expect($('#name td').textContent).toBe(source)
+    expect($('#actor td').textContent).toBe(expected)
+    expect($('#name td').textContent).toBe(expected)
     t.stop()
     expect(document.body.innerHTML).toBe(original)
   })
 
-  it('权限、定价 ID、应用名和非枚举数据不进入通用词典', () => {
+  it('权限、定价 ID、应用名和非枚举数据不进入通用词典，布尔空值按值匹配', () => {
     const fields = [
       ['requested_permissions', '{"contents":"read","metadata":"read"}'],
       ['revoked_permissions', '{"actions":"write"}'],
@@ -138,7 +143,9 @@ describe.each([
     document.body.innerHTML = table(fields.map(([key, value], index) => row(key, escape(value), 'field-' + index)).join(''))
     const original = document.body.innerHTML
     const t = start(locale.bundle)
-    fields.forEach(([, value], index) => expect($('#field-' + index + ' td').textContent).toBe(value))
+    fields.forEach(([, value], index) =>
+      expect($('#field-' + index + ' td').textContent).toBe(value === 'nil' ? locale.none : value)
+    )
     t.stop()
     expect(document.body.innerHTML).toBe(original)
   })
@@ -160,7 +167,7 @@ describe.each([
     expect(document.body.innerHTML).toBe(original)
   })
 
-  it('原生 nil 占位符与空字段、零值、字面 nil 分开处理', () => {
+  it('原生 nil 占位符、字面 nil 与空字段、零值分别处理', () => {
     document.body.innerHTML = table(
       row('expires_at', '<em>nil</em>', 'expiry') +
         row('hashed_token', '<em>nil</em>', 'hash') +
@@ -175,7 +182,7 @@ describe.each([
     const t = start(locale.bundle)
     expect($('#expiry em').textContent).toBe(locale.none)
     expect($('#hash em').textContent).toBe(locale.none)
-    expect($('#literal td').textContent).toBe('nil')
+    expect($('#literal td').textContent).toBe(locale.none)
     for (const id of ['requested', 'revoked', 'customer']) expect($('#' + id + ' td').childNodes.length).toBe(0)
     expect($('#old-expiry td').textContent).toBe('0')
     expect($('#amount td').textContent).toBe('0')
@@ -242,7 +249,7 @@ describe.each([
     header.data = 'actor'
     await settle()
     expect($('#field th').textContent).toBe(locale.actor)
-    expect($('#field td').textContent).toBe(source)
+    expect($('#field td').textContent).toBe(source === 'true' ? '是' : source === 'false' ? '否' : source)
     header.data = key
     await settle()
     expect($('#field td').textContent).toBe(locale.column === 1 ? cn : tw)
@@ -263,8 +270,16 @@ describe.each([
       t.setLocale(createMatcher(bundle), language)
       FIELDS.forEach(([key, cn, tw, source], index) => {
         const found = ENUMS.find(([field, value]) => field === key && value === source)
+        const universal =
+          source === 'true'
+            ? '是'
+            : source === 'nil'
+              ? column === 1
+                ? '无'
+                : '無'
+              : source
         expect($('#field-' + index + ' th').textContent).toBe(column === 1 ? cn : tw)
-        expect($('#field-' + index + ' td').textContent).toBe(found ? found[column + 1] : source)
+        expect($('#field-' + index + ' td').textContent).toBe(found ? found[column + 1] : universal)
       })
       expect(nodesWithin(document.body)).toEqual(nodes)
     }

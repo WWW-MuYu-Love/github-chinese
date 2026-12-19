@@ -19,6 +19,13 @@ const DEPENDABOT_RULE: Readonly<Record<string, string>> = { 'Dismiss package mal
 /** 事件摘要中的动作，不作为可误中用户名或时间片段的短词条收录。 */
 const CODESPACE_ACTION: Readonly<Record<string, string>> = { Created: '创建了', Started: '启动了', Stopped: '停止了', Deleted: '删除了' }
 const BUDGET_ACTION: Readonly<Record<string, string>> = { created: '创建了', updated: '更新了', deleted: '删除了' }
+/** 组织级项目基本角色的取值 */
+const PROJECT_ROLE: Readonly<Record<string, string>> = {
+  none: '无',
+  project_reader: '项目读取者',
+  project_writer: '项目写入者',
+  project_admin: '项目管理员'
+}
 
 /**
  * 审核日志事件说明：组织审核日志（/organizations/<组织>/settings/audit-log）与个人安全日志（/settings/security-log）共用。
@@ -59,6 +66,9 @@ export default {
       {
         'no entities': '无实体',
         'all entities': '所有实体',
+        'no repositories': '无存储库',
+        'selected repositories': '选定的存储库',
+        'all repositories': '所有存储库',
         public: '公共',
         private: '专用',
         internal: '内部'
@@ -66,7 +76,43 @@ export default {
     ],
     ['.audit-log-details-cont > .actor-and-action + div .context', { 'Agent Secrets': '智能体机密' }],
     // 动作与组织名分属两个 context 元素，不能把链接中的同名用户当成动作。
-    ['.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))', { Prevented: '已禁止' }],
+    [
+      '.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))',
+      { Prevented: '已禁止', Allowed: '已允许' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.set_actions_fork_pr_approvals_policy"]) > .actor-and-action + div > span.context:not(:has(a))',
+      {
+        'all outside collaborators': '所有外部协作者',
+        'first-time contributors': '首次贡献者',
+        'first-time contributors new to GitHub': 'GitHub 新用户中的首次贡献者',
+        'users without write access': '没有写入权限的用户'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Aorg.code_quality_entity_policy_update"], [href*="action%3Aorg.code_quality_access_policy_update"], [href*="action%3Arepo.code_quality_entity_policy_update"])) > .actor-and-action + div > span.context',
+      { true: '是', false: '否' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Arepo.set_fork_pr_workflows_policy"]) > .actor-and-action + div > span.context',
+      { 'DISABLED.': '已禁用。', 'ENABLED.': '已启用。', DISABLED: '已禁用', ENABLED: '已启用' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.update_repo_self_hosted_runners_policy"]) > .actor-and-action + div > span.context',
+      { all: '全部', selected: '选定' }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Ahook.create"], [href*="action%3Ahook.config_changed"])) > .actor-and-action + div > span.context',
+      {
+        webhook: 'Web 钩子',
+        push: '推送',
+        'installation_target, meta, security_advisory': '安装目标、元数据、安全公告'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(> .actor-and-action .audit-type a:is([href*="action%3Abilling.budget_create"], [href*="action%3Abilling.budget_update"], [href*="action%3Abilling.budget_delete"])) > .actor-and-action + div > span.context',
+      { PreventFurtherUsage: '阻止继续使用', ProductPricing: '产品计费', BundlePricing: '组合计费' }
+    ],
     ['.audit-log-details-cont > .actor-and-action + div', { in: '在' }],
     // 仅由详情表白名单处理器读取；字段值不能进入通用词典遍历。
     [
@@ -167,6 +213,7 @@ export default {
         old_color: '原颜色',
         old_description: '原描述',
         old_enabled: '原启用状态',
+        enabled: '已启用',
         old_issue_type_name: '原议题类型名称',
         enablement: '启用状态',
         business: '企业',
@@ -184,6 +231,9 @@ export default {
         old_login: '原登录名',
         old_permission: '原权限',
         permission: '权限',
+        new_project_base_role: '新的项目基本角色',
+        old_project_base_role: '原项目基本角色',
+        reason: '原因',
         visibility: '可见性',
         blocked_user: '被阻止的用户',
         oauth_application: 'OAuth 应用',
@@ -276,6 +326,11 @@ export default {
         PreventFurtherUsage: '阻止继续使用',
         ProductPricing: '产品计费',
         BundlePricing: '组合计费',
+        project_admin: '项目管理员',
+        project_writer: '项目写入者',
+        project_reader: '项目读取者',
+        repo_archived: '存储库已存档',
+        form: '表单',
         'installation_target, meta, security_advisory': '安装目标、元数据、安全公告',
         // 由计算机规格的数字槽位填充，普通文本不按这些片段拆译。
         '{} cores, {} GB RAM, {} GB storage': '{} 核心、{} GB 内存、{} GB 存储空间'
@@ -285,8 +340,9 @@ export default {
   mergeText: ['.audit-log-details-cont > .actor-and-action + div'],
   regexp: [
     [
-      /^Copilot cloud agent repository access updated to (enable|disable) access to all repositories by ([\w-]+)\.$/,
-      (_, action: string, login: string) => `${login} 已${action === 'enable' ? '启用' : '禁用'} Copilot 云端智能体对所有存储库的访问权限。`
+      /^Copilot cloud agent repository access updated to (enable|disable) access to (all|selected) repositories by ([\w-]+)\.$/,
+      (_, action: string, scope: string, login: string) =>
+        `${login} 已${action === 'enable' ? '启用' : '禁用'} Copilot 云端智能体对${scope === 'selected' ? '选定' : '所有'}存储库的访问权限。`
     ],
     [/^Updated (.+?) in (.+?) organization$/, '更新了 $1，所属组织为 $2'],
     [/^Created (.+?) in (.+?) organization$/, '创建了 $1，所属组织为 $2'],
@@ -349,6 +405,17 @@ export default {
     ],
     ['Updated Actions access permissions from {} to all entities for {}', '将操作访问权限从 {} 更新为所有实体 适用于 {}'],
     ['Updated Actions access permissions from {} to no entities for {}', '将操作访问权限从 {} 更新为无实体 适用于 {}'],
+    [
+      'Updated Codespaces access to disabled on all internal and private repositories in {}',
+      '已将所有内部和专用存储库的代码空间访问权限更新为已禁用 适用于 {}'
+    ],
+    ['Members can no longer view dependency insights in the {} organization.', '成员不能再查看 {} 组织中的依赖项洞察。'],
+    ['Members can no longer delete or transfer repositories in the {} organization.', '成员不能再删除或转让 {} 组织中的存储库。'],
+    ['Disabled members from changing repository visibilities in the {} organization.', '已禁止成员更改 {} 组织中的存储库可见性。'],
+    ['Repository admins can no longer install GitHub Apps for their repositories in {}', '存储库管理员不能再为其存储库安装 GitHub 应用 适用于 {}'],
+    ['App access requests are now disabled for everyone in {}', '现已禁止所有人申请应用访问请求 适用于 {}'],
+    ['App access requests are now limited to members only in {}', '应用访问请求现在仅限成员提出 适用于 {}'],
+    ['Members can no longer publish public GitHub Pages in the {} organization.', '成员不能再发布 {} 组织中的公共 GitHub 页面。'],
     ['canceled invitation for {} to {}', '取消了向 {} 发出的邀请 所属存储库为 {}'],
     ['invited {} to {}', '邀请了 {} 加入 {}'],
     ['Transferred {} to {}', '将 {} 转移至 {}'],
@@ -363,6 +430,11 @@ export default {
     [/^Removed the \{\} secret (COPILOT_MCP_[A-Z0-9_]+)$/, '移除了 {} 中的机密 $1'],
     ['Removed the {} secret {}', '移除了 {} 中的机密 {}'],
     ['Updated immutable releases settings policy from {} to {} for {}', '已将不可变发行版设置策略从 {} 更新为 {} 所属组织为 {}'],
+    [
+      /^Updated organization-wide project base role from (\w+) to (\w+) for \{\}$/,
+      (_: string, from: string, to: string) =>
+        `已将组织级项目基本角色从 ${PROJECT_ROLE[from] ?? from} 更改为 ${PROJECT_ROLE[to] ?? to}，适用于 {}`
+    ],
 
     // 组织审核日志事件：组织名和配置名由链接或 span 单独承载，整句翻译以正确处理介词 in。
     ['Updated {} in {} organization', '更新了 {} 所属组织为 {}'],
@@ -401,10 +473,6 @@ export default {
       'Allowed the creation of only public and private repositories by members of the {} organization',
       '允许 {} 组织的成员仅创建公共和专用存储库'
     ],
-    [
-      'Changed the base repository permission setting from {} to {} for the {} organization.',
-      '已将 {} 组织的基本存储库权限设置从 {} 更改为 {}。'
-    ],
     ['Removed themselves as a moderator for the {} organization', '已将自己从 {} 组织的版主中移除'],
     ['Added themselves as a moderator for the {} organization', '已将自己添加为 {} 组织的版主'],
     ['Unblocked {} from the {} organization', '将 {} 从 {} 组织中取消阻止'],
@@ -429,6 +497,8 @@ export default {
     ],
 
     ['Updated the {} issue type in the {} organization.', '更新了议题类型 {}，所属组织为 {}。'],
+    ['Created the {} issue type in the {} organization.', '创建了议题类型 {}，所属组织为 {}。'],
+    ['Deleted the {} issue type in the {} organization.', '删除了议题类型 {}，所属组织为 {}。'],
     ['Deleted the label {}', '删除了标签 {}'],
     // 代码空间与页面站点：末尾链接后不一定有文本节点，译文全部放在链接前。
     ['Created codespace for {}', '创建了以下存储库的代码空间 {}'],
@@ -525,6 +595,10 @@ export default {
     ['Uninstalled {} for {}', '卸载了 {} 于 {}'],
     ['Set policy to default workflow token can create or approve PR to true for {}', '为 {} 允许默认工作流令牌创建或批准拉取请求'],
     ['Set policy to default workflow token permission to write for {}', '为 {} 将默认工作流令牌权限策略设为读写'],
+    ['Updated Code Quality entity policy to {} for {}', '已将代码质量实体策略设为 {} 适用对象为 {}'],
+    // 真实页面里 true/false 与审批策略取值是普通文本，不是元素槽位。
+    ['Updated Code Quality entity policy to true for {}', '已将代码质量实体策略设为是 适用对象为 {}'],
+    ['Updated Code Quality entity policy to false for {}', '已将代码质量实体策略设为否 适用对象为 {}'],
     [
       'Set policy to require approval for private fork pull request workflows from {} for {}.',
       '将策略设为来自 {} 的专用复刻拉取请求工作流需经批准，适用于 {}。'
@@ -532,6 +606,26 @@ export default {
     [
       'Set policy to require approval for fork pull request workflows from {} for {}.',
       '将策略设为来自 {} 的复刻拉取请求工作流需经批准，适用于 {}。'
+    ],
+    [
+      'Set policy to require approval for private fork pull request workflows from all outside collaborators for {}.',
+      '将策略设为来自所有外部协作者的专用复刻拉取请求工作流需经批准，适用于 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from all outside collaborators for {}.',
+      '将策略设为来自所有外部协作者的复刻拉取请求工作流需经批准，适用于 {}。'
+    ],
+    [
+      'Set policy to require approval for private fork pull request workflows from first-time contributors for {}.',
+      '将策略设为来自首次贡献者的专用复刻拉取请求工作流需经批准，适用于 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from first-time contributors for {}.',
+      '将策略设为来自首次贡献者的复刻拉取请求工作流需经批准，适用于 {}。'
+    ],
+    [
+      'Set policy to require approval for fork pull request workflows from first-time contributors new to GitHub for {}.',
+      '将策略设为来自 GitHub 新用户中的首次贡献者的复刻拉取请求工作流需经批准，适用于 {}。'
     ],
     ['Set fork pull request workflows policy to {}', '将复刻拉取请求工作流策略设为 {}'],
     ['Set artifact and log retention duration to {}', '将产物和日志保留期限设为 {}'],
@@ -569,6 +663,8 @@ export default {
     ['Stopped allowing themselves to use Codespaces for the {} organization', '不再允许自己在 {} 组织中使用代码空间'],
     ['Created custom property {}', '创建了自定义属性 {}'],
     ['Deleted custom property {}', '删除了自定义属性 {}'],
+    ['Updated custom property {}', '已更新自定义属性 {}'],
+    ['Added custom property {} to OIDC token claims', '已将自定义属性 {} 添加到 OIDC 令牌声明'],
     // 成员权限、版主、组织角色（槽位：成员或团队、角色、组织）
     ['Added themselves as a moderator for the {} organization', '将自己添加为 {} 组织的版主'],
     ['Removed themselves as a moderator for the {} organization', '将自己从 {} 组织的版主中移除'],
@@ -586,6 +682,13 @@ export default {
       '{} the creation of only public and private repositories by members of the {} organization',
       '{} {} 组织的成员仅可创建公共和专用存储库'
     ],
+    ['{} the creation of only internal repositories by members of the {} organization', '{} {} 组织的成员仅创建内部存储库'],
+    [
+      '{} the creation of only public and internal repositories by members of the {} organization',
+      '{} {} 组织的成员仅创建公共和内部存储库'
+    ],
+    ['{} members to invite outside collaborators to repositories in the {} organization', '{} {} 组织的成员邀请外部协作者加入存储库'],
+    ['Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.', '只有至少拥有 {} 组织中存储库分类权限的用户才能在这些存储库中创建新讨论。'],
     [
       'Changed the base repository permission setting from {} to {} for the {} organization.',
       '将基本存储库权限设置从 {} 更改为 {}，适用于 {} 组织。'
@@ -602,7 +705,8 @@ export default {
     ['Created the team {}', '创建了团队 {}'],
     ['Renamed organization from {} to {}', '将组织从 {} 重命名为 {}'],
     ['Created the ruleset {} in {}', '创建了规则集 {} 于 {}'],
-    ['Updated Codespaces ownership to User in {}', '在 {} 中将代码空间所有权更新为用户'],
+    ['Updated Codespaces ownership to User in {}', '将代码空间所有权更新为用户 适用于 {}'],
+    ['Updated Codespaces ownership to Organization in {}', '将代码空间所有权更新为组织 适用于 {}'],
     ['Created the {} organization', '创建了 {} 组织'],
     ['Added themselves to the {} organization with {} permission', '将自己添加到 {} 组织并获得 {} 权限'],
     ['Created the label {}', '创建了标签 {}'],

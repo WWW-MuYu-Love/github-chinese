@@ -1,3 +1,4 @@
+import { DATE_SOURCE, translateDate } from '../helpers'
 import type { PageDictionary } from '../../../core/types'
 
 // 同时保留筛选框提示中两种拼写的原始查询值。
@@ -42,6 +43,14 @@ export const alertFilterDescriptions: Readonly<Record<string, string>> = {
 /** 企业安全概览、扫描指标、覆盖范围和风险。 */
 export default {
   scoped: {
+    Total: '總計',
+    'Number of open alerts': '未解決的警示數',
+    day: '天',
+    'Net alert activity': '警示淨變化',
+    'Data unavailable': '資料無法使用',
+    'No data exists for this metric with the given filters.': '目前篩選條件下沒有此指標的資料。',
+    'AI Scan findings with an accepted autofix out of all findings with a suggested autofix':
+      '所有提供自動修正建議的 AI 掃描問題中已採用自動修正的問題',
     'Organization repositories are only shown for organizations where you have permissions to fully manage code security.':
       '僅顯示你有權完整管理程式碼安全性的組織中的儲存庫。',
     'Repositories are shown only for organizations where you are an owner or security manager.':
@@ -227,6 +236,13 @@ export default {
     ]
   ],
   regexp: [
+    [
+      new RegExp('^(' + DATE_SOURCE + ') - (' + DATE_SOURCE + ')$'),
+      (_, from: string, to: string) => translateDate(from) + ' - ' + translateDate(to)
+    ],
+    [/^< (\d[\d,]*) days$/, '少於 $1 天'],
+    [/^(\d[\d,]*)\+ days$/, '$1 天以上'],
+    [/^(\d[\d,]*) - (\d[\d,]*) days$/, '$1 - $2 天'],
     [/^(\d+(?:\.\d+)?%) enabled$/, '已啟用 $1'],
     [/^(\d+(?:\.\d+)?%) of pull request alerts have an autofix suggestion$/, '拉取請求中有 $1 的警示有自動修正建議'],
     [/^(\d+(?:\.\d+)?%) of alerts detected in pull requests were fixed$/, '拉取請求中偵測到的警示有 $1 已修復'],

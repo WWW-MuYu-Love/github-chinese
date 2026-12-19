@@ -15,6 +15,7 @@ const ROW_ACTION: Readonly<Record<string, string>> = {
  */
 export default {
   static: {
+    'There are no organization variables available to this repository.': '此存储库没有可用的组织变量。',
     // 操作机密和变量
     'New repository secret': '新建存储库机密',
     'New repository variable': '新建存储库变量',

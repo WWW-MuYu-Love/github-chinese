@@ -224,6 +224,7 @@ export default {
     'dependencies and build outputs to improve workflow execution time.': '依赖项和构建输出，以缩短工作流执行时间。'
   },
   scoped: {
+    'Runners can be used by private and internal repositories.': '运行器可供专用和内部存储库使用。',
     'Restore the policy to this version': '将策略恢复到此版本',
     'New Runner Group': '新建运行器组',
 

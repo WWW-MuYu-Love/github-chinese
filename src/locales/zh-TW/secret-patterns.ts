@@ -4,6 +4,10 @@ import type { PageDictionary } from '../../core/types'
 export default {
   ignore: ['#generate-expressions-sidebar .js-generated-expression'],
   scoped: {
+    'In progress': '進行中',
+    'Dry run in progress': '試執行進行中',
+    'Nothing to display yet. Click refresh above to check again': '目前沒有內容可顯示。按一下上方的重新整理以再次檢查',
+    'Unpublished pattern': '未發佈的模式',
     'Edit pattern': '編輯模式',
     'Showing all time activity.': '顯示所有時間的活動。',
     'View open alerts': '檢視未解決的警示',
@@ -112,6 +116,15 @@ export default {
     'Alert insights': '警示分析',
     'to learn more about its performance.': '以了解其表現。'
   },
+  inline: [
+    [
+      'Publishing will scan all repositories with secret scanning enabled and alert {} related users. Broad patterns may cause significant noise.',
+      '發佈後，將掃描所有已啟用機密掃描的儲存庫，並向{}相關使用者傳送警示。過於寬泛的模式可能產生大量雜訊。'
+    ]
+  ],
+  contextual: [
+    ['#custom-pattern-form-frame p.color-fg-muted.f5 > b, .js-custom-secret-scanning-pattern-form p.color-fg-muted.f5 > b', { all: '所有' }]
+  ],
   regexp: [
     [/^(\d[\d,]*) patterns?$/, '$1 個模式'],
 

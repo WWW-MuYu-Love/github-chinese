@@ -4,7 +4,8 @@ import type { PageDictionary } from '../../../core/types'
 export default {
   ignore: [
     '.audit-log-details-cont > .actor-and-action + div a',
-    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
+    '.audit-log-details-cont:has(a[href*="action%3Aorg.add_member"]) > .actor-and-action + div > span.context:not(:last-child)',
+    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"], [href*="action%3Aorg.add_member"], [href*="action%3Adependabot_repository_access.default_access_level_updated"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
   ],
   scoped: {
     'Log streaming': '日志流式传输',
@@ -21,6 +22,30 @@ export default {
     'Enable API Request Events': '启用 API 请求事件'
   },
   contextual: [
+    [
+      '.entry-details-table td > strong',
+      {
+        'members:': '成员：',
+        'actions:': '操作：',
+        'checks:': '检查：',
+        'contents:': '内容：',
+        'issues:': '议题：',
+        'metadata:': '元数据：',
+        'packages:': '软件包：',
+        'pull_requests:': '拉取请求：',
+        'statuses:': '状态：',
+        'vulnerability_alerts:': '漏洞警报：',
+        'workflows:': '工作流：'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(a[href*="action%3Aorg.add_member"]) > .actor-and-action + div > span.context:last-child',
+      { admin: '管理员', member: '成员' }
+    ],
+    [
+      '.audit-log-details-cont:has(a[href*="action%3Adependabot_repository_access.default_access_level_updated"]) > .actor-and-action + div > span.context:not(:has(a))',
+      { public: '公共', internal: '内部', 'public and internal': '公共和内部' }
+    ],
     [
       '.audit-log-details-cont:has(.audit-type a[href*="action%3Aenterprise_announcement.create"]) > .actor-and-action + div > code',
       { true: '是', false: '否', none: '无' }
@@ -71,6 +96,19 @@ export default {
     [
       '.audit-log-details-cont > .actor-and-action + div',
       {
+        'Modified the org-level custom pattern': '已修改组织级自定义模式',
+        'in the': '位于',
+        Canceled: '已取消',
+        '’s invitation to the': '的邀请加入',
+        'organization as member': '组织的成员',
+        'were created': '已创建',
+        'organization with': '组织并授予',
+        permission: '权限',
+        'Updated repositories that Dependabot can access': '已更新 Dependabot 可以访问的存储库',
+        'Repositories were automatically added to the': '存储库已自动添加到',
+        'integration.': '集成。',
+        The: '该',
+        'app was installed automatically.': '应用已自动安装。',
         'Created an SSH certificate authority for the': '已创建 SSH 证书颁发机构 组织为',
         'with fingerprint': '指纹为',
         'Disabled the SSH certificate requirement for Git authentication for': '已禁用 Git 身份验证的 SSH 证书要求 组织为',
@@ -221,13 +259,32 @@ export default {
         users_removed_count: '已移除的用户数',
         ip_allow_list_entry: 'IP 允许列表条目',
         actor_is_agent: '参与者是智能体',
-        organization_upgrade: '组织升级'
+        organization_upgrade: '组织升级',
+        permissions: '权限',
+        invitation_id: '邀请 ID',
+        alert_numbers: '警报编号',
+        commit_oid: '提交 OID',
+        ref: '引用',
+        trigger_id: '触发器 ID',
+        access_level: '访问级别',
+        members: '成员',
+        actions: '操作',
+        checks: '检查',
+        contents: '内容',
+        issues: '议题',
+        metadata: '元数据',
+        packages: '软件包',
+        pull_requests: '拉取请求',
+        statuses: '状态',
+        vulnerability_alerts: '漏洞警报',
+        workflows: '工作流'
       }
     ],
     [
       '.entry-details-table td',
       {
         organization: '组织',
+        public_and_internal: '公共和内部',
         unverified: '未验证',
         private_internal: '专用和内部',
         public_internal: '公共和内部',
@@ -255,6 +312,16 @@ export default {
     ]
   ],
   inline: [
+    ['Modified the org-level custom pattern {} in the {} organization', '已修改组织级自定义模式 {} 所属组织为 {}'],
+    ['Canceled {}’s invitation to the {} organization', '已取消邀请 {} 加入组织 {}'],
+    ['Code scanning alerts {} were created', '已创建代码扫描警报 {}'],
+    ['Added {} to the {} organization with {} permission', '已将 {} 添加到组织 {} 并授予{}权限'],
+    [
+      'Dependabot can now read contents from all {} repositories for the {} organization',
+      'Dependabot 现在可以读取所有{}存储库的内容 所属组织为 {}'
+    ],
+    ['Repositories were automatically added to the {} integration.', '存储库已自动添加到 {} 集成。'],
+    ['The {} app was installed automatically.', '已自动安装 {} 应用。'],
     ['Published the org-level custom pattern {} in the {} organization', '已发布组织级自定义模式 {} 所属组织为 {}'],
     ['Created the org-level custom pattern {} in the {} organization', '已创建组织级自定义模式 {} 所属组织为 {}'],
     ['Deleted the repo-level custom pattern {} in {}', '已删除存储库级自定义模式 {} 所属存储库为 {}'],

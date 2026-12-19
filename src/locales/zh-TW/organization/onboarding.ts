@@ -4,6 +4,14 @@ import { DATE_SOURCE, translateDate, formatDate } from '../helpers'
 /** 組織入門、邀請和成員狀態；顯示名稱可以包含空格，使用者名稱和自訂名稱保持原樣。 */
 export default {
   scoped: {
+    'Some invalid users were selected. Members who have been granted membership through an enterprise team cannot be converted to outside collaborators.':
+      '選取了部分無效使用者。透過企業團隊取得成員身分的成員無法轉換為外部共同作業者。',
+    'Can see every member and non-secret team in the organization.': '可以查看組織中的所有成員和非秘密團隊。',
+    'Can see every member and non-secret team in the organization': '可以查看組織中的所有成員和非秘密團隊',
+    'No verified or approved domain email': '沒有已驗證或已核准網域的電子郵件地址',
+    'Membership:': '成員身分：',
+    'on this repository': '在此儲存庫中',
+    'GitHub · Where software is built': 'GitHub · 打造軟體的平台',
     'You can invite an existing member of your enterprise without using a seat .': '你可以邀請企業的現有成員，無須使用名額。',
     'You can invite an existing member of your enterprise without using a seat.': '你可以邀請企業的現有成員，無須使用名額。',
     'The demo repository for your task could not be created. Please try again later.': '無法建立工作的示範儲存庫。請稍後再試。',
@@ -19,6 +27,10 @@ export default {
     '2FA requirements for GitHub contributors.': 'GitHub 參與者的雙因素驗證要求。'
   },
   regexp: [
+    [/^Made ([\w-]+) an owner\.$/, '已將 $1 設為擁有者。'],
+    [/^invitation to ([\w.-]+)$/, '加入 $1 的邀請'],
+    [/^Granted by direct assignment and (.+?) team$/, '透過直接指派和 $1 團隊授與'],
+    [/^([\w-]+)(?:['’]|&#39;)s access for ([\w.-]+)$/, '$1 在 $2 的存取權限'],
     [
       new RegExp('^Posted to ([\\w.-]+) on (' + DATE_SOURCE + ')$'),
       (_, org: string, date: string) => translateDate(date) + '發布到 ' + org

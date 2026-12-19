@@ -3,10 +3,10 @@ import { DATE_SOURCE, MONTH_SOURCE, joinCjk, translateTime } from '../helpers'
 import { WEEKDAY_DATE_SOURCE, translateTokenDate } from '../settings-developer/tokens'
 
 /** 账单图表的完整日期允许省略星期后的逗号；纯年份只在账单句型中转换。 */
-const BILLING_FULL_DATE_SOURCE = `(?:${WEEKDAY_DATE_SOURCE.replace(', ', ',? ')}|${MONTH_SOURCE} \\d{1,2} \\d{4}|${DATE_SOURCE})`
+export const BILLING_FULL_DATE_SOURCE = `(?:${WEEKDAY_DATE_SOURCE.replace(', ', ',? ')}|${MONTH_SOURCE} \\d{1,2} \\d{4}|${DATE_SOURCE})`
 const BILLING_DATE_SOURCE = `(?:${BILLING_FULL_DATE_SOURCE}|\\d{4})`
 
-function billingDate(date: string): string {
+export function billingDate(date: string): string {
   if (/^\d{4}$/.test(date)) return `${date}年`
   return translateTokenDate(date.replace(/^([A-Za-z]+) (?=[A-Za-z])/, '$1, ').replace(/^([A-Za-z]+ \d{1,2}) (\d{4})$/, '$1, $2'))
 }
@@ -49,9 +49,9 @@ const USAGE_SERIES: Readonly<Record<string, string>> = {
   Spark: 'Spark',
   Sandbox: '沙箱'
 }
-const USAGE_SERIES_SOURCE = `(?:${Object.keys(USAGE_SERIES).join('|')}|Actions (?:Linux|Windows|macOS)(?: (?:Advanced|ARM|GPU))? \\d+-core|Codespaces compute \\d+-core|[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+)`
+export const USAGE_SERIES_SOURCE = `(?:${Object.keys(USAGE_SERIES).join('|')}|Actions (?:Linux|Windows|macOS)(?: (?:Advanced|ARM|GPU))? \\d+-core|Codespaces compute \\d+-core|[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+)`
 
-function usageSeriesName(series: string): string {
+export function usageSeriesName(series: string): string {
   const core = /^(Actions (?:Linux|Windows|macOS)|Codespaces compute)(?: (Advanced|ARM|GPU))? (\d+)-core$/.exec(series)
   const tier = core?.[2] === 'Advanced' ? '進階' : core?.[2]
   return core

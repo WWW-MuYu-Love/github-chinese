@@ -80,6 +80,10 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   nav: [{ hits: [['Settings: octo-org/hello-world', '设置：octo-org/hello-world']], misses: ['Settings: hello-world'] }],
   general: [
     {
+      hits: [['Posted to octo-org on Jan 5, 2028', '2028年1月5日 发布到 octo-org']],
+      misses: ['Posted to octo-org on someday']
+    },
+    {
       hits: [
         [
           'Reference prefix must begin with a letter, Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or .-_+=:/#, and Target URL is missing a <num> token',
@@ -1220,6 +1224,15 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
     { hits: [['Unpublish octocat/hello-world', '取消发布 octocat/hello-world']], misses: ['Unpublish hello-world'] }
   ],
   pullPolicies: [
+    {
+      hits: [
+        [
+          'For a pull request from feature/search into main, the base branch is main.',
+          '从 feature/search 合并到 main 的拉取请求，其基础分支为 main。'
+        ]
+      ],
+      misses: ['For a pull request from feature/search into main, the base branch is release.']
+    },
     {
       hits: [
         ['0 pull request policies', '0 条拉取请求策略'],

@@ -266,7 +266,7 @@ export default {
     'New CA': '新建证书颁发机构',
     'Add CA': '添加证书颁发机构',
     'Require SSH Certificates': '要求使用 SSH 证书',
-    'I understand, please delete this CA': '我已了解，删除此 CA',
+    'I understand, please delete this CA': '我已了解，删除此证书颁发机构',
 
     // 身份验证安全：IP 允许列表
     'An IP allow list lets your organization limit access based on the IP address a person is accessing from.':
@@ -370,7 +370,18 @@ export default {
     'Cloud Security Alliance CAIQ self-assessment (CSA CAIQ - Level 1)': '云安全联盟 CAIQ 自评估 (CSA CAIQ - Level 1)'
   },
   scoped: {
-    'I understand, please delete this CA': '我已了解，删除此 CA',
+    'Enable SAML single sign-on': '启用 SAML 单一登录',
+    'in use by': '使用者为',
+    'Disable Code Security': '禁用代码安全',
+    'Remove from Code Security?': '从代码安全中移除？',
+    'Disabling Code Security will not affect your license usage.': '禁用代码安全不会影响许可证用量。',
+    'Remove from Secret Protection?': '从机密保护中移除？',
+    'Disabling Secret Protection will not affect your license usage.': '禁用机密保护不会影响许可证用量。',
+    'Remove repository': '移除存储库',
+    'Could not update Repository settings': '无法更新存储库设置',
+    Published: '已发布',
+    Unpublished: '未发布',
+    'I understand, please delete this CA': '我已了解，删除此证书颁发机构',
 
     'SSH certificate authority created': 'SSH 证书颁发机构已创建',
     'This is a list of SSH certificate authorities associated with this organization.': '以下是与此组织关联的 SSH 证书颁发机构。',
@@ -378,10 +389,10 @@ export default {
     "Require members and collaborators to use SSH certificates when accessing this organizations's repositories via Git. This will disable Git access using personal access tokens. Access by authorized third-party integrations will not be affected.":
       '要求成员和协作者通过 Git 访问此组织的存储库时使用 SSH 证书。这将禁止使用个人访问令牌通过 Git 访问。已授权第三方集成的访问不受影响。',
     'SSH certificate authority settings have been updated': 'SSH 证书颁发机构设置已更新',
-    'Are you sure you want to delete this CA?': '确定要删除此 CA 吗？',
+    'Are you sure you want to delete this CA?': '确定要删除此证书颁发机构吗？',
     'be undone. This will permanently delete the CA and if you’d like to use it in the future, you will need to upload it again.':
-      '撤销。这将永久删除此 CA，将来若要使用，需要重新上传。',
-    "Disable the 'Require SSH Certificate' feature before deleting the last CA": '删除最后一个 CA 前，请先禁用“要求 SSH 证书”功能',
+      '撤销。这将永久删除此证书颁发机构，将来若要使用，需要重新上传。',
+    "Disable the 'Require SSH Certificate' feature before deleting the last CA": '删除最后一个证书颁发机构前，请先禁用“要求 SSH 证书”功能',
     'SSH certificate authority destroyed': 'SSH 证书颁发机构已删除',
     'Openssh public key is already in use': 'OpenSSH 公钥已在使用',
     'Standard bill rate may not apply if a coupon or discount is available.': '如有优惠券或折扣，可能不适用标准费率。',
@@ -995,8 +1006,17 @@ export default {
   ],
   inline: [
     [
+      /^(\d[\d,]*) Secret Protection licenses? • (\d[\d,]*) Code Security licenses? in use by \{\}\.$/,
+      '$1 个机密保护许可证 • $2 个代码安全许可证，使用者为 {}。'
+    ],
+    [
+      /^(\d[\d,]*) (Secret Protection|Code Security) licenses? in use by \{\}\.$/,
+      (_, count: string, product: string) =>
+        count + ' 个' + (product === 'Secret Protection' ? '机密保护' : '代码安全') + '许可证，使用者为 {}。'
+    ],
+    [
       'This action {} be undone. This will permanently delete the CA and if you’d like to use it in the future, you will need to upload it again.',
-      '此操作{}撤销。这将永久删除此 CA，将来若要使用，需要重新上传。'
+      '此操作{}撤销。这将永久删除此证书颁发机构，将来若要使用，需要重新上传。'
     ],
 
     [

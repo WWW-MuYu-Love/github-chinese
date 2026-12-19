@@ -15,6 +15,7 @@ import privileges from './org-settings/privileges'
 import roles from './org-settings/roles'
 import secrets from './org-settings/secrets'
 import security from './org-settings/security'
+import securityFilters from './repo-settings/security-filters'
 import teams from './org-settings/teams'
 import thirdParty from './org-settings/third-party'
 import webhooks from './org-settings/webhooks'
@@ -47,6 +48,7 @@ export default mergeDictionaries(
   actions,
   webhooks,
   security,
+  securityFilters,
   secrets,
   thirdParty,
   developer,

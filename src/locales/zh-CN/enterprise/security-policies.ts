@@ -2,9 +2,18 @@ import type { PageDictionary } from '../../../core/types'
 import { mergeDictionaries } from '../helpers'
 import customPatterns from '../secret-patterns'
 
+const enterpriseSettingValue = 'div:has(> div > .advanced-filter-item-qualifier .octicon-globe) > div > .advanced-filter-item-value'
+
 /** 高级安全、机密保护、依赖项和代码质量策略。 */
 export default mergeDictionaries(customPatterns, {
   contextual: [
+    // 高级筛选器选中后的按钮与值列表独立于“添加筛选器”菜单。
+    ['button[data-telemetry-action="shared.filter.open_qualifier_menu"] [data-component="text"]', { 'GitHub default': 'GitHub 默认' }],
+    [enterpriseSettingValue + ' [data-component="text"]', { 'GitHub default': 'GitHub 默认' }],
+    [
+      'body:has(.advanced-filter-item-qualifier .octicon-globe):has(.advanced-filter-item-value[aria-expanded="true"]) [data-component="SelectPanel"] [role="listbox"][aria-multiselectable="true"] [role="option"] [data-component="ActionList.Item.Label"]',
+      { 'GitHub default': 'GitHub 默认' }
+    ],
     [
       '[role="menuitem"][data-telemetry-action="shared.filter.add_filter"] [data-component="ActionList.Item.Label"]',
       { 'GitHub default': 'GitHub 默认' }
@@ -26,7 +35,16 @@ export default mergeDictionaries(customPatterns, {
     ['a[data-telemetry-action="security.push_protection.select_native_tab"] [data-component="text"]', { Native: '原生' }],
     ['th[data-component="Table.Header"][role="columnheader"]', { 'GitHub default': 'GitHub 默认' }]
   ],
-  attributeRules: [['#pattern-configs-filter-results [role="option"]', 'aria-label', /^GitHub default, Filter$/, 'GitHub 默认，筛选器']],
+  attributeRules: [
+    ['#pattern-configs-filter-results [role="option"]', 'aria-label', /^GitHub default, Filter$/, 'GitHub 默认，筛选器'],
+    [
+      'button[data-telemetry-action="shared.filter.open_qualifier_menu"]',
+      'aria-label',
+      /^GitHub default, Qualifier (\d+)$/,
+      'GitHub 默认，限定符 $1'
+    ],
+    [enterpriseSettingValue, 'aria-label', /^GitHub default, Value (\d+)$/, 'GitHub 默认，值 $1']
+  ],
   scoped: {
     'Pattern configurations filter': '模式配置筛选器',
     'Exclude name': '排除名称',

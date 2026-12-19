@@ -33,6 +33,13 @@ interface RegExpCase {
 
 /** 按词典中的正则顺序排列，每条正则至少一个正例、一个反例 */
 const REGEXP_CASES: readonly RegExpCase[] = [
+  { hits: [['Made octocat an owner.', '已将 octocat 设为所有者。']], misses: ['Made octocat a reviewer.'] },
+  { hits: [['invitation to octo-org', '加入 octo-org 的邀请']], misses: ['invitation to custom organization'] },
+  {
+    hits: [['Granted by direct assignment and Review team', '由直接分配和 Review 团队授予']],
+    misses: ['Granted by direct assignment and Review']
+  },
+  { hits: [["octocat's access for octo-org", 'octocat 在 octo-org 的访问权限']], misses: ["octocat's access for custom organization"] },
   {
     hits: [['1,234 enterprise owners in the octo-enterprise enterprise', 'octo-enterprise 企业中的 1,234 位企业所有者']],
     misses: ['enterprise owners in the octo-enterprise enterprise']

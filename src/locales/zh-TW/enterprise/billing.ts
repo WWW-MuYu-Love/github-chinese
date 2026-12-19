@@ -1,9 +1,21 @@
 import type { PageDictionary } from '../../../core/types'
 import { DATE_SOURCE, translateDate } from '../helpers'
+import { BILLING_FULL_DATE_SOURCE, USAGE_SERIES_SOURCE, billingDate, groupedBy, usageSeriesName } from '../settings-account/billing'
 
 /** 企业计费、用量、席位和成本中心。 */
 export default {
   scoped: {
+    'Top organization this month': '本月使用量最多的組織',
+    'Show usage breakdown': '顯示使用量明細',
+    'Hide usage breakdown': '隱藏使用量明細',
+    "Organizations and repositories aren't supported": '不支援組織和儲存庫',
+    'The AI credit included usage cap only supports users and teams. Remove any organizations or repositories, or turn off the cap, before saving.':
+      '內含 AI 額度使用上限僅支援使用者和團隊。儲存前，請移除所有組織和儲存庫，或關閉此上限。',
+    'Delete cost center': '刪除成本中心',
+    'Once deleted, usage and spend incurred by resources included in this cost center will be attributed to your enterprise account.':
+      '刪除後，此成本中心所含資源產生的使用量和支出將歸入企業帳號。',
+    'Edit Cost Center': '編輯成本中心',
+    'Edit cost center': '編輯成本中心',
     'Sandbox usage grouped by skus': '依 SKU 分組的沙箱使用量',
     'Included AI credits consumed by selected user.': '所選使用者消耗的內含 AI 點數。',
     'Showing currently applied usage and credits for your enterprise.': '顯示企業目前已套用的使用量和抵用額度。',
@@ -117,6 +129,41 @@ export default {
     'No sponsorships created by any organization yet': '尚無組織建立贊助'
   },
   regexp: [
+    [
+      new RegExp(
+        String.raw`^(${USAGE_SERIES_SOURCE}|[\w.-]+) (${BILLING_FULL_DATE_SOURCE}), Gross: (N/A|\$[\d,.]+) Billed: (N/A|\$[\d,.]+) Discount: (N/A|\$[\d,.]+)\.$`
+      ),
+      (_, series: string, date: string, gross: string, billed: string, discount: string) =>
+        `${usageSeriesName(series)} ${billingDate(date)}，總額：${gross === 'N/A' ? '不適用' : gross} 計費：${billed === 'N/A' ? '不適用' : billed} 折扣：${discount === 'N/A' ? '不適用' : discount}。`
+    ],
+    [
+      new RegExp('^Usage for (' + DATE_SOURCE + ') - (' + DATE_SOURCE + ')\\.$'),
+      (_, from: string, to: string) => {
+        const start = billingDate(from),
+          end = billingDate(to)
+        return (!start.includes('年') ? (end.match(/^\d{4}年/)?.[0] ?? '') : '') + start + ' - ' + end + '的使用量。'
+      }
+    ],
+    [
+      new RegExp('^((?:Actions (?:Linux|Windows|macOS))|[\\w.-]+(?:/[\\w.-]+)?) (' + BILLING_FULL_DATE_SOURCE + ')$'),
+      (_, series: string, date: string) => usageSeriesName(series) + ' ' + billingDate(date)
+    ],
+    [
+      /^none usage grouped by (organizations|repositories|users|products|cost centers|skus)$/,
+      (_, group: string) => groupedBy(group) + '的未指派使用量'
+    ],
+    [/^(\d[\d,]*(?:\.\d+)?) minutes?$/, '$1 分鐘'],
+    [/^Showing (\d[\d,]*) of (\d[\d,]*) enterprise teams?$/, '已顯示 $1 個企業團隊，共 $2 個'],
+    [/^(\d[\d,]*) (?:active) cost centers?$/, '$1 個使用中的成本中心'],
+    [/^(\d[\d,]*) (?:deleted|删除了|已删除|已刪除) cost centers?$/, '$1 個已刪除成本中心'],
+    [/^(\d[\d,]*) Enterprise Teams?$/, '$1 個企業團隊'],
+    [/^(\d[\d,]*) Repositories$/, '$1 個儲存庫'],
+    [/^(\d[\d,]*) Users?$/, '$1 個使用者'],
+    [/^Remove ([\w.-]+(?:\/[\w.-]+)?)$/, '移除 $1'],
+    [
+      /^Cost center '(.+)' saved successfully! Resource updates are processed in the background and may take a few minutes to complete\.$/,
+      '成本中心「$1」已儲存！資源更新將在背景處理，可能需要幾分鐘才能完成。'
+    ],
     [/^(?:Actions 自定义映像存储|Actions 自訂映像儲存空間)$/, '動作自訂映像儲存空間'],
     [/^(\d[\d,]*(?:\.\d+)?) GiB included Actions custom image storage$/, '包含 $1 GiB 的動作自訂映像儲存空間'],
     [/^(\d{4}) \(All times in UTC\)$/, '$1 年（所有時間均為 UTC）'],
@@ -171,6 +218,8 @@ export default {
     [new RegExp(`^The next billing date is (${DATE_SOURCE})\\.$`), (_, date: string) => `下次計費日期為 ${translateDate(date)}。`]
   ],
   inline: [
+    ['Showing {#} of {#} enterprise team', '已顯示 {#}/{#} 個企業團隊'],
+    ['Showing {#} of {#} enterprise teams', '已顯示 {#}/{#} 個企業團隊'],
     ['{#} Enterprise license', '{#} 個企業版授權'],
     ['{#} Enterprise licenses', '{#} 個企業版授權'],
     ['Showing {#} of {#} organizations', '已顯示 {#}/{#} 個組織'],
@@ -186,5 +235,8 @@ export default {
     ['Email {} added as a billing recipient.', '已將 {} 新增為帳務通知收件人。'],
     ['Are you sure you want to remove ({}) from the billing contacts?', '確定要從帳務聯絡人中移除 {} 嗎？']
   ],
-  contextual: [['td, [role="cell"], [role="gridcell"], [data-testid="list-row"], [data-component="ListItem"]', { system: '系統' }]]
+  contextual: [
+    ['nav[aria-label="Breadcrumbs"], h1, h2', { 'cost center': '成本中心' }],
+    ['td, [role="cell"], [role="gridcell"], [data-testid="list-row"], [data-component="ListItem"]', { system: '系統' }]
+  ]
 } satisfies PageDictionary

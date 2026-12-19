@@ -23,6 +23,42 @@ describe.each([
     document.title = ''
     history.replaceState({}, '', '/')
   })
+  it.each([
+    ['1', '1', 'license'],
+    ['12', '2,345', 'licenses']
+  ])('组织安全配置的拆分许可证用量保留数量 %s/%s 与企业名称', (secrets, code, license) => {
+    const source =
+      secrets +
+      '<!-- --> Secret Protection<!-- --> <!-- -->' +
+      license +
+      '<!-- --> • <!-- -->' +
+      code +
+      '<!-- --> Code Security<!-- --> <!-- -->' +
+      license +
+      '<!-- --> in use<!-- --> by <span id=enterprise>Sample Enterprise</span>.'
+    const t = start(
+      '/organizations/octo-org/settings/security_products',
+      '<p id=usage><span>' + source + '</span></p><div class=markdown-body id=user>' + source.replace('id=enterprise', '') + '</div>'
+    )
+    expect($('#usage').textContent).not.toMatch(/in use| by |Secret Protection|Code Security/)
+    expect($('#usage').textContent).toContain(secrets)
+    expect($('#usage').textContent).toContain(code)
+    expect($('#enterprise').textContent).toBe('Sample Enterprise')
+    expect($('#user').textContent).toContain('in use by Sample Enterprise.')
+    t.stop()
+    expect($('#usage span').innerHTML).toBe(source.replace('id=enterprise', 'id="enterprise"'))
+  })
+  it.each(['Secret Protection', 'Code Security'])('组织安全配置单项 %s 许可证用量保留数量和名称', product => {
+    const t = start(
+      '/organizations/octo-org/settings/security_products',
+      '<p id=usage>12<!-- --> ' + product + '<!-- --> licenses<!-- --> in use<!-- --> by <span>Sample Enterprise</span>.</p>'
+    )
+    expect($('#usage').textContent).toContain('12')
+    expect($('#usage').textContent).toContain('Sample Enterprise')
+    expect($('#usage').textContent).not.toMatch(/in use| by |Secret Protection|Code Security/)
+    t.stop()
+    expect($('#usage').textContent).toBe('12 ' + product + ' licenses in use by Sample Enterprise.')
+  })
   it('企业图表复用组织安全词典且日期、数值保持动态', () => {
     const t = start(
       '/enterprises/acme/security/metrics/enablement',
@@ -79,6 +115,33 @@ describe.each([
     expect(($('input') as HTMLInputElement).value).toBe('Push protection insights')
     expect($('#expression').textContent).toBe('View open alerts')
   })
+  it('讨论来源提示的组织名和后附链接均作为槽位保留', () => {
+    const html =
+      '<p id=discussions-feature-desc>Discussions cannot be disabled because they are set as the source for the <strong>octo-org</strong> organization&#39;s member discussions. <a href="/organizations/octo-org/settings/discussions">Update organization discussion settings</a></p>'
+    const original = document.createElement('div')
+    original.innerHTML = html
+    const t = start('/octocat/example/settings', html)
+    const link = $('a')
+    expect($('#discussions-feature-desc').textContent).not.toMatch(/Discussions cannot|member discussions/)
+    expect($('strong').textContent).toBe('octo-org')
+    expect(link.getAttribute('href')).toBe('/organizations/octo-org/settings/discussions')
+    t.stop()
+    expect($('a')).toBe(link)
+    expect(document.body.innerHTML).toBe(original.innerHTML)
+  })
+  it('Turbo Frame 中表单外的发布提示完整翻译并保留原生强调节点', () => {
+    const t = start(
+      '/organizations/octo-org/settings/security_analysis/custom_patterns/42',
+      '<turbo-frame id=custom-pattern-form-frame><p class="color-fg-muted f5">Publishing will scan all repositories with secret scanning enabled and alert <b>all</b> related users. Broad patterns may cause significant noise.</p></turbo-frame><p id=user>all</p>'
+    )
+    const emphasis = $('b')
+    expect($('turbo-frame').textContent).not.toMatch(/Publishing|all|related users/)
+    expect(emphasis.textContent).toBe('所有')
+    expect($('#user').textContent).toBe('all')
+    t.stop()
+    expect($('b')).toBe(emphasis)
+    expect(emphasis.textContent).toBe('all')
+  })
   it('运行器组选中的数字元素和工作流片段一起翻译', () => {
     start(
       '/organizations/octo-org/settings/actions/runner-groups/new',
@@ -119,13 +182,44 @@ describe.each([
     t.stop()
     expect($('#qualifier').textContent).toBe('GitHub default')
   })
+  it.each(['/organizations/octo-org', '/enterprises/acme'])('%s 高级筛选器的已选限定符和值列表翻译默认值并保留自定义值', async prefix => {
+    const t = start(
+      prefix + '/settings/security_analysis/pattern_configurations',
+      '<div role="dialog" id="filters">' +
+        '<button class="advanced-filter-item-qualifier" data-telemetry-action="shared.filter.open_qualifier_menu" aria-label="GitHub default, Qualifier 1"><span data-component="text">GitHub default</span></button>' +
+        '<div><div><button class="advanced-filter-item-qualifier"><svg class="octicon-globe"></svg><span data-component="text">Enterprise setting</span></button></div><div><button class="advanced-filter-item-value" aria-expanded="true" aria-label="GitHub default, Value 2"><span data-component="text">GitHub default</span></button></div></div>' +
+        '<div data-component="SelectPanel"><ul role="listbox" aria-multiselectable="true"><li role="option"><span data-component="ActionList.Item.Label">GitHub default</span></li><li role="option"><span data-component="ActionList.Item.Label">Custom setting</span></li></ul></div>' +
+        '</div><span id="custom">GitHub default</span>'
+    )
+    await settle()
+    t.flush()
+    expect(document.querySelector('[data-telemetry-action="shared.filter.open_qualifier_menu"] [data-component="text"]')?.textContent).toBe(
+      locale.name === '简体' ? 'GitHub 默认' : 'GitHub 預設'
+    )
+    expect(document.querySelector('.advanced-filter-item-value [data-component="text"]')?.textContent).toBe(
+      locale.name === '简体' ? 'GitHub 默认' : 'GitHub 預設'
+    )
+    expect(document.querySelector('[role="option"] [data-component="ActionList.Item.Label"]')?.textContent).toBe(
+      locale.name === '简体' ? 'GitHub 默认' : 'GitHub 預設'
+    )
+    expect(document.querySelectorAll('[role="option"] [data-component="ActionList.Item.Label"]')[1]?.textContent).toBe('Custom setting')
+    expect($('#custom').textContent).toBe('GitHub default')
+    expect(document.querySelector('.advanced-filter-item-value')?.getAttribute('aria-label')).not.toContain('default')
+    t.setLocale(createMatcher(locale.name === '简体' ? zhTW : zhCN), locale.name === '简体' ? 'zh-TW' : 'zh-CN')
+    expect(document.querySelector('.advanced-filter-item-value [data-component="text"]')?.textContent).toBe(
+      locale.name === '简体' ? 'GitHub 預設' : 'GitHub 默认'
+    )
+    t.stop()
+    expect(document.querySelector('.advanced-filter-item-value')?.getAttribute('aria-label')).toBe('GitHub default, Value 2')
+    expect(document.querySelector('[role="option"] [data-component="ActionList.Item.Label"]')?.textContent).toBe('GitHub default')
+  })
   it('CA 确认对话框强调词和原生按钮完整翻译，关闭后可还原', () => {
     const t = start(
       '/organizations/octo-org/settings/security',
       '<details-dialog><div class=Box-body id=warning>This action <strong>CANNOT</strong> be undone. This will permanently delete the CA and if you’d like to use it in the future, you will need to upload it again.<form action="/organizations/octo-org/settings/ssh_certificate_authorities/42"><button id=delete>I understand, please delete this CA</button></form></div></details-dialog>'
     )
     expect($('#warning').textContent).not.toMatch(/This action|CANNOT|be undone/)
-    expect($('#delete').textContent).toContain('CA')
+    expect($('#delete').textContent).toContain(locale.name === '简体' ? '证书颁发机构' : '憑證授權單位')
     t.stop()
     expect($('#warning').textContent).toContain('This action CANNOT be undone.')
   })
@@ -175,5 +269,53 @@ describe.each([
     expect($('#summary').textContent).toContain('SHA256:example')
     expect($('#key').textContent).not.toBe('openssh_public_key')
     expect($('#value').textContent).toBe('ssh-ed25519 AAAA example')
+  })
+  it('成员加入事件只翻译权限角色，组织名称与同名用户内容保留', () => {
+    const t = start(
+      '/organizations/octo-org/settings/audit-log',
+      '<div class=audit-log-details-cont><div class=actor-and-action><span class=audit-type><a href="?query=action%3Aorg.add_member">org.add_member</a></span></div><div id=event>Added <a href="/octocat">octocat</a> to the <span class=context id=org>admin</span> organization with <span class=context id=role>admin</span> permission</div></div>'
+    )
+    expect($('#org').textContent).toBe('admin')
+    expect($('#role').textContent).toBe(locale.name === '简体' ? '管理员' : '管理員')
+    expect($('#event').textContent).not.toMatch(/Added|organization with|permission/)
+    t.stop()
+    expect($('#role').textContent).toBe('admin')
+  })
+
+  it('审核日志安装权限详情只翻译权限字段和 read/write，未知字段、用户内容可还原', async () => {
+    const t = start(
+      '/organizations/octo-org/settings/audit-log',
+      '<table class=entry-details-table><tbody>' +
+        '<tr><th>permissions</th><td id=permissions><strong>members:</strong>read<br><strong>actions:</strong>write<br><strong>unknown:</strong>read</td></tr>' +
+        '<tr><th>title</th><td id=user><strong>members:</strong>read</td></tr>' +
+        '<tr><th>requested_permissions</th><td id=raw>{"members":"read","contents":"write"}</td></tr>' +
+        '</tbody></table>'
+    )
+    const expected = locale.name === '简体' ? ['成员：', '操作：', '读取', '写入'] : ['成員：', '動作：', '讀取', '寫入']
+    expect($('.entry-details-table th').textContent).toContain(locale.name === '简体' ? '权限' : '權限')
+    expect($('#permissions strong:nth-of-type(1)').textContent).toBe(expected[0])
+    expect($('#permissions strong:nth-of-type(2)').textContent).toBe(expected[1])
+    expect($('#permissions').textContent).toContain('unknown:read')
+    expect($('#permissions').textContent).toContain(expected[2])
+    expect($('#permissions').textContent).toContain(expected[3])
+    expect($('#user').textContent).toBe('members:read')
+    expect($('#raw').textContent).toBe('{"members":"read","contents":"write"}')
+
+    $('#permissions').innerHTML = '<strong>members:</strong>admin<br><strong>contents:</strong>read'
+    await settle()
+    expect($('#permissions strong:first-of-type').textContent).toBe(expected[0])
+    expect($('#permissions').textContent).toContain('admin')
+    expect($('#permissions').textContent).toContain(expected[2])
+
+    t.setLocale(createMatcher(locale.name === '简体' ? zhTW : zhCN), locale.name === '简体' ? 'zh-TW' : 'zh-CN')
+    const alternate = locale.name === '简体' ? ['成員：', '讀取'] : ['成员：', '读取']
+    expect($('#permissions strong:first-of-type').textContent).toBe(alternate[0])
+    expect($('#permissions').textContent).toContain(alternate[1])
+    expect($('#permissions').textContent).toContain('admin')
+
+    t.stop()
+    expect($('#permissions').textContent).toBe('members:admincontents:read')
+    expect($('#user').textContent).toBe('members:read')
+    expect($('#raw').textContent).toBe('{"members":"read","contents":"write"}')
   })
 })

@@ -11,6 +11,7 @@ const actions: Readonly<Record<string, string>> = {
 
 export default {
   regexp: [
+    [/^For a pull request from (\S+) into (\S+), the base branch is \2\.$/, '從 $1 合併到 $2 的拉取請求，其基底分支為 $2。'],
     [/^(\d+) pull request polic(?:y|ies)$/, '$1 個拉取請求原則'],
     [/^Policy menu for (.+)$/, '$1 的原則選單'],
     [/^Initial actions ?(?:\(required\)|（必填）)$/, '初始動作（必填）'],
@@ -20,6 +21,9 @@ export default {
     ]
   ],
   scoped: {
+    'Base branches': '基底分支',
+    'Base branch targeting criteria': '基底分支目標條件',
+    'All base branches': '所有基底分支',
     'Enrollment policies apply only to repositories selected for Copilot cloud agent. Your account does not have an eligible Copilot license. You can still manage enrollment policies for eligible pull request authors.':
       '自動加入原則僅適用於為 Copilot 雲端代理程式選取的儲存庫。你的帳號沒有符合資格的 Copilot 授權。仍可為符合資格的拉取請求作者管理自動加入原則。',
     'Enrollment policies apply only to repositories selected for Copilot cloud agent.':

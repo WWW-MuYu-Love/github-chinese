@@ -4,7 +4,8 @@ import type { PageDictionary } from '../../../core/types'
 export default {
   ignore: [
     '.audit-log-details-cont > .actor-and-action + div a',
-    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
+    '.audit-log-details-cont:has(a[href*="action%3Aorg.add_member"]) > .actor-and-action + div > span.context:not(:last-child)',
+    '.audit-log-details-cont:not(:has(> .actor-and-action .audit-type a:is([href*="action%3Ateam.update_repository_permission"], [href*="action%3Abusiness.update_default_repository_permission"], [href*="action%3Abusiness.update_unaffiliated_users_policy"], [href*="action%3Aorg.advanced_security_entity_policy_update"], [href*="action%3Abusiness.update_member_repository_creation_permission"], [href*="action%3Arepo.change_merge_setting"], [href*="action%3Aorg.add_member"], [href*="action%3Adependabot_repository_access.default_access_level_updated"]))) > .actor-and-action + div > span.context:not(:has(a, code))'
   ],
   scoped: {
     'Log streaming': '記錄串流',
@@ -21,6 +22,30 @@ export default {
     'Enable API Request Events': '啟用 API 要求事件'
   },
   contextual: [
+    [
+      '.entry-details-table td > strong',
+      {
+        'members:': '成員：',
+        'actions:': '動作：',
+        'checks:': '檢查：',
+        'contents:': '內容：',
+        'issues:': '議題：',
+        'metadata:': '中繼資料：',
+        'packages:': '套件：',
+        'pull_requests:': '拉取請求：',
+        'statuses:': '狀態：',
+        'vulnerability_alerts:': '弱點警示：',
+        'workflows:': '工作流程：'
+      }
+    ],
+    [
+      '.audit-log-details-cont:has(a[href*="action%3Aorg.add_member"]) > .actor-and-action + div > span.context:last-child',
+      { admin: '管理員', member: '成員' }
+    ],
+    [
+      '.audit-log-details-cont:has(a[href*="action%3Adependabot_repository_access.default_access_level_updated"]) > .actor-and-action + div > span.context:not(:has(a))',
+      { public: '公用', internal: '內部', 'public and internal': '公用和內部' }
+    ],
     [
       '.audit-log-details-cont:has(.audit-type a[href*="action%3Aenterprise_announcement.create"]) > .actor-and-action + div > code',
       { true: '是', false: '否', none: '無' }
@@ -71,6 +96,19 @@ export default {
     [
       '.audit-log-details-cont > .actor-and-action + div',
       {
+        'Modified the org-level custom pattern': '已修改組織層級自訂模式',
+        'in the': '位於',
+        Canceled: '已取消',
+        '’s invitation to the': '的邀請加入',
+        'organization as member': '組織的成員',
+        'were created': '已建立',
+        'organization with': '組織並授與',
+        permission: '權限',
+        'Updated repositories that Dependabot can access': '已更新 Dependabot 可以存取的儲存庫',
+        'Repositories were automatically added to the': '儲存庫已自動新增至',
+        'integration.': '整合。',
+        The: '該',
+        'app was installed automatically.': '應用程式已自動安裝。',
         'Created an SSH certificate authority for the': '已建立 SSH 憑證授權單位 組織為',
         'with fingerprint': '指紋為',
         'Disabled the SSH certificate requirement for Git authentication for': '已停用 Git 驗證的 SSH 憑證要求 組織為',
@@ -221,13 +259,32 @@ export default {
         users_removed_count: '已移除的使用者數',
         ip_allow_list_entry: 'IP 允許清單項目',
         actor_is_agent: '參與者是代理',
-        organization_upgrade: '組織升級'
+        organization_upgrade: '組織升級',
+        permissions: '權限',
+        invitation_id: '邀請識別碼',
+        alert_numbers: '警示編號',
+        commit_oid: '提交 OID',
+        ref: '參照',
+        trigger_id: '觸發程序識別碼',
+        access_level: '存取層級',
+        members: '成員',
+        actions: '動作',
+        checks: '檢查',
+        contents: '內容',
+        issues: '議題',
+        metadata: '中繼資料',
+        packages: '套件',
+        pull_requests: '拉取請求',
+        statuses: '狀態',
+        vulnerability_alerts: '弱點警示',
+        workflows: '工作流程'
       }
     ],
     [
       '.entry-details-table td',
       {
         organization: '組織',
+        public_and_internal: '公開和內部',
         unverified: '未驗證',
         private_internal: '私人和內部',
         public_internal: '公開和內部',
@@ -255,6 +312,16 @@ export default {
     ]
   ],
   inline: [
+    ['Modified the org-level custom pattern {} in the {} organization', '已修改組織層級自訂模式 {} 所屬組織為 {}'],
+    ['Canceled {}’s invitation to the {} organization', '已取消邀請 {} 加入組織 {}'],
+    ['Code scanning alerts {} were created', '已建立程式碼掃描警示 {}'],
+    ['Added {} to the {} organization with {} permission', '已將 {} 新增至組織 {} 並授與{}權限'],
+    [
+      'Dependabot can now read contents from all {} repositories for the {} organization',
+      'Dependabot 現在可以讀取所有{}儲存庫的內容 所屬組織為 {}'
+    ],
+    ['Repositories were automatically added to the {} integration.', '儲存庫已自動新增至 {} 整合。'],
+    ['The {} app was installed automatically.', '已自動安裝 {} 應用程式。'],
     ['Published the org-level custom pattern {} in the {} organization', '已發佈組織級自訂模式 {} 所屬組織為 {}'],
     ['Created the org-level custom pattern {} in the {} organization', '已建立組織級自訂模式 {} 所屬組織為 {}'],
     ['Deleted the repo-level custom pattern {} in {}', '已刪除儲存庫級自訂模式 {} 所屬儲存庫為 {}'],

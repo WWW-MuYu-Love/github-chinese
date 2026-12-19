@@ -239,6 +239,7 @@ export default {
     'Enable GitHub Copilot': '啟用 GitHub Copilot'
   },
   scoped: {
+    'Learn more about review effort level pricing.': '瞭解審查強度定價。',
     'No rulesets': '尚無規則集',
 
     'No repositories are selected for Copilot cloud agent. Enrollment policies are read-only.':

@@ -4361,6 +4361,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     ['owner_type', new Set(['User'])],
     ['custom_pattern_scope', new Set(['repository', 'organization'])],
     ['source', new Set(['mixed'])],
+    ['access_level', new Set(['public', 'internal', 'public_and_internal'])],
     ['type', new Set(['custom-pattern-backfill'])],
     ['query_suite', new Set(['default', 'extended'])],
     ['threat_model', new Set(['remote', 'remote_and_local'])],
@@ -4510,9 +4511,33 @@ export function createTranslator(options: TranslatorOptions): Translator {
         writeTranslation(keyNode, keySource, keyTranslation)
         written.add(keyNode)
 
+        const key = normalizeText(keySource)
+        // 安装事件的 permissions 是 strong 字段名、纯文本权限值与 br 组成的列表。
+        // 只处理词典认可的直属字段和 read/write，未知权限及其他字段里的同名文本保持原文。
+        if (key === 'permissions') {
+          for (const label of value.querySelectorAll(':scope > strong')) {
+            const labelNode = auditDetailsText(label)
+            const permissionNode = label.nextSibling
+            if (!labelNode || permissionNode?.nodeType !== 3) continue
+            const labelSource = sourceOf(labelNode)
+            const permissionSource = sourceOf(permissionNode as Text)
+            if (labelSource === CONTESTED || permissionSource === CONTESTED) continue
+            const labelTranslation = auditDetailsTranslation(labelSource, label)
+            if (labelTranslation === undefined) continue
+            writeTranslation(labelNode, labelSource, labelTranslation)
+            written.add(labelNode)
+            if (['read', 'write'].includes(normalizeText(permissionSource))) {
+              const permissionTranslation = auditDetailsTranslation(permissionSource, value)
+              if (permissionTranslation !== undefined) {
+                writeTranslation(permissionNode as Text, permissionSource, permissionTranslation)
+                written.add(permissionNode as Text)
+              }
+            }
+          }
+          continue
+        }
         const node = auditDetailsText(value)
         if (node === null) continue
-        const key = normalizeText(keySource)
         // GitHub 用 <em>nil</em> 渲染空值；普通用户名或名称中的 nil 保留原文。
         const nilPlaceholder = node.parentElement?.localName === 'em' && node.parentElement.parentElement === value
         const domainState =

@@ -3,6 +3,7 @@ import type { PageDictionary } from '../../../core/types'
 /** 企业身份验证、应用凭据和域名验证。 */
 export default {
   scoped: {
+    'Issuer claim configuration saved successfully.': '簽發者宣告組態已儲存。',
     'Find IP allow list entries…': '尋找 IP 允許清單項目…',
     'Invalid SAML provider settings. Sso url must be a valid URL, Idp certificate must be a valid X509 formatted certificate, Sso url new configurations must be tested before saving, Issuer new configurations must be tested before saving, and Idp certificate new configurations must be tested before saving':
       'SAML 提供者設定無效。單一登入網址必須是有效的網址，身分提供者憑證必須是有效的 X509 格式憑證。儲存前必須測試新的單一登入網址、簽發者和身分提供者憑證設定',

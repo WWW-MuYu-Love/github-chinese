@@ -1,3 +1,4 @@
+import { DATE_SOURCE, translateDate } from '../helpers'
 import type { PageDictionary } from '../../../core/types'
 
 const NAME = '([\\w.-]+)'
@@ -16,6 +17,8 @@ const BRANCH = '(\\S+)'
  */
 export default {
   static: {
+    'Organization members can’t change repo visibility.': '組織成員無法變更儲存庫可見性。',
+    "Organization members can't change repo visibility.": '組織成員無法變更儲存庫可見性。',
     // 功能：Wiki、讨论
     'Contact the owner of the repository to enable GitHub Wikis.': '請聯絡儲存庫擁有者啟用 GitHub Wiki。',
     'Update organization discussion settings': '更新組織討論設定',
@@ -293,6 +296,10 @@ export default {
   },
   regexp: [
     [
+      new RegExp('^Posted to ([\\w.-]+) on (' + DATE_SOURCE + ')$'),
+      (_, org: string, date: string) => translateDate(date) + ' 發佈至 ' + org
+    ],
+    [
       /^Reference prefix must begin with a letter, Reference prefix must not end with a number, Reference prefix must only contain letters, numbers, or \.-_\+=:\/#, and Target URL (must be an absolute URL|must not contain white space|is missing a <num> token)$/,
       (_, problem: string) =>
         '參考前綴必須以字母開頭，不可以數字結尾，且只能包含字母、數字或 .-_+=:/#；' +
@@ -349,6 +356,22 @@ export default {
     [new RegExp(`^Are you sure you want to remove ${NAME}/${NAME}[’']s promotional image\\?$`), '確定要移除 $1/$2 的宣傳圖片嗎？']
   ],
   inline: [
+    [
+      "Discussions cannot be disabled because they are set as the source for the {} organization's member discussions. {}",
+      '無法停用討論，因為它已設為組織 {} 的成員討論來源。{}'
+    ],
+    [
+      'Discussions cannot be disabled because they are set as the source for the {} organization’s member discussions. {}',
+      '無法停用討論，因為它已設為組織 {} 的成員討論來源。{}'
+    ],
+    [
+      'Discussions cannot be disabled because they are set as the source for the {} organization’s member discussions.',
+      '無法停用討論，因為它已設為組織 {} 的成員討論來源。'
+    ],
+    [
+      "Discussions cannot be disabled because they are set as the source for the {} organization's member discussions.",
+      '無法停用討論，因為它已設為組織 {} 的成員討論來源。'
+    ],
     // 存储库访问页：未设基本角色、组织访问说明（<a>owners</a>、<a>Set base role</a>、<a>Manage</a> 拆开的句子）
     [
       'No base role set. Only {} and those with direct access can access this repository. {}.',

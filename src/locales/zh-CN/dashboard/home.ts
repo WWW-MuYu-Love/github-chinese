@@ -36,6 +36,10 @@ const SECTIONS: Readonly<Record<string, string>> = {
  */
 export default {
   static: {
+    'Corrected VS Code agent counts in Copilot usage metrics': '已更正 Copilot 使用情况指标中的 VS Code 智能体计数',
+    'GitHub Copilot app versions now available in the usage metrics API': '使用情况指标 API 现已提供 GitHub Copilot 应用版本',
+    'List GitHub Code Quality findings with the GitHub MCP server': '使用 GitHub MCP 服务器列出 GitHub 代码质量发现的问题',
+    'Rerun checks and manage reviews from pull request Overview': '在拉取请求概述页重新运行检查并管理审查',
     'Start using Copilot': '开始使用 Copilot',
     'Set up Copilot in the app, your editor, or the terminal. Then customize how agents work.':
       '在应用、编辑器或终端中设置 Copilot，然后自定义智能体的工作方式。',

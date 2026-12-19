@@ -347,6 +347,7 @@ export default {
         'Changed GitHub Pages visibility to private': '已将 GitHub 页面可见性更改为专用',
         'Updated secret': '已更新机密',
         'Created a variable': '已创建变量',
+        'Removed variable': '已删除变量',
         'Verify public key failed for': '公钥验证失败 公钥为',
         'key is invalid. You must supply a key in OpenSSH public key format in': '密钥无效。必须提供 OpenSSH 公钥格式的密钥 存储库为',
         'repository with admin permission': '存储库 授予管理员权限',
@@ -390,6 +391,7 @@ export default {
     ]
   ],
   regexp: [
+    [/^secret (\S+)$/, '机密 $1'],
     [/^Found (\d+) events?$/, '找到 $1 个事件'],
     [/^View ([\w-]+)['’]s profile$/, '查看 $1 的个人资料'],
     // 搜索建议的无障碍标签：「action: filter by action」

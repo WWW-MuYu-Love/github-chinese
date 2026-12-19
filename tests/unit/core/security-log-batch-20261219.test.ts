@@ -46,7 +46,9 @@ describe.each([
     ['Two factor recovery codes downloaded', '已下载双因素恢复代码', '已下載雙因素復原代碼'],
     ['Changed their password', '已更改密码', '已變更密碼'],
     ['Disconnected Patreon account', '已断开 Patreon 帐户', '已中斷 Patreon 帳戶'],
-    ['Removed all of', '已移除所有', '已移除所有']
+    ['Removed all of', '已移除所有', '已移除所有'],
+    ['Removed variable', '已删除变量', '已刪除變數'],
+    ['secret COPILOT_MCP_456', '机密 COPILOT_MCP_456', '機密 COPILOT_MCP_456']
   ]
 
   it.each(summaries)('%s 摘要译出', async (source, expectedCN, expectedTW) => {

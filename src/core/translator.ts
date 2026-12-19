@@ -4659,8 +4659,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
         const source = sourceOf(node)
         if (source === CONTESTED) continue
         const normalized = normalizeText(source)
-        // 审核日志详情表的布尔值与空值占位符不依赖字段名，按值直接匹配。
-        const universalEnum = normalized === 'true' || normalized === 'false' || normalized === 'none' || normalized === 'nil'
+        // 审核日志详情表的布尔值、启用状态与空值占位符不依赖字段名，按值直接匹配。
+        const universalEnum =
+          normalized === 'true' ||
+          normalized === 'false' ||
+          normalized === 'none' ||
+          normalized === 'nil' ||
+          normalized === 'enabled' ||
+          normalized === 'disabled'
         const securityConfigurationTimestamp =
           /^security_configuration_(?:created_at|updated_at)$/.test(key) && /^Created on [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(normalized)
         if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp) continue

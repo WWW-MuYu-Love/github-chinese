@@ -457,6 +457,11 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Use the maximum review effort set by an admin']
   },
 
+  // 集成机密：secret 固定 + 动态名称
+  {
+    hits: [['secret COPILOT_MCP_456', '机密 COPILOT_MCP_456']],
+    misses: ['secret']
+  },
   // 安全日志、赞助日志
   {
     hits: [

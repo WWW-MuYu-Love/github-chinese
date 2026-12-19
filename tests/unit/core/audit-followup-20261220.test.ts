@@ -46,7 +46,7 @@ const operations: readonly (readonly [string, string, string])[] = [
 const actionCodes: readonly (readonly [string, string, string])[] = [
   ['account.billing_date_change', '帐户：账单日期更改', '帳戶：帳單日期變更'],
   ['org.update_repo_self_hosted_runners_policy', '组织：更新存储库级自托管运行器策略', '組織：更新儲存庫級自架執行器政策'],
-  ['noodles.archive', 'Noodles：存档', 'Noodles：封存'],
+  ['noodles.archive', '功能工作区：存档', '功能工作區：封存'],
   ['issue_artifact.create', '议题附件：创建', '議題附件：建立'],
   ['copilot.cfb_seat_added', 'Copilot：已添加 Copilot 商业版席位', 'Copilot：已新增 Copilot 商務版席次'],
   ['sponsors.fiscal_host_change', '赞助者：财务主办方已更改', '贊助者：財務主辦方已變更']
@@ -278,10 +278,10 @@ describe('第四批反馈：操作码译名完整性', () => {
     { name: '繁体', dict: auditActionsTW }
   ] as const
 
-  it.each(tables)('$name 的 1047 条操作码都有非空译文', ({ dict }) => {
+  it.each(tables)('$name 的 1048 条操作码都有非空译文', ({ dict }) => {
     const boldTable = dict.contextual[0]![1]
     const codes = Object.keys(boldTable).filter(key => key.startsWith('action:') && key !== 'action:')
-    expect(codes.length).toBe(1047)
+    expect(codes.length).toBe(1048)
     for (const code of codes) {
       const translation = boldTable[code]
       expect(translation, code).toBeTruthy()

@@ -38,8 +38,8 @@ function start(bundle: LocaleBundle): Translator {
 }
 
 describe.each([
-  { name: '简体', bundle: zhCN, none: '无' },
-  { name: '繁体', bundle: zhTW, none: '無' }
+  { name: '简体', bundle: zhCN, none: '无', enabled: '已启用', disabled: '已禁用' },
+  { name: '繁体', bundle: zhTW, none: '無', enabled: '已啟用', disabled: '已停用' }
 ] as const)('审核日志详情表布尔与空值自动匹配（$name）', locale => {
   it('任意字段的 true/false/none/nil 都按值译出，停用后还原', () => {
     document.body.innerHTML = table(
@@ -77,7 +77,7 @@ describe.each([
     expect($('#link a').getAttribute('href')).toBe('/owner/true')
     expect($('#json td').textContent).toBe('{"enabled":true,"value":"nil"}')
     expect($('#mixed td').textContent).toBe('GitHub/1.0 (created; true; nil)')
-    expect($('#word td').textContent).toBe('enabled')
+    expect($('#word td').textContent).toBe(locale.enabled)
     t.stop()
     expect(document.body.innerHTML).toBe(original)
   })
@@ -95,5 +95,22 @@ describe.each([
     expect(node.data).toBe(locale.none)
     t.stop()
     expect(node.data).toBe('nil')
+  })
+
+  it('任意字段的 enabled/disabled 都按值译出，停用后还原', () => {
+    document.body.innerHTML = table(
+      row('custom_property', 'enabled', 'on') +
+        row('actor', 'disabled', 'off') +
+        row('unknown_field', 'enabled', 'unknown-on') +
+        row('new_value', '<span>disabled</span>', 'spanned-off')
+    )
+    const original = document.body.innerHTML
+    const t = start(locale.bundle)
+    expect($('#on td').textContent).toBe(locale.enabled)
+    expect($('#off td').textContent).toBe(locale.disabled)
+    expect($('#unknown-on td').textContent).toBe(locale.enabled)
+    expect($('#spanned-off td').textContent).toBe(locale.disabled)
+    t.stop()
+    expect(document.body.innerHTML).toBe(original)
   })
 })

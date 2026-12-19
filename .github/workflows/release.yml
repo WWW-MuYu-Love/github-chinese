@@ -175,6 +175,14 @@ jobs:
           bun run build:safari
           bun run pack:safari --out .output/release
 
+      # Safari 18.4+ 可直接加载扩展目录/压缩包（设置 → 开发者 → 添加临时扩展），
+      # 无需宿主应用；新版 macOS 对未签名宿主应用更严格，这条路径最稳。
+      - name: 打包纯扩展（供添加临时扩展）
+        run: |
+          VERSION=$(jq -r .version package.json)
+          cd .output/safari-mv3
+          zip -qr "../release/github-chinese-${VERSION}-safari.zip" .
+
       - name: 上传产物
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

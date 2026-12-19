@@ -126,9 +126,24 @@
 
 ### Safari（macOS）
 
-未上架 App Store；宿主应用未签名、未经公证。需要 macOS 13+、Safari 18+。
+未上架 App Store。需要 macOS 13+、Safari 18+；「添加临时扩展」需 Safari 18.4+。
 
-1. 下载 `github-chinese-<版本>-safari-macos.zip`，解压，把「GitHub Chinese.app」移到「应用程序」。
+**推荐：直接加载扩展（Safari 18.4+，无需宿主应用）**
+
+1. 下载 `github-chinese-<版本>-safari.zip`，解压得到含 `manifest.json` 的文件夹。
+2. Safari「设置」→「高级」→ 勾选「显示网页开发者功能」（不勾则没有「开发者」标签）。
+3. Safari「设置」→「开发者」→ 勾选「允许未签名的扩展」（可能要求 Touch ID / 密码；退出 Safari 后会重置）。
+4. 同一「开发者」标签 → 点「添加临时扩展…」，选择第 1 步解压的文件夹（也可直接选 zip）→「选择」。
+5. Safari 自动切到「扩展」标签 → 勾选「GitHub 中文化」；「编辑网站…」中允许 github.com、gist.github.com、www.githubstatus.com、help.github.com、support.github.com。
+
+- 临时扩展在退出 Safari 或 24 小时后移除，下次需重新添加。
+- 更新：删除旧的临时扩展，用新版文件夹重做第 4、5 步。
+
+**备选：宿主应用（未签名、未公证）**
+
+若 Safari 版本较旧或需要长期使用，可用 `github-chinese-<版本>-safari-macos.zip`：
+
+1. 解压，把「GitHub Chinese.app」移到「应用程序」。
 2. 解除隔离（未公证的应用默认打不开）：
 
    ```bash
@@ -137,10 +152,10 @@
 
 3. 打开「GitHub Chinese」一次，扩展随之注册到 Safari。
 4. Safari「设置」→「高级」→ 勾选「显示网页开发者功能」；「开发者」→ 勾选「允许未签名的扩展」。
-5. 「设置」→「扩展」→ 勾选「GitHub 中文化」；「编辑网站…」中允许 github.com、gist.github.com、www.githubstatus.com、help.github.com、support.github.com。
+5. 「设置」→「扩展」→ 勾选「GitHub 中文化」并允许上述网站。
 
 - 「允许未签名的扩展」在退出 Safari 后失效，每次启动 Safari 需重新勾选。
-- 更新：用新版替换「应用程序」中的旧版，重做第 2、3 步。
+- 若「扩展」列表中找不到本扩展，先确认第 4 步已勾选；仍不显示时改用上面的「添加临时扩展」路径，它不依赖宿主应用的签名状态。
 
 ### 从源码构建
 
@@ -582,6 +597,7 @@ wxt.config.ts            WXT 配置与 manifest
 | `github-chinese-<版本>-firefox.zip`、`-sources.zip` | Firefox 扩展包、源码包（AMO 审核用）                    |
 | `github-chinese-<版本>-chrome.crx`、`-edge.crx`     | CRX3 扩展包                                             |
 | `github-chinese-<版本>-firefox.xpi`                 | Firefox 扩展包                                          |
+| `github-chinese-<版本>-safari.zip`                  | Safari 纯扩展包（供「添加临时扩展」直接加载）          |
 | `github-chinese-<版本>-safari-macos.zip`            | Safari 宿主应用（未签名、未公证）                       |
 | `SHA256SUMS.txt`                                    | 以上文件的 SHA-256，校验：`sha256sum -c SHA256SUMS.txt` |
 

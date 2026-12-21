@@ -1423,7 +1423,7 @@ describe('settings-account 静态词条', () => {
     // 「180 monthly Codespaces hours」带“的”，避免“小时代码”连读
     [
       'Get Copilot for free, 180 monthly Codespaces hours for cloud coding, unlimited private repositories with GitHub Pro or Team, and dozens of premium tools in the Student Developer Pack.',
-      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限专用存储库，以及学生开发人员包中的数十种高级工具。'
+      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限私有存储库，以及学生开发人员包中的数十种高级工具。'
     ],
     ['GitHub Mobile sessions', 'GitHub 移动版会话'],
     ['Manage GitHub Mobile', '管理 GitHub 移动版'],

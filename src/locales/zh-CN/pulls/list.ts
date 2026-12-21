@@ -210,7 +210,7 @@ export default {
     'Pull Requests mentioning you': '提及你的拉取请求',
     'Pull Requests requesting your review': '请求你审查的拉取请求',
     // 经典 /pulls 的存储库可见性筛选项（Public repositories only 由 org-settings 词典收录）
-    'Private repositories only': '仅专用存储库'
+    'Private repositories only': '仅私有存储库'
   },
   scoped: {
     // 筛选框（与议题列表同一组件）；Parent issue、Blocked by 在议题页由 issues/metadata.ts 收录

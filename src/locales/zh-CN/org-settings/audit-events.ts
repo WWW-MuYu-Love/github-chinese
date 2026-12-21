@@ -47,7 +47,7 @@ export default {
     'Enforcement removed from': '已从以下位置移除强制实施',
     'updated to default configuration for all new repositories in': '已更新为以下组织所有新存储库的默认配置',
     'updated to default configuration for new public repositories in': '已更新为以下组织新建公共存储库的默认配置',
-    'updated to default configuration for new private and internal repositories in': '已更新为以下组织新建专用和内部存储库的默认配置',
+    'updated to default configuration for new private and internal repositories in': '已更新为以下组织新建私有和内部存储库的默认配置',
     // 事件槽位里的取值（read / write / private 由同页面类型的其他词条译出）
     'first-time contributors': '首次贡献者',
     'first-time contributors new to GitHub': 'GitHub 新用户中的首次贡献者',
@@ -70,7 +70,7 @@ export default {
         'selected repositories': '选定的存储库',
         'all repositories': '所有存储库',
         public: '公共',
-        private: '专用',
+        private: '私有',
         internal: '内部'
       }
     ],
@@ -164,7 +164,7 @@ export default {
         actor_ip: '参与者 IP',
         enforcement: '强制实施',
         security_configuration_name: '安全配置名称',
-        default_for_new_private_repos: '新专用存储库的默认配置',
+        default_for_new_private_repos: '新私有存储库的默认配置',
         default_for_new_public_repos: '新公共存储库的默认配置',
         security_configuration_code_scanning: '安全配置代码扫描',
         security_configuration_code_scanning_delegated_alert_dismissal: '安全配置代码扫描委派消除警报',
@@ -297,7 +297,7 @@ export default {
         all: '全部',
         selected: '选定',
         public: '公共',
-        private: '专用',
+        private: '私有',
         internal: '内部',
         active: '已启用',
         evaluate: '评估',
@@ -352,7 +352,7 @@ export default {
     ],
     [
       /^(.+?) updated to default configuration for new private and internal repositories in (.+?) organization$/,
-      '$1 已更新为新建专用和内部存储库的默认配置，适用于 $2 组织'
+      '$1 已更新为新建私有和内部存储库的默认配置，适用于 $2 组织'
     ],
     [
       /^(.+?) updated to default configuration for all new repositories in (.+?) organization$/,
@@ -387,7 +387,7 @@ export default {
     [
       /^(Created|Removed) runner group (\d+) for \{\}\. Name is "([^"]*)"\. Visibility is "(all|selected|private)"\. Allow public is "(true|false)"\. Restricted to workflows is "(true|false)"\.$/,
       (_, action: string, id: string, name: string, visibility: string, allow: string, restricted: string) =>
-        `${action === 'Created' ? '已创建' : '已移除'}运行器组 ${id}，所属组织为 {}。名称为“${name}”。可见性为“${({ all: '全部', selected: '选定', private: '专用' } as Record<string, string>)[visibility]}”。允许公共存储库：${allow === 'true' ? '是' : '否'}。仅限指定工作流：${restricted === 'true' ? '是' : '否'}。`
+        `${action === 'Created' ? '已创建' : '已移除'}运行器组 ${id}，所属组织为 {}。名称为“${name}”。可见性为“${({ all: '全部', selected: '选定', private: '私有' } as Record<string, string>)[visibility]}”。允许公共存储库：${allow === 'true' ? '是' : '否'}。仅限指定工作流：${restricted === 'true' ? '是' : '否'}。`
     ],
 
     ['Copilot review effort default changed from {} to {} for the {} repository', 'Copilot 默认审查力度从 {} 更改为 {} 适用于 {} 存储库'],
@@ -397,7 +397,7 @@ export default {
     [/^Workflow pinned (\d+) on \{\}$/, '置顶了工作流 $1 所属存储库为 {}'],
     [
       'Set policy to not require approval for private fork pull request workflows for {}.',
-      '将 {} 的专用复刻拉取请求工作流策略设置为无需批准。'
+      '将 {} 的私有复刻拉取请求工作流策略设置为无需批准。'
     ],
     [
       'Updated allowed actions and workflows to local actions and workflows for {}',
@@ -407,7 +407,7 @@ export default {
     ['Updated Actions access permissions from {} to no entities for {}', '将操作访问权限从 {} 更新为无实体 适用于 {}'],
     [
       'Updated Codespaces access to disabled on all internal and private repositories in {}',
-      '已将所有内部和专用存储库的代码空间访问权限更新为已禁用 适用于 {}'
+      '已将所有内部和私有存储库的代码空间访问权限更新为已禁用 适用于 {}'
     ],
     ['Members can no longer view dependency insights in the {} organization.', '成员不能再查看 {} 组织中的依赖项洞察。'],
     ['Members can no longer delete or transfer repositories in the {} organization.', '成员不能再删除或转让 {} 组织中的存储库。'],
@@ -445,24 +445,24 @@ export default {
     ],
     [
       '{} updated to default configuration for new private and internal repositories in {} organization',
-      '{} 已更新为新建专用和内部存储库的默认配置 适用于 {} 组织'
+      '{} 已更新为新建私有和内部存储库的默认配置 适用于 {} 组织'
     ],
     ['{} updated to default configuration for all new repositories in {} organization', '{} 已更新为所有新存储库的默认配置 适用于 {} 组织'],
     ['{} was removed as the default for new repositories in {} organization', '{} 已不再是 {} 组织中新建存储库的默认配置'],
     ['Updated default branch setting for new repositories in the {} organization to {}', '将 {} 组织中新建存储库的默认分支设置更新为 {}'],
     [
       '{} the creation of public, private, and internal repositories by members of the {} organization',
-      '{} {} 组织的成员创建公共、专用和内部存储库'
+      '{} {} 组织的成员创建公共、私有和内部存储库'
     ],
     ['{} the creation of only public repositories by members of the {} organization', '{} {} 组织的成员仅创建公共存储库'],
     [
       'Prevented the creation of public, private, and internal repositories by members of the {} organization',
-      '禁止 {} 组织的成员创建公共、专用和内部存储库'
+      '禁止 {} 组织的成员创建公共、私有和内部存储库'
     ],
     ['Prevented the creation of only public repositories by members of the {} organization', '禁止 {} 组织的成员仅创建公共存储库'],
     ['Allowed the creation of only public repositories by members of the {} organization', '允许 {} 组织的成员仅创建公共存储库'],
-    ['Enabled forking of private repositories in the {} organization.', '已为 {} 组织启用专用存储库复刻。'],
-    ['Disabled forking of private repositories in the {} organization.', '已为 {} 组织禁用专用存储库复刻。'],
+    ['Enabled forking of private repositories in the {} organization.', '已为 {} 组织启用私有存储库复刻。'],
+    ['Disabled forking of private repositories in the {} organization.', '已为 {} 组织禁用私有存储库复刻。'],
     ['Disabled collaborators only interaction limit for the {} organization', '已为 {} 组织禁用仅限协作者的互动限制'],
     ['Enabled collaborators only interaction limit for the {} organization', '已为 {} 组织启用仅限协作者的互动限制'],
     ['Disabled contributors only interaction limit for the {} organization', '已为 {} 组织禁用仅限贡献者的互动限制'],
@@ -471,7 +471,7 @@ export default {
     ['Enabled existing users interaction limit for the {} organization', '已为 {} 组织启用仅限现有用户的互动限制'],
     [
       'Allowed the creation of only public and private repositories by members of the {} organization',
-      '允许 {} 组织的成员仅创建公共和专用存储库'
+      '允许 {} 组织的成员仅创建公共和私有存储库'
     ],
     ['Removed themselves as a moderator for the {} organization', '已将自己从 {} 组织的版主中移除'],
     ['Added themselves as a moderator for the {} organization', '已将自己添加为 {} 组织的版主'],
@@ -486,7 +486,7 @@ export default {
         '，所属组织为 {}。名称为“' +
         (name === 'Default' ? '默认' : name) +
         '”。可见性为“' +
-        (visibility === 'all' ? '全部' : visibility === 'selected' ? '选定' : '专用') +
+        (visibility === 'all' ? '全部' : visibility === 'selected' ? '选定' : '私有') +
         '”。允许公共存储库：“' +
         (allow === 'true' ? '是' : '否') +
         '”。仅限指定工作流：“' +
@@ -601,7 +601,7 @@ export default {
     ['Updated Code Quality entity policy to false for {}', '已将代码质量实体策略设为否 适用对象为 {}'],
     [
       'Set policy to require approval for private fork pull request workflows from {} for {}.',
-      '将策略设为来自 {} 的专用复刻拉取请求工作流需经批准，适用于 {}。'
+      '将策略设为来自 {} 的私有复刻拉取请求工作流需经批准，适用于 {}。'
     ],
     [
       'Set policy to require approval for fork pull request workflows from {} for {}.',
@@ -609,7 +609,7 @@ export default {
     ],
     [
       'Set policy to require approval for private fork pull request workflows from all outside collaborators for {}.',
-      '将策略设为来自所有外部协作者的专用复刻拉取请求工作流需经批准，适用于 {}。'
+      '将策略设为来自所有外部协作者的私有复刻拉取请求工作流需经批准，适用于 {}。'
     ],
     [
       'Set policy to require approval for fork pull request workflows from all outside collaborators for {}.',
@@ -617,7 +617,7 @@ export default {
     ],
     [
       'Set policy to require approval for private fork pull request workflows from first-time contributors for {}.',
-      '将策略设为来自首次贡献者的专用复刻拉取请求工作流需经批准，适用于 {}。'
+      '将策略设为来自首次贡献者的私有复刻拉取请求工作流需经批准，适用于 {}。'
     ],
     [
       'Set policy to require approval for fork pull request workflows from first-time contributors for {}.',
@@ -649,15 +649,15 @@ export default {
     ['Deleted a field in project {} in {}', '删除了项目 {} 的字段 于 {}'],
     [
       'Updated Codespaces access to all members and collaborators on all internal and private repositories in {}',
-      '将 {} 中代码空间的访问权限更新为所有内部和专用存储库的所有成员和协作者'
+      '将 {} 中代码空间的访问权限更新为所有内部和私有存储库的所有成员和协作者'
     ],
     [
       'Updated Codespaces access to all members on all internal and private repositories in {}',
-      '将 {} 中代码空间的访问权限更新为所有内部和专用存储库的所有成员'
+      '将 {} 中代码空间的访问权限更新为所有内部和私有存储库的所有成员'
     ],
     [
       'Updated Codespaces access to selected users on all internal and private repositories in {}',
-      '将 {} 中代码空间的访问权限更新为所有内部和专用存储库的选定用户'
+      '将 {} 中代码空间的访问权限更新为所有内部和私有存储库的选定用户'
     ],
     ['Allowed themselves to use Codespaces for the {} organization', '允许自己在 {} 组织中使用代码空间'],
     ['Stopped allowing themselves to use Codespaces for the {} organization', '不再允许自己在 {} 组织中使用代码空间'],
@@ -676,11 +676,11 @@ export default {
       '{} 中的存储库管理员现在可以在其存储库上安装 GitHub 应用'
     ],
     ['App access requests are now allowed for members and outside collaborators in {}', '{} 中的成员和外部协作者现在可以提出应用访问请求'],
-    ['Members can no longer publish private GitHub Pages in the {} organization.', '成员不能再发布 {} 组织中的专用 GitHub 页面。'],
-    ['Disabled forking of private repositories in the {} organization.', '禁用了 {} 组织中专用存储库的复刻。'],
+    ['Members can no longer publish private GitHub Pages in the {} organization.', '成员不能再发布 {} 组织中的私有 GitHub 页面。'],
+    ['Disabled forking of private repositories in the {} organization.', '禁用了 {} 组织中私有存储库的复刻。'],
     [
       '{} the creation of only public and private repositories by members of the {} organization',
-      '{} {} 组织的成员仅可创建公共和专用存储库'
+      '{} {} 组织的成员仅可创建公共和私有存储库'
     ],
     ['{} the creation of only internal repositories by members of the {} organization', '{} {} 组织的成员仅创建内部存储库'],
     [

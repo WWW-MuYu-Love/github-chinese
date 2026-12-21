@@ -22,7 +22,7 @@ export default {
           '客户控制以其名义创建的任何组织以及在其组织中创建或提供的所有内容，并对其负责。GitHub 不对用户生成内容的任何公开展示或滥用负责。',
         'A. Account responsibility.': 'A. 账户责任。',
         'Customer is responsible for access to its Private Repositories and maintaining the security of its account login credentials.':
-          '客户负责其专用存储库的访问权限，并负责维护其账户登录凭据的安全。',
+          '客户负责其私有存储库的访问权限，并负责维护其账户登录凭据的安全。',
         'B. Account security.': 'B. 账户安全。',
         'Customer’s End Users must comply with the Acceptable Use Policies.': '客户的最终用户必须遵守可接受使用政策。',
         'C. Use policies.': 'C. 使用政策。',
@@ -43,7 +43,7 @@ export default {
           '客户授予外部最终用户一项非独占、全球性的许可，允许其在产品功能允许的范围内使用客户公共存储库中的客户内容。只要客户内容仍可通过在线服务获取，此许可即保持有效。如果客户内容适用单独的许可条款，客户应确保这些条款至少向外部最终用户授予上述权限。',
         'B. License grant to External End Users.': 'B. 向外部最终用户授予许可。',
         'Unless Customer Content comes with a separate license granting GitHub the rights it needs to run the Online Services, Customer grants to GitHub the right to use Customer Content and make incidental copies as necessary to provide the Online Services or support, or for security reasons. These rights apply to both Public and Private Repositories.':
-          '除非客户内容附带单独的许可证，并已向 GitHub 授予运行在线服务所需的权利，否则客户授予 GitHub 使用客户内容以及在提供在线服务、支持或出于安全原因而有必要时制作附带副本的权利。这些权利同时适用于公共存储库和专用存储库。',
+          '除非客户内容附带单独的许可证，并已向 GitHub 授予运行在线服务所需的权利，否则客户授予 GitHub 使用客户内容以及在提供在线服务、支持或出于安全原因而有必要时制作附带副本的权利。这些权利同时适用于公共存储库和私有存储库。',
         'C. License grant to GitHub.': 'C. 向 GitHub 授予许可。',
         'Unless otherwise specifically agreed (for example in a contributor license agreement), whenever Customer adds Content to a repository, it licenses such Content under the same terms as the license for that repository.':
           '除非另有明确约定（例如在贡献者许可协议中），客户每次向存储库添加内容时，即按照该存储库许可证的相同条款许可该内容。',
@@ -94,7 +94,7 @@ export default {
         '“Privacy Statement” means the document describing GitHub’s processing of Customer’s personal data, available at gh.io/privacy.':
           '“隐私声明”指描述 GitHub 如何处理客户个人数据的文件，详见 gh.io/privacy。',
         '“Private Repository” means a repository which allows a Customer or an End User to control access to Content.':
-          '“专用存储库”指允许客户或最终用户控制内容访问权限的存储库。',
+          '“私有存储库”指允许客户或最终用户控制内容访问权限的存储库。',
         '“Product” means all Software, Online Services and Additional products that GitHub offers, including Previews, updates, patches, bug fixes and support provided by GitHub.':
           '“产品”指 GitHub 提供的所有软件、在线服务和附加产品，包括 GitHub 提供的预览版、更新、补丁、错误修复和支持服务。',
         '“Product Specific Terms” means the terms for specific Products available at gh.io/terms.':

@@ -749,7 +749,7 @@ export default {
         `存储库仅限于${owner === 'your personal account' ? '你的个人帐户' : ` ${owner}`}。更改聊天范围以在其他所有者的存储库中工作。`
     ]),
     composerRule([/^Cloud sessions are disabled for ([\w.-]+)$/, '$1 已禁用云端会话']),
-    [/^Private repository selection is restricted to ([\w.-]+)\.$/, '专用存储库只能从 $1 中选择。'],
+    [/^Private repository selection is restricted to ([\w.-]+)\.$/, '私有存储库只能从 $1 中选择。'],
     composerRule([/^Repository: (.+)$/, (_, value: string) => `存储库：${pickerValue(value)}`]),
     composerRule([/^Branch: (.+)$/, (_, value: string) => `分支：${pickerValue(value)}`]),
     composerRule([/^Remove ([\w.-]+\/[\w.-]+)$/, '删除 $1']),

@@ -674,6 +674,8 @@ export default {
     'Could not save your dismissal.': '无法保存关闭操作。'
   },
   scoped: {
+    'Add personal agents to .copilot/agents in your configured dotfiles repository, or select a repository with custom agents.':
+      '将个人智能体添加到你配置的点文件存储库中的 .copilot/agents，或选择包含自定义智能体的存储库。',
     // 环境选择器与个人自定义页（/copilot/customize）。
     'No remote environments configured.': '尚未配置远程环境。',
     'Create a custom environment': '创建自定义环境',
@@ -905,6 +907,10 @@ export default {
   // 仅存档为“文字、{' '} 空格、<strong>Completed</strong>、文字”，有打开的拉取请求时空格在第一段文字末尾。
   // 标签页名由 <strong> 突出，原文无引号，整句翻译后中文之间不留空格
   inline: [
+    [
+      'Add personal agents to {} in your configured dotfiles repository, or select a repository with custom agents.',
+      '将个人智能体添加到你配置的点文件存储库中的 {}，或选择包含自定义智能体的存储库。'
+    ],
     [
       'You have not created any sessions yet. Click {} to learn more about --remote or {} to start a free trial of Copilot cloud agent.',
       '你尚未创建任何会话。点击{}了解 --remote，或点击{}开始免费试用 Copilot 云端智能体。'

@@ -679,6 +679,8 @@ export default {
     'Could not save your dismissal.': '無法儲存關閉狀態。'
   },
   scoped: {
+    'Add personal agents to .copilot/agents in your configured dotfiles repository, or select a repository with custom agents.':
+      '將個人代理新增至你設定的點檔案儲存庫中的 .copilot/agents，或選取包含自訂代理的儲存庫。',
     // 环境选择器与个人自定义页（/copilot/customize）。
     'No remote environments configured.': '尚未設定遠端環境。',
     'Create a custom environment': '建立自訂環境',
@@ -910,6 +912,10 @@ export default {
   // 仅存档为“文字、{' '} 空格、<strong>Completed</strong>、文字”，有打开的拉取请求时空格在第一段文字末尾。
   // 标签页名由 <strong> 突出，原文无引号，整句翻译后中文之间不留空格
   inline: [
+    [
+      'Add personal agents to {} in your configured dotfiles repository, or select a repository with custom agents.',
+      '將個人代理新增至你設定的點檔案儲存庫中的 {}，或選取包含自訂代理的儲存庫。'
+    ],
     [
       'You have not created any sessions yet. Click {} to learn more about --remote or {} to start a free trial of Copilot cloud agent.',
       '你尚未建立任何工作階段。點選{}瞭解 --remote，或點選{}開始免費試用 Copilot 雲端代理。'

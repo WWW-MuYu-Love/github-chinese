@@ -67,6 +67,12 @@ const automationDictionary = {
   },
   scoped: {
     ...TOOL_ADDITIONS,
+    'Pick a repository, then click "Next" to review the details before creating the automation.':
+      '选择一个存储库，然后点击“下一步”，在创建自动化之前查看详细信息。',
+    'Review this automation before creating it': '创建之前请检查此自动化',
+    'Before creating this automation, check the triggers, prompt and tools. Once created, this automation will run in response to the specified triggers, and may be able to make changes in your repository using the specified tools.':
+      '创建此自动化之前，请检查触发条件、提示和工具。创建后，此自动化将响应指定的触发条件运行，并且可能使用指定工具更改你的存储库。',
+    'Description:': '说明：',
     'Copy to another repository': '复制到其他存储库',
     "Couldn't suggest tools. Please try again.": '无法推荐工具。请重试。',
     // 自动化列表、分组与详情中的固定界面文字；自动化名称、说明和分组名称通过正则保留原值。
@@ -499,6 +505,8 @@ const automationDictionary = {
   ],
   contextual: [
     ['main [class*="Rows__"]', { 'Created by': '创建者' }],
+    // 导入预览使用 <p><strong>Description:</strong> ...</p>，用户列表中的同名说明保留原文。
+    ['main p:has(> strong:first-child)', { 'Creates an issue summarizing merged PRs each week': '每周创建一个汇总已合并拉取请求的议题' }],
     // 仅翻译固定的推荐卡片文本；同名的自动化及说明在用户列表中保留原文。
     [
       'main [class*="Suggestions__"]',

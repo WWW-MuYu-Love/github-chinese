@@ -381,7 +381,7 @@ export default {
         'At the end of the first sentence, inserted ", including to the Suggestions you receive."': '在第一句末尾加入“包括你收到的建议。”',
         'deleted subsection (i)': '删除第 (i) 款',
         'Before the last sentence, inserted "If you have instructed GitHub otherwise, through purchasing or opting in to optional features or products that use alternative data processing such as custom private language models, those instructions will apply with respect to your use of those optional features or products."':
-          '在最后一句之前加入“如果你已通过购买或选择加入使用其他数据处理方式的可选功能或产品（例如自定义专用语言模型）向 GitHub 发出其他指示，则这些指示将适用于你对这些可选功能或产品的使用。”',
+          '在最后一句之前加入“如果你已通过购买或选择加入使用其他数据处理方式的可选功能或产品（例如自定义私有语言模型）向 GitHub 发出其他指示，则这些指示将适用于你对这些可选功能或产品的使用。”',
         'The GitHub DPA has been completely rewritten from the ground up, based on your feedback that our old DPA was, to quote one particular customer, "a mess."':
           '根据你们对旧版 GitHub 数据保护协议的反馈（用一位客户的话说，就是“一团糟”），我们从头完整重写了该协议',
         'Our new DPA is –': '我们的新版数据保护协议如下',

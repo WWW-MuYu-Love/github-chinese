@@ -138,8 +138,8 @@ function parenName(name: string): string {
  */
 export default {
   static: {
-    'Commits pushed with a private email are now blocked': '现已阻止使用专用电子邮件地址推送提交',
-    'Commits pushed with a private email are no longer blocked': '不再阻止使用专用电子邮件地址推送提交',
+    'Commits pushed with a private email are now blocked': '现已阻止使用私密电子邮件地址推送提交',
+    'Commits pushed with a private email are no longer blocked': '不再阻止使用私密电子邮件地址推送提交',
     'Archived the repository': '归档了存储库',
     'Unarchived the repository': '取消归档了存储库',
     'Cleared status': '清除了状态',

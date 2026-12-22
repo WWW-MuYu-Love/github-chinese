@@ -166,7 +166,7 @@ GitHub App、OAuth app 按官方词汇表译「GitHub 应用」「OAuth 应用�
 | archive / archived | 存档 / 已存档 | 官方正文（存档 368 / 归档 19）。Unarchive → 取消存档；Archive this repository → 存档此存储库；GitHub Archive Program → GitHub 存档计划 |
 | template | 模板 | 官方正文。Template repository → 模板存储库；Use this template → 使用此模板；generated from → 生成自 |
 | mirror | 镜像 | 官方词汇表。mirrored from → 镜像自；image 见 package 行 |
-| Public / Private / Internal | 公共 / 私有 / 内部 | 可见性，只用于存储库、包、项目、codespace 转发端口等资源。公共取官方词汇表、界面名（公共 22 / 公开 2）；Private 按用户规定（议题 #91）作“私有”，不采官方“专用”。Make public / Make private → 设为公共 / 设为私有。非可见性义：public preview → 公开预览；private preview → 私密预览；public key / private key → 公钥 / 私钥；public profile → 公开个人资料；组织成员身份 Public / Private → 公开 / 隐藏；Make profile private and hide activity → 将个人资料设为私密并隐藏活动；Keep my email addresses private → 对我的电子邮件地址保密；private contributions → 私密贡献 |
+| Public / Private / Internal | 公共 / 私有 / 内部 | 可见性，只用于存储库、包、项目、codespace 转发端口等资源。公共取官方词汇表、界面名（公共 22 / 公开 2）；Private 按用户规定（议题 #91）作“私有”，不采官方“专用”。Make public / Make private → 设为公共 / 设为私有。非可见性义：public preview → 公开预览；private preview → 私密预览；public key / private key → 公钥 / 私钥；public profile → 公开个人资料；组织成员身份 Public / Private → 公开 / 隐藏；Make profile private and hide activity → 将个人资料设为私密并隐藏活动；Keep my email addresses private → 对我的电子邮件地址保密；private email → 私密电子邮件；private contributions → 私密贡献 |
 | visibility | 可见性 | 官方正文。Change visibility → 更改可见性 |
 | transfer | 转让 / 转移 | 官方词汇表“传输”与其释义（转让存储库）矛盾，不采用。存储库、所有权 → 转让：Transfer ownership → 转让所有权，Transfer repository → 转让存储库；危险区域的 Transfer 按钮 → 转移（官方界面名 2 / 2）；议题、讨论 → 转移：Transfer issue → 转移议题；data transfer → 数据传输 |
 | license | 许可证 | 官方正文（831 / 许可 205）、页面标题。Add a license → 添加许可证；Choose a license → 选择许可证；计费义 Licensing、license seats → 许可、许可席位 |

@@ -1441,13 +1441,14 @@ describe('settings-developer 静态词条', () => {
       .map(([key]) => key)
       .sort()
     expect(withZhuanyong).toEqual([
-      'Commits pushed with a private email are no longer blocked',
-      'Commits pushed with a private email are now blocked',
       'Disable all private vulnerability reporting',
       'Disable private vulnerability reporting',
       'Enable all private vulnerability reporting'
     ])
-    expect(dict.scoped?.['Make private']).toBe('设为私有')
+    expect(matcher.translate('Make private', ['settings'])).toBe('设为私有')
+    expect(matcher.translate('Commits pushed with a private email are now blocked', ['settings'])).toBe(
+      '现已阻止使用私密电子邮件地址推送提交'
+    )
   })
 })
 

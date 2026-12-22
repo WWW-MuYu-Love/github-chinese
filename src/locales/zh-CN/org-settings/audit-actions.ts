@@ -1308,6 +1308,7 @@ const ACTION_TOKEN: Readonly<Record<string, string>> = {
   dependency: '依赖项',
   rule: '规则',
   private: '私有',
+  private_vulnerability_reporting: '专用漏洞报告',
   allow: '允许',
   merge: '合并',
   memory: '内存',

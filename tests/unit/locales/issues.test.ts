@@ -2156,6 +2156,7 @@ interface LabelSuggestionLocale {
   readonly ariaLabels: readonly [none: string, any: string]
   /** 标签说明 New feature or request 的译文 */
   readonly description: string
+  readonly names: readonly [enhancement: string, documentation: string]
 }
 
 const LABEL_SUGGESTION_LOCALES: readonly LabelSuggestionLocale[] = [
@@ -2164,14 +2165,16 @@ const LABEL_SUGGESTION_LOCALES: readonly LabelSuggestionLocale[] = [
     matcher: bundleMatcher,
     values: ['无标签', '有标签'],
     ariaLabels: ['无标签，标签', '有标签，标签'],
-    description: '新功能或功能请求'
+    description: '新功能或功能请求',
+    names: ['改进', '文档']
   },
   {
     name: 'zh-TW',
     matcher: createMatcher(zhTW),
     values: ['無標籤', '有標籤'],
     ariaLabels: ['無標籤，標籤', '有標籤，標籤'],
-    description: '新功能或功能請求'
+    description: '新功能或功能請求',
+    names: ['改進', '說明文件']
   }
 ]
 
@@ -2200,15 +2203,15 @@ describe.each(LABEL_SUGGESTION_LOCALES)('筛选框 label: 的取值建议（DOM�
     document.body.innerHTML = ''
   })
 
-  it('No label、Has label 与标签说明照常翻译，标签名 enhancement、documentation 保持原文', () => {
+  it('No label、Has label 与标签说明照常翻译，默认标签名按名称表翻译', () => {
     render(LABEL_SUGGESTIONS)
     expect(text('none')).toBe(locale.values[0])
     expect(text('any')).toBe(locale.values[1])
     expect(document.getElementById('none-option')?.getAttribute('aria-label')).toBe(locale.ariaLabels[0])
     expect(document.getElementById('any-option')?.getAttribute('aria-label')).toBe(locale.ariaLabels[1])
     expect(text('description')).toBe(locale.description)
-    expect(text('enhancement')).toBe('enhancement')
-    expect(text('documentation')).toBe('documentation')
+    expect(text('enhancement')).toBe(locale.names[0])
+    expect(text('documentation')).toBe(locale.names[1])
   })
 
   it('React 把显示名写回原文后（aria-label 已是译文）重新翻译', async () => {
@@ -2218,7 +2221,7 @@ describe.each(LABEL_SUGGESTION_LOCALES)('筛选框 label: 的取值建议（DOM�
     await settle()
     expect(text('none')).toBe(locale.values[0])
     expect(text('any')).toBe(locale.values[1])
-    expect(text('enhancement')).toBe('enhancement')
+    expect(text('enhancement')).toBe(locale.names[0])
   })
 
   it('停止后还原', () => {

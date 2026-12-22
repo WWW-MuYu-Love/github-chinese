@@ -159,6 +159,11 @@ describe('2026-12-22 页面文案补充', () => {
 
   it.each([
     ['Review involves', '审查涉及', '審查涉及'],
+    ['Has review involves', '有审查涉及', '有審查涉及'],
+    ['Has review-involves', '有审查涉及', '有審查涉及'],
+    ['Has Review involves, Review involves', '有审查涉及，审查涉及', '有審查涉及，審查涉及'],
+    ['Review involves, Filter', '审查涉及，筛选器', '審查涉及，篩選器'],
+    ['Type', '类型', '類型'],
     ['有 review involves', '有审查涉及', '有審查涉及'],
     ['review-involves', '审查涉及', '審查涉及'],
     ['Exclude review-involves', '排除审查涉及', '排除審查涉及']

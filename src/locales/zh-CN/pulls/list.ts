@@ -3,6 +3,7 @@ import {
   FILTER_BAR_INLINE,
   FILTER_BAR_RULES,
   FILTER_BAR_SCOPED,
+  FILTER_DYNAMIC_SUGGESTION_IGNORE,
   ISSUE_TYPE_SUGGESTION_IGNORE,
   LABEL_SUGGESTION_IGNORE
 } from '../issues/filter'
@@ -114,7 +115,6 @@ export default {
     ['li[role="option"] [class*="displayName__"], [role="listbox"] [data-component="ActionList.Item.Label"]', { AND: '且', OR: '或' }]
   ],
   static: {
-    'Review involves': '审查涉及',
     '有 review involves': '有审查涉及',
     'review involves': '审查涉及',
     'review-involves': '审查涉及',
@@ -226,6 +226,7 @@ export default {
   scoped: {
     // 筛选框（与议题列表同一组件）；Parent issue、Blocked by 在议题页由 issues/metadata.ts 收录
     ...FILTER_BAR,
+    Type: '类型',
     'Parent issue': '父议题',
     'Blocked by': '被阻止',
 
@@ -438,5 +439,5 @@ export default {
     ...FILTER_BAR_INLINE
   ],
   // 筛选框 label: 取值建议里的标签名（与议题列表同一组件）
-  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE]
+  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE, FILTER_DYNAMIC_SUGGESTION_IGNORE]
 } satisfies PageDictionary

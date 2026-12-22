@@ -33,11 +33,6 @@ const MONTH_LABELS: Readonly<Record<string, string>> = {
 /** 帳務使用量、單位與電子郵件警示補漏；保留數值精度及儲存庫識別。 */
 export default {
   static: {
-    '495.00 minutes': '495.00 分鐘',
-    '355.54 gigabyte-hours': '355.54 GB·小時',
-    '198.46 ai-units': '198.46 AI 單位',
-    '0.56 hours': '0.56 小時',
-    '0.28 gigabyte-months': '0.28 GB·月',
     'Get AI Usage Report': '取得 AI 使用量報告',
     'AI credits included with your plan, reset monthly. Enable additional usage to continue with pay-as-you-go credits once your run out of your included usage.':
       '方案包含的 AI 點數每月重設。啟用額外使用量，在所含使用量用盡後繼續使用隨用隨付的點數。',
@@ -101,6 +96,11 @@ export default {
     ]
   ],
   regexp: [
+    [new RegExp('^' + NUMBER + ' minutes?$'), '$1 分鐘'],
+    [new RegExp('^' + NUMBER + ' hours?$'), '$1 小時'],
+    [new RegExp('^' + NUMBER + ' gigabyte-hours?$'), '$1 GB·小時'],
+    [new RegExp('^' + NUMBER + ' gigabyte-months?$'), '$1 GB·月'],
+    [new RegExp('^' + NUMBER + ' ai-units?$'), '$1 AI 單位'],
     [new RegExp('^' + NUMBER + ' compute-sec$'), '$1 運算秒'],
     [new RegExp('^' + NUMBER + ' GB-sec$'), '$1 GB·秒'],
     [/^\/ (\$\d[\d,]*(?:\.\d+)?) budget$/, '/ $1 預算'],

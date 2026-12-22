@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { createMatcher } from '../../../src/core/matcher'
+import { detectPages } from '../../../src/core/page'
 import { createTranslator, type Translator } from '../../../src/core/translator'
 import type { PageKey } from '../../../src/core/types'
 import { zhCN } from '../../../src/locales/zh-CN'
 import { zhTW } from '../../../src/locales/zh-TW'
+import { $, settle } from '../core/helpers'
 
 const localeCases = [
   {
@@ -42,8 +44,9 @@ const originalTitle = document.title
 
 function start(html: string, matcher: ReturnType<typeof createMatcher>, path: string, pages: readonly PageKey[]): void {
   history.replaceState(null, '', path)
+  expect(detectPages(new URL(location.href))).toEqual(expect.arrayContaining([...pages]))
   document.body.innerHTML = html
-  translator = createTranslator({ matcher, host: window, resolvePages: () => pages })
+  translator = createTranslator({ matcher, host: window })
   translator.start()
 }
 
@@ -126,14 +129,125 @@ describe('2026-12-22 分拆 DOM 文案', () => {
       .map(type => `<li role="option" aria-label="${type}, Type"><span class="displayName__sample">${type}</span></li>`)
       .join('')
     start(
-      `<p id="filters"><span>Review involves</span> / <span>有 review involves</span> / <span>Exclude review-involves</span></p>` +
+      `<p id="filters"><span>Review involves</span> / <span>Has review involves</span> / <span>Exclude review-involves</span></p>` +
         `<ul role="listbox">${labelRows}${typeRows}</ul>`,
       matcher,
       '/pulls/authored',
-      ['common', 'repository', 'pulls']
+      ['common', 'pulls']
     )
     expect(document.querySelector('#filters')?.textContent).toBe(`${pullFilters[0]} / 有${pullFilters[1]} / ${pullFilters[2]}`)
     const translatedNames = [...document.querySelectorAll('.displayName__sample')].map(element => element.textContent)
     expect(translatedNames).toEqual([...pullLabels, 'acme-special-label', ...issueTypes, 'Epic'])
+  })
+
+  it.each(localeCases)('$locale：账单数值变化后整段、注释分隔及元素分隔均翻译', async ({ matcher, locale }) => {
+    const values = ['13.00 minutes', '1.12 hours', '369.10 gigabyte-hours', '0.88 gigabyte-months']
+    const expected = ['13.00 分钟', '1.12 小时', '369.10 GB·小时', '0.88 GB·月'].map(value =>
+      locale === '繁体' ? value.replace('分钟', '分鐘').replace('小时', '小時') : value
+    )
+    const formats = [
+      (value: string) => value,
+      (value: string) => value.replace(' ', '<!-- --> '),
+      (value: string) => value.replace(/^(\S+)/, '<span>$1</span>')
+    ]
+    start(
+      formats.map(format => '<div>' + values.map(value => `<p>${format(value)}</p>`).join('') + '</div>').join(''),
+      matcher,
+      '/settings/billing/usage?period=3&group=0&customer=15387909',
+      ['common', 'settings']
+    )
+    expect([...document.querySelectorAll('p')].map(element => element.textContent)).toEqual([...expected, ...expected, ...expected])
+    document.querySelector('p')!.textContent = '1,234.500 minutes'
+    await settle()
+    expect(document.querySelector('p')!.textContent).toBe(locale === '繁体' ? '1,234.500 分鐘' : '1,234.500 分钟')
+  })
+
+  it.each(localeCases)('$locale：筛选菜单重绘、替换与复用节点后按名称表翻译', async ({ matcher, pullLabels, issueTypes, locale }) => {
+    start(
+      '<input id="query" value="label:documentation type:Feature"><span id="type-heading">Type</span><ul id="options"></ul>',
+      matcher,
+      '/pulls/authored',
+      ['common', 'pulls']
+    )
+    expect($('#type-heading').textContent).toBe(locale === '繁体' ? '類型' : '类型')
+    $('#options').innerHTML =
+      '<li id="label-option" role="option" data-telemetry-action="shared.filter.select_suggestion" aria-label="documentation, Label" data-value="documentation">' +
+      '<span class="displayName__sample" id="label">documentation</span></li>' +
+      '<li id="type-option" role="option" aria-label="Feature, Type"><span data-component="ActionList.Item.Label" id="type">Feature</span></li>'
+    await settle()
+    expect($('#label').textContent).toBe(pullLabels[1])
+    expect($('#type').textContent).toBe(issueTypes[0])
+    ;($('#label').firstChild as Text).data = 'documentation'
+    ;($('#type').firstChild as Text).data = 'Task'
+    await settle()
+    expect($('#label').textContent).toBe(pullLabels[1])
+    expect($('#type').textContent).toBe(issueTypes[1])
+    $('#label').innerHTML = '<mark>doc</mark>umentation'
+    $('#type').innerHTML = '<span>Fea</span><span>ture</span>'
+    await settle()
+    expect($('#label').textContent).toBe(pullLabels[1])
+    expect($('#type').textContent).toBe(issueTypes[0])
+    $('#label-option').setAttribute('aria-label', 'documentation, Author')
+    $('#type-option').setAttribute('aria-label', 'Feature, Assignee')
+    await settle()
+    expect($('#label').textContent).toBe('documentation')
+    expect($('#type').textContent).toBe('Feature')
+    $('#label-option').setAttribute('aria-label', 'documentation, Label')
+    $('#type-option').setAttribute('aria-label', 'Feature, Type')
+    await settle()
+    expect($('#label').textContent).toBe(pullLabels[1])
+    expect($('#type').textContent).toBe(issueTypes[0])
+    $('#label').innerHTML = '<mark>doc</mark>umentation-custom'
+    $('#type').textContent = 'Epic'
+    await settle()
+    expect($('#label').textContent).toBe('documentation-custom')
+    expect($('#type').textContent).toBe('Epic')
+    expect(($('#query') as HTMLInputElement).value).toBe('label:documentation type:Feature')
+    expect($('#label-option').getAttribute('data-value')).toBe('documentation')
+  })
+
+  it.each(localeCases)('$locale：区分固定操作和同名用户内容，停用时还原拆分名称', ({ matcher, pullLabels, issueTypes, locale }) => {
+    const items = [
+      ['No Label', 'Label', 'No label'],
+      ['Has Label', 'Label', 'Has label'],
+      ['No Type', 'Type', 'No type'],
+      ['Has Type', 'Type', 'Has type'],
+      ['good first issue', 'Label', '<mark>good</mark> first issue'],
+      ['Feature', 'Type', '<span>Fea</span>ture'],
+      ['documentation', 'Type', 'documentation'],
+      ['Open', 'Label', 'Open'],
+      ['documentation', 'Author', 'documentation'],
+      ['Task', 'Repository', 'Task']
+    ]
+    start(
+      '<ul>' +
+        items
+          .map(
+            ([name, kind, content]) =>
+              `<li role="option" aria-label="${name}, ${kind}"><span class="displayName__sample">${content}</span></li>`
+          )
+          .join('') +
+        '</ul>',
+      matcher,
+      '/pulls/authored',
+      ['common', 'pulls']
+    )
+    const names = () => [...document.querySelectorAll('.displayName__sample')].map(element => element.textContent)
+    const operations = locale === '繁体' ? ['無標籤', '有標籤', '無類型', '有類型'] : ['无标签', '有标签', '无类型', '有类型']
+    expect(names()).toEqual([...operations, pullLabels[5], issueTypes[0], 'documentation', 'Open', 'documentation', 'Task'])
+    translator!.stop()
+    expect(names()).toEqual([
+      'No label',
+      'Has label',
+      'No type',
+      'Has type',
+      'good first issue',
+      'Feature',
+      'documentation',
+      'Open',
+      'documentation',
+      'Task'
+    ])
+    expect(document.querySelector('mark')!.textContent).toBe('good')
   })
 })

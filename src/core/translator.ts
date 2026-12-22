@@ -4290,7 +4290,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const originals = sources as string[]
     const source = originals.join('')
     const part = elementMatches(typeIndex, root) ? 'type' : 'name'
-    const translated = matcher.translateLabel(source, part)
+    // Type 限定符也包含条目种类；它们只在筛选建议中放行，不加入组织默认类型名称表。
+    const translated =
+      part === 'type' && ['Issue', 'Pull Request'].includes(normalizeText(source))
+        ? translate(source)
+        : matcher.translateLabel(source, part)
     nodes.forEach((node, index) => {
       if (translated === undefined) restoreSource(node, originals[index]!)
       else if (index === 0) writeTranslation(node, originals[index]!, translated, { hoverSource: source, host: root })

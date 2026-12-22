@@ -679,6 +679,21 @@ export default {
     'Could not save your dismissal.': '無法儲存關閉狀態。'
   },
   scoped: {
+    // 环境选择器与个人自定义页（/copilot/customize）。
+    'No remote environments configured.': '尚未設定遠端環境。',
+    'Create a custom environment': '建立自訂環境',
+    'reate a custom environment': '建立自訂環境',
+    'MCP Servers': 'MCP 伺服器',
+    'Your personal MCP servers are available for Copilot in the cloud. Verified MCP servers, currently in preview, are available even when Copilot runs locally.':
+      '你的個人 MCP 伺服器可供雲端 Copilot 使用。目前處於預覽階段的已驗證 MCP 伺服器在 Copilot 於本機執行時也可使用。',
+    'No MCP servers found.': '找不到 MCP 伺服器。',
+    'Skills and custom agents come from your dotfiles repository.': '技能與自訂代理來自你的點檔案儲存庫。',
+    'Open dotfiles settings': '開啟點檔案設定',
+    'Resources for specialized tasks.': '用於特定工作的資源。',
+    'No skills found.': '找不到技能。',
+    'Custom Agents': '自訂代理',
+    'Specialized Copilot agents for your workflows.': '專為你的工作流程設計的 Copilot 代理。',
+    'No custom agents found.': '找不到自訂代理。',
     'Expand Automations': '展開自動化',
     'Open Copilot navigation': '開啟 Copilot 導覽',
     'Copilot is unavailable for this repository because of organization-specific policies. Admins can update allowed repositories in Organization settings > Copilot > Cloud or in Enterprise Copilot settings.':

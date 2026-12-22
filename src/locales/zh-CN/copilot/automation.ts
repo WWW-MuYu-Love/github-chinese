@@ -1,6 +1,15 @@
 import type { PageDictionary } from '../../../core/types'
 import { lookupTable } from '../../../core/table'
 
+/** 工具选择器与移除按钮共用的新增工具名称。 */
+const TOOL_ADDITIONS: Readonly<Record<string, string>> = {
+  'Read issue artifacts': '读取议题产物',
+  'Write issue artifacts': '写入议题产物',
+  'Read PR artifacts': '读取拉取请求产物',
+  'Write PR artifacts': '写入拉取请求产物',
+  'Change branch': '更改分支'
+}
+
 /** Copilot 自动化列表、分组、详情、新建表单与应用启动页。 */
 const automationDictionary = {
   static: {
@@ -57,6 +66,9 @@ const automationDictionary = {
       '建议设置每日、每周或每月用量上限，避免重复运行消耗无限量的 AI 额度。'
   },
   scoped: {
+    ...TOOL_ADDITIONS,
+    'Copy to another repository': '复制到其他存储库',
+    "Couldn't suggest tools. Please try again.": '无法推荐工具。请重试。',
     // 自动化列表、分组与详情中的固定界面文字；自动化名称、说明和分组名称通过正则保留原值。
     Suggestions: '推荐',
     'Dismiss automation suggestions': '关闭自动化推荐',
@@ -539,6 +551,7 @@ const automationDictionary = {
 } satisfies PageDictionary
 
 const automationToolLabels: Readonly<Record<string, string>> = {
+  ...TOOL_ADDITIONS,
   'List issues': '列出议题',
   'Search issues': '搜索议题',
   'Create issue': '创建议题',

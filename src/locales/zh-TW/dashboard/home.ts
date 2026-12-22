@@ -131,6 +131,10 @@ export default {
     // 右侧栏：最新变更、探索存储库
     'Latest changes': '最新變更',
     'View changelog →': '查看變更記錄 →',
+    'Email notification fixes on github.com': 'github.com 的電子郵件通知修正',
+    'Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot': 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6',
+    'Issue timeline preview on by default and draft issue status': '議題時間軸預覽預設開啟並新增草稿議題狀態',
+    'GPT-Ada is now in private preview for GitHub Copilot': 'GPT-Ada 現已在 GitHub Copilot 中開放私人預覽',
     'Secret scanning reduces false positives for Slack': '機密掃描減少 Slack 誤報',
     'Issue statuses and repository boards are in public preview': '議題狀態和儲存庫看板現已開放公開預覽',
     'More predictable notifications on GitHub.com': 'GitHub.com 的通知更加可預測',

@@ -68,6 +68,7 @@
     "cheerio-select": {
       "css-select": "6.0.0"
     },
+    "parse5": "8.1.1",
     "cross-spawn": "7.1.2",
     "css-what": "8.1.0",
     "glob": "14.0.7",

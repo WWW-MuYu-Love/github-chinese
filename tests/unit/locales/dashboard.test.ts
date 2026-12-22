@@ -482,7 +482,11 @@ describe('dashboard 静态词条', () => {
     ['GitHub Copilot in VS Code, November 2026 releases', 'GitHub Copilot 在 VS Code 中的 2026 年 11 月版本更新'],
     ['Repository code coverage view is now in public preview', '儲存庫程式碼涵蓋率檢視現已開放公開預覽'],
     ['Billing contact email verification is now available', '帳單聯絡電子郵件驗證現已推出'],
-    ['New GitHub Apps and OAuth apps require expiring user tokens', '新的 GitHub 應用程式和 OAuth 應用程式必須使用會到期的使用者權杖']
+    ['New GitHub Apps and OAuth apps require expiring user tokens', '新的 GitHub 應用程式和 OAuth 應用程式必須使用會到期的使用者權杖'],
+    ['Email notification fixes on github.com', 'github.com 的電子郵件通知修正'],
+    ['Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot', 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6'],
+    ['Issue timeline preview on by default and draft issue status', '議題時間軸預覽預設開啟並新增草稿議題狀態'],
+    ['GPT-Ada is now in private preview for GitHub Copilot', 'GPT-Ada 現已在 GitHub Copilot 中開放私人預覽']
   ])('繁体中文翻译首页动态标题：%s', (source, expected) => {
     expect(createMatcher(zhTW).translate(source, ['common', 'dashboard'])).toBe(expected)
   })
@@ -494,6 +498,10 @@ describe('dashboard 静态词条', () => {
     ['Repository code coverage view is now in public preview', '存储库代码覆盖率视图现已开放公开预览'],
     ['Billing contact email verification is now available', '账单联系邮箱验证现已可用'],
     ['New GitHub Apps and OAuth apps require expiring user tokens', '新建的 GitHub 应用和 OAuth 应用必须使用会过期的用户令牌'],
+    ['Email notification fixes on github.com', 'github.com 的电子邮件通知修复'],
+    ['Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot', 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6'],
+    ['Issue timeline preview on by default and draft issue status', '议题时间线预览默认开启并新增草稿议题状态'],
+    ['GPT-Ada is now in private preview for GitHub Copilot', 'GPT-Ada 现已在 GitHub Copilot 中开放私密预览'],
     ['View changelog →', '查看更新日志 →'],
     ['Explore repositories', '探索存储库'],
     ['Your teams', '你的团队'],

@@ -33,6 +33,11 @@ const MONTH_LABELS: Readonly<Record<string, string>> = {
 /** 计费使用情况、单位与电子邮件警报补漏；保留数值精度及仓库标识。 */
 export default {
   static: {
+    '495.00 minutes': '495.00 分钟',
+    '355.54 gigabyte-hours': '355.54 GB·小时',
+    '198.46 ai-units': '198.46 AI 单位',
+    '0.56 hours': '0.56 小时',
+    '0.28 gigabyte-months': '0.28 GB·月',
     'Get AI Usage Report': '获取 AI 使用情况报告',
     'AI credits included with your plan, reset monthly. Enable additional usage to continue with pay-as-you-go credits once your run out of your included usage.':
       '计划包含的 AI 额度每月重置。启用额外使用量，在包含的使用量用尽后继续使用按量付费的额度。',

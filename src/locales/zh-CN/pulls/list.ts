@@ -108,6 +108,11 @@ export default {
     ['li[role="option"] [class*="displayName__"], [role="listbox"] [data-component="ActionList.Item.Label"]', { AND: '且', OR: '或' }]
   ],
   static: {
+    'Review involves': '审查涉及',
+    '有 review involves': '有审查涉及',
+    'review involves': '审查涉及',
+    'review-involves': '审查涉及',
+    'Exclude review-involves': '排除审查涉及',
     'You approved this pull request': '你已批准此拉取请求',
     // 列表头部
     'Search pull requests': '搜索拉取请求',

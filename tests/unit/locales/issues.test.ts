@@ -2403,6 +2403,9 @@ const DEFAULT_LABEL_NAMES: readonly (readonly [string, string, string])[] = [
   ['invalid', '无效', '無效'],
   ['question', '疑问', '疑問'],
   ['wontfix', '不予修复', '不予修正'],
+  ['contribution', '贡献', '貢獻'],
+  ['feedback', '反馈', '意見回饋'],
+  ['rule', '规则', '規則'],
   ['dependencies', '依赖项', '相依項目'],
   ['accessibility', '辅助功能', '無障礙']
 ]

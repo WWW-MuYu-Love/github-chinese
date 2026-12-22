@@ -39,6 +39,8 @@ export default {
       '将代码空间访问和安全设置更新为禁止访问所有存储库'
   },
   scoped: {
+    'Copilot cloud agent has been enabled for': '已启用 Copilot 云端智能体 适用对象为',
+    'by setube.': '操作人 setube。',
     'Filter events by country with': '按国家/地区筛选事件使用',
     'filter by author': '按作者筛选',
     'filter by token ID': '按令牌 ID 筛选',
@@ -76,10 +78,7 @@ export default {
     ],
     ['.audit-log-details-cont > .actor-and-action + div .context', { 'Agent Secrets': '智能体机密' }],
     // 动作与组织名分属两个 context 元素，不能把链接中的同名用户当成动作。
-    [
-      '.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))',
-      { Prevented: '已禁止', Allowed: '已允许' }
-    ],
+    ['.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))', { Prevented: '已禁止', Allowed: '已允许' }],
     [
       '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.set_actions_fork_pr_approvals_policy"]) > .actor-and-action + div > span.context:not(:has(a))',
       {
@@ -412,7 +411,10 @@ export default {
     ['Members can no longer view dependency insights in the {} organization.', '成员不能再查看 {} 组织中的依赖项洞察。'],
     ['Members can no longer delete or transfer repositories in the {} organization.', '成员不能再删除或转让 {} 组织中的存储库。'],
     ['Disabled members from changing repository visibilities in the {} organization.', '已禁止成员更改 {} 组织中的存储库可见性。'],
-    ['Repository admins can no longer install GitHub Apps for their repositories in {}', '存储库管理员不能再为其存储库安装 GitHub 应用 适用于 {}'],
+    [
+      'Repository admins can no longer install GitHub Apps for their repositories in {}',
+      '存储库管理员不能再为其存储库安装 GitHub 应用 适用于 {}'
+    ],
     ['App access requests are now disabled for everyone in {}', '现已禁止所有人申请应用访问请求 适用于 {}'],
     ['App access requests are now limited to members only in {}', '应用访问请求现在仅限成员提出 适用于 {}'],
     ['Members can no longer publish public GitHub Pages in the {} organization.', '成员不能再发布 {} 组织中的公共 GitHub 页面。'],
@@ -688,7 +690,10 @@ export default {
       '{} {} 组织的成员仅创建公共和内部存储库'
     ],
     ['{} members to invite outside collaborators to repositories in the {} organization', '{} {} 组织的成员邀请外部协作者加入存储库'],
-    ['Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.', '只有至少拥有 {} 组织中存储库分类权限的用户才能在这些存储库中创建新讨论。'],
+    [
+      'Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.',
+      '只有至少拥有 {} 组织中存储库分类权限的用户才能在这些存储库中创建新讨论。'
+    ],
     [
       'Changed the base repository permission setting from {} to {} for the {} organization.',
       '将基本存储库权限设置从 {} 更改为 {}，适用于 {} 组织。'

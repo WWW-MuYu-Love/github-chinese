@@ -156,7 +156,7 @@ const FILTER_VALUE: Readonly<Record<string, string>> = {
   Locked: '已锁定',
   Unlocked: '未锁定',
   Unmerged: '未合并',
-  Private: '专用',
+  Private: '私有',
   Public: '公共',
   Repository: '存储库',
   Unread: '未读',

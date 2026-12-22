@@ -187,7 +187,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['I’m not interested in forked repositories from mona', '对 mona 复刻的存储库不感兴趣'],
       ["I'm not interested in published releases from github-actions[bot]", '对来自 github-actions[bot] 的已发布发行版不感兴趣'],
       ["I'm not interested in merged pull requests from setube", '对来自 setube 的已合并拉取请求不感兴趣'],
-      ["I'm not interested in private to public repositories from setube", '对来自 setube 的专用转公开存储库不感兴趣'],
+      ["I'm not interested in private to public repositories from setube", '对来自 setube 的私有转公开存储库不感兴趣'],
       ["I'm not interested in created repositories from setube", '对来自 setube 的已创建存储库不感兴趣'],
       [
         "This will remove janestreet/agent_skills from the 1 list that it's been added to.",
@@ -210,7 +210,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['I want to see fewer trending repositories', '减少热门存储库动态'],
       ['I want to see fewer published releases', '减少已发布发行版的动态'],
       ['I want to see fewer merged pull requests', '减少已合并拉取请求动态'],
-      ['I want to see fewer private to public repositories', '减少专用转公开存储库动态'],
+      ['I want to see fewer private to public repositories', '减少私有转公开存储库动态'],
       ['I want to see fewer created repositories', '减少已创建存储库动态'],
       ['I want to see fewer followed users', '减少关注用户动态']
     ],

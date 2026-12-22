@@ -298,6 +298,60 @@ const MARKDOWN_ALERT_TITLES: Readonly<Record<string, string>> = {
 const EXIT_SELECTOR = EXIT_SELECTORS.join(', ')
 const LABEL_SELECTOR = LABEL_SELECTORS.join(', ')
 const SAVED_REPLY_SELECTOR = 'li[role="option"][class*="SavedReplies__"]'
+/** /notifications 查询框内由 GitHub 提供的固定筛选值；动态作者、组织和存储库名不在其中。 */
+const NOTIFICATION_FILTER_VALUES: ReadonlySet<string> = new Set([
+  'repo:',
+  'is:',
+  'reason:',
+  'author:',
+  'org:',
+  'read',
+  'unread',
+  'done',
+  'check-suite',
+  'commit',
+  'gist',
+  'release',
+  'repository-invitation',
+  'repository-vulnerability-alert',
+  'repository-advisory',
+  'discussion',
+  'issue-or-pull-request',
+  'Reasons',
+  'assign',
+  'author',
+  'comment',
+  'invitation',
+  'manual',
+  'mention',
+  'review-requested',
+  'security-advisory-credit',
+  'security-alert',
+  'state-change',
+  'subscribed',
+  'team-mention',
+  'ci-activity',
+  'approval-requested',
+  'member-feature-requested',
+  'agent-session-finished',
+  'automation-proposal',
+  'Authors'
+])
+/** /pulls/authored 筛选器中 GitHub 提供的默认标签与议题类型；组织自定义名称保持原文。 */
+const PULL_AUTHORED_FILTER_LABELS: ReadonlySet<string> = new Set([
+  'contribution',
+  'documentation',
+  'duplicate',
+  'enhancement',
+  'feedback',
+  'good first issue',
+  'help wanted',
+  'invalid',
+  'question',
+  'rule',
+  'wontfix'
+])
+const PULL_AUTHORED_FILTER_TYPES: ReadonlySet<string> = new Set(['Feature', 'Task'])
 /** 标签区域里逐层包装的层数上限（标签页的标签链接里，文字套在三层元素里） */
 const MAX_LABEL_DEPTH = 6
 const TRANSLATABLE: ReadonlySet<string> = new Set(TRANSLATABLE_ATTRIBUTES)
@@ -763,7 +817,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 放行的跳过标签：自身未命中忽略规则时不算跳过区域，继续向上找 */
   function isReleasedSkipTag(element: Element): boolean {
     const fixedUi =
-      isFixedUiCodeLabel(element) || isFixedActionsLabel(element) || isHostedRunnerHeading(element) || isNativeMarkdownUi(element)
+      isFixedUiCodeLabel(element) ||
+      isFixedActionsLabel(element) ||
+      isFixedNotificationFilterLabel(element) ||
+      isHostedRunnerHeading(element) ||
+      isNativeMarkdownUi(element)
     return ((SKIP_TAGS.has(element.localName) && isReleasedTag(element)) || fixedUi) && (!elementMatches(ignore, element) || fixedUi)
   }
 
@@ -956,6 +1014,49 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const option = element.closest('li[role="option"]')
     if (!option) return false
     return records.attributeSource(option, 'aria-label', option.getAttribute('aria-label')) === source + ', Branch'
+  }
+
+  /** 通知查询框只放行明确收录的固定筛选选项，任意作者、组织和存储库取值仍受保护。 */
+  function isFixedNotificationFilterLabel(element: Element): boolean {
+    if (
+      !pages.includes('notifications') ||
+      !/^\/notifications\/?$/.test(host.location.pathname) ||
+      !safeMatches(element, 'query-builder .QueryBuilder-ListWrap [data-type="filter-item"] .ActionListItem-label')
+    )
+      return false
+    const option = element.closest('li[data-type="filter-item"]')
+    return option !== null && NOTIFICATION_FILTER_VALUES.has(normalizeText(sourceTextOf(element)))
+  }
+
+  /** 拉取请求 authored 筛选器只放行用户要求的默认标签与议题类型。 */
+  function pullAuthoredFilterLabelPart(element: Element): LabelPart | undefined {
+    if (!pages.includes('pulls') || !/^\/pulls\/authored\/?$/.test(host.location.pathname)) return undefined
+    const option = element.closest('li[role="option"]')
+    if (!option) return undefined
+    const aria = records.attributeSource(option, 'aria-label', option.getAttribute('aria-label'))
+    const kind = typeof aria === 'string' ? /,\s*(Label|Type)$/.exec(normalizeText(aria))?.[1] : undefined
+    if (!kind) return undefined
+    const part: LabelPart = kind === 'Type' ? 'type' : 'name'
+    const allowed = part === 'type' ? PULL_AUTHORED_FILTER_TYPES : PULL_AUTHORED_FILTER_LABELS
+    const candidates = option.querySelectorAll('[class*="displayName__"], [data-component="ActionList.Item.Label"]')
+    const match = [...candidates].some(candidate => allowed.has(normalizeText(sourceTextOf(candidate))))
+    return match ? part : undefined
+  }
+
+  function isFixedPullAuthoredFilterLabel(element: Element): boolean {
+    return pullAuthoredFilterLabelPart(element) !== undefined
+  }
+
+  function translatePullAuthoredFilterLabel(element: Element): void {
+    const part = pullAuthoredFilterLabelPart(element)
+    if (!part) return
+    const option = element.closest('li[role="option"]')!
+    for (const candidate of option.querySelectorAll('[class*="displayName__"], [data-component="ActionList.Item.Label"]')) {
+      const walker = doc.createTreeWalker(candidate, SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        translateLabelText(node as Text, part)
+      }
+    }
   }
 
   /** 运行器列表的两种托管类别是固定界面标题；自托管运行器名称仍受列表标题保护。 */
@@ -1547,10 +1648,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     // 审核日志摘要的语境 span 优先使用语境词条（例如 selected repositories），
     // 避免组织设置通用词条把计数用的「个所选存储库」套到单个取值上。
-    if (
-      parent?.matches('.audit-log-details-cont > .actor-and-action + div > .context') &&
-      matcher.hasContextual(pages)
-    ) {
+    if (parent?.matches('.audit-log-details-cont > .actor-and-action + div > .context') && matcher.hasContextual(pages)) {
       for (const [selector, hit] of matcher.contextual(source, pages)) {
         if (parent.closest(selector) !== null) {
           contextualNodes.add(node)
@@ -3364,7 +3462,16 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     const nativeMarkdownUi = ignored && isNativeMarkdownUi(element)
     if (nativeMarkdownUi) nativeMarkdownBlocks.add(element)
-    if (ignored && !isFixedUiCodeLabel(element) && !isFixedActionsLabel(element) && !isHostedRunnerHeading(element) && !nativeMarkdownUi) {
+    const fixedPullAuthoredLabel = ignored && isFixedPullAuthoredFilterLabel(element)
+    if (
+      ignored &&
+      !isFixedUiCodeLabel(element) &&
+      !isFixedActionsLabel(element) &&
+      !isFixedNotificationFilterLabel(element) &&
+      !fixedPullAuthoredLabel &&
+      !isHostedRunnerHeading(element) &&
+      !nativeMarkdownUi
+    ) {
       if (mode === 'retranslate') restoreSubtree(element)
       applyRootRules(element)
       const placeholder = placeholderNode(element)
@@ -3378,6 +3485,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
       // 遍历走到的忽略区域根都是最外层的：命中标签区域时其中的默认标签照常翻译
       if (labelsEnabled && elementMatches(labelIndex, element)) translateLabelRoot(element)
       rejectedPending?.push(element)
+      return FILTER_REJECT
+    }
+    if (fixedPullAuthoredLabel) {
+      translatePullAuthoredFilterLabel(element)
       return FILTER_REJECT
     }
     if (TIME_TAGS.has(localName)) {
@@ -4281,7 +4392,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 标签区域里的那段文字：整段命中所在区域（名称、说明或星标列表名，见 labelPartOf）的表或标签正则时写入译文；
    * 不命中时写回原文（写过译文、原文后来变了，或解析器在译文后追加了文字）。不记未翻译
    */
-  function translateLabelText(node: Text): void {
+  function translateLabelText(node: Text, forcedPart?: LabelPart): void {
     // 讨论自动补全里的作者、类别可与默认标签或状态同名。只读取原生说明确定类型，不改查询值。
     const discussionSuggestion = pages.includes('discussions')
       ? node.parentElement?.closest('#discussions-search-combobox-results [data-type="filter-item"]')
@@ -4300,7 +4411,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
       ['Unreviewed', 'withdrawn'].includes(normalizeText(records.peekText(node)))
     // 没有记录时只看当前文字，名称、说明、列表名都不命中就不取原文（取原文有副作用，见 sourceOf），也不判断区域种类
     if (!records.hasText(node) && !advisoryStatus && stateTranslation === undefined && !isLabelText(node.data)) return
-    const part = labelPartOf(node)
+    const part = forcedPart ?? labelPartOf(node)
     let source = sourceOf(node)
     if (source === CONTESTED) {
       // 与页面脚本互相覆盖（当前不是自身写入）时不处理。解析器在译文后只追加了符号、标点时，记录已改为追加后的原文、
@@ -4316,7 +4427,9 @@ export function createTranslator(options: TranslatorOptions): Translator {
         ? translate(source)
         : matcher.translateLabel(source, part)
     if (translated === undefined) restoreSource(node, source)
-    else writeTranslation(node, source, translated)
+    else {
+      writeTranslation(node, source, translated)
+    }
   }
 
   /**
@@ -4572,10 +4685,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
         const keySource = sourceOf(key),
           valueSource = sourceOf(value)
         return (
-          keySource !== CONTESTED &&
-          valueSource !== CONTESTED &&
-          keySource.trim() === 'action' &&
-          /^issue_type\./.test(valueSource.trim())
+          keySource !== CONTESTED && valueSource !== CONTESTED && keySource.trim() === 'action' && /^issue_type\./.test(valueSource.trim())
         )
       })
       for (const row of table.querySelectorAll('tr')) {
@@ -4669,7 +4779,8 @@ export function createTranslator(options: TranslatorOptions): Translator {
           normalized === 'disabled'
         const securityConfigurationTimestamp =
           /^security_configuration_(?:created_at|updated_at)$/.test(key) && /^Created on [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(normalized)
-        if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp) continue
+        if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp)
+          continue
         let translated: string | undefined
         if (universalEnum || enumeration?.has(normalized)) {
           translated = auditDetailsTranslation(source, value)
@@ -4764,7 +4875,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
    * 位于合并区域内时所在区域随之重算（不能再整段合并；区域内没有写入时同样）
    */
   function restoreIfWritten(region: Element): void {
-    if (isNativeMarkdownUi(region)) return
+    if (isNativeMarkdownUi(region) || isFixedPullAuthoredFilterLabel(region)) return
     if (hasRecordsWithin(region)) {
       restoreSubtree(region)
       inline.noteRewritten(region)
@@ -4827,7 +4938,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     } catch {
       return
     }
-    for (const element of found) if (!isNativeMarkdownUi(element)) restoreSubtree(element)
+    for (const element of found) if (!isNativeMarkdownUi(element) && !isFixedPullAuthoredFilterLabel(element)) restoreSubtree(element)
   }
 
   /**
@@ -4846,7 +4957,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     beginRound()
     for (const region of regions) {
       const outer = region.parentElement && closestOf(region.parentElement, structuralSelector)
-      if (outer === null && region.isConnected) restoreIfWritten(region)
+      if (outer === null && region.isConnected && !isFixedPullAuthoredFilterLabel(region)) restoreIfWritten(region)
     }
     endRound()
   }

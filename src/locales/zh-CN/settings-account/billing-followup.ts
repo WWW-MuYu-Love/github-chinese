@@ -63,6 +63,13 @@ export default {
       '包含的使用量达到 90% 和 100% 时将不再发送电子邮件警报。',
     'No budgets to show': '暂无可显示的预算'
   },
+  inline: [
+    ['{} minutes', '{} 分钟'],
+    ['{} gigabyte-hours', '{} GB·小时'],
+    ['{} ai-units', '{} AI 单位'],
+    ['{} hours', '{} 小时'],
+    ['{} gigabyte-months', '{} GB·月']
+  ],
   contextual: [
     [
       'react-app[app-name="billing-app"]',

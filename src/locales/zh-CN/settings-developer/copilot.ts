@@ -397,6 +397,8 @@ export default {
     'Address code scanning alerts': '处理代码扫描警报',
     'Sync your Copilot customizations': '同步 Copilot 自定义设置',
     'Sync customizations to cloud sessions': '将自定义设置同步到云端会话',
+    'Use the skills, custom agents and custom instructions in your local': '使用本地',
+    'folder in Copilot cloud sessions and Codespaces.': '文件夹中的技能、自定义智能体和自定义指令，适用于 Copilot 云端会话和代码空间。',
     'Use the skills, custom agents and custom instructions in your local .copilot folder in Copilot cloud sessions and Codespaces.':
       '在 Copilot 云端会话和代码空间中使用本地 .copilot 文件夹里的技能、自定义智能体和自定义指令。',
     'Learn how to personalize cloud sessions with dotfiles.': '了解如何使用 dotfiles 个性化云端会话。',

@@ -405,6 +405,8 @@ export default {
     'Address code scanning alerts': '處理程式碼掃描警示',
     'Sync your Copilot customizations': '同步 Copilot 自訂設定',
     'Sync customizations to cloud sessions': '將自訂設定同步至雲端工作階段',
+    'Use the skills, custom agents and custom instructions in your local': '使用本機',
+    'folder in Copilot cloud sessions and Codespaces.': '資料夾中的技能、自訂代理和自訂指示，適用於 Copilot 雲端工作階段和程式碼空間。',
     'Use the skills, custom agents and custom instructions in your local .copilot folder in Copilot cloud sessions and Codespaces.':
       '在 Copilot 雲端工作階段和程式碼空間中使用本機 .copilot 資料夾中的技能、自訂代理和自訂指示。',
     'Learn how to personalize cloud sessions with dotfiles.': '瞭解如何使用 dotfiles 個人化雲端工作階段。',

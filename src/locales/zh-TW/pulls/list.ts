@@ -1,5 +1,11 @@
 import type { PageDictionary } from '../../../core/types'
-import { FILTER_BAR_INLINE, FILTER_BAR_RULES, FILTER_BAR_SCOPED, LABEL_SUGGESTION_IGNORE } from '../issues/filter'
+import {
+  FILTER_BAR_INLINE,
+  FILTER_BAR_RULES,
+  FILTER_BAR_SCOPED,
+  ISSUE_TYPE_SUGGESTION_IGNORE,
+  LABEL_SUGGESTION_IGNORE
+} from '../issues/filter'
 
 /**
  * 筛选框（与议题列表同一组件）的 scoped 词条中不收的：No、Pending 在拉取请求页沿用通用词典的「否」「待處理」；
@@ -436,5 +442,5 @@ export default {
     ...FILTER_BAR_INLINE
   ],
   // 筛选框 label: 取值建议里的标签名（与议题列表同一组件）
-  ignore: [LABEL_SUGGESTION_IGNORE]
+  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE]
 } satisfies PageDictionary

@@ -13,6 +13,11 @@ export const LABEL_SUGGESTION_IGNORE =
   ':not([aria-label="No Label, Label"], [aria-label="Has Label, Label"], [aria-label="無標籤，標籤"], [aria-label="有標籤，標籤"])' +
   ' [class*="displayName__"]'
 
+/** 預設議題類型建議名稱是使用者內容；預設類型名透過名稱表翻譯，自訂類型保持原文。 */
+export const ISSUE_TYPE_SUGGESTION_IGNORE =
+  'li[role="option"]:is([aria-label$=", Type"], [aria-label$="，类型"], [aria-label$="，類型"]) [class*="displayName__"], ' +
+  'li[role="option"]:is([aria-label$=", Type"], [aria-label$="，类型"], [aria-label$="，類型"]) [data-component="ActionList.Item.Label"]'
+
 /** 筛选器名称（建议列表、高级筛选的限定符） */
 const FILTER_KEY: Readonly<Record<string, string>> = {
   Archived: '已封存',
@@ -533,5 +538,5 @@ export default {
     [/^([\d.,]+[kmb]?) [a-z]+(?: [a-z]+)* matching$/, '$1 個相符項目']
   ],
   inline: FILTER_BAR_INLINE,
-  ignore: [LABEL_SUGGESTION_IGNORE]
+  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE]
 } satisfies PageDictionary

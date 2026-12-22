@@ -599,6 +599,8 @@ describe('dashboard 静态词条', () => {
   it('翻译仪表板的最新 GitHub 更新标题，支持简繁体', () => {
     const tw = createMatcher(zhTW)
     const cases = [
+      ['Public monitoring adds alerts for generic patterns', '公共监控新增通用模式警报', '公開監控新增通用模式警示'],
+      ['Secret scanning adds a detector for Confluent', '机密扫描新增 Confluent 检测器', '機密掃描新增 Confluent 偵測器'],
       [
         'Per-model token breakdown in the AI usage REST API',
         'AI 使用情况 REST API 中新增按模型分类的额度明细',

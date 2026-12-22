@@ -36,6 +36,8 @@ const SECTIONS: Readonly<Record<string, string>> = {
  */
 export default {
   static: {
+    'Public monitoring adds alerts for generic patterns': '公共监控新增通用模式警报',
+    'Secret scanning adds a detector for Confluent': '机密扫描新增 Confluent 检测器',
     'GitHub Apps now trust Actions workflows as credentials': 'GitHub 应用现在信任 Actions 工作流作为凭据',
     'Gemini Helium in GitHub Copilot': 'GitHub Copilot 中的 Gemini Helium',
     'AI Scan adds alerts for weak and classical cryptography': 'AI 扫描新增针对弱加密和传统密码学的警报',

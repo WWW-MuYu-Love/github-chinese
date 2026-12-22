@@ -41,6 +41,7 @@ export default {
     'Register new GitHub App': '注册新的 GitHub 应用',
     'GitHub App name': 'GitHub 应用名称',
     'The name of your GitHub App.': '你的 GitHub 应用的名称。',
+    'Name cannot be longer than 34 characters': '名称不能超过 34 个字符',
     'Markdown supported': '支持 Markdown',
     'This is displayed to users of your GitHub App': '向你的 GitHub 应用的用户显示',
     'Homepage URL': '主页 URL',

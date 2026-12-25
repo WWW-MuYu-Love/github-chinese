@@ -503,7 +503,6 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
 
   // —— 空存储库 ——
-  { hits: [['Forking octocat/hello-world', '正在复刻 octocat/hello-world']], misses: ['Forking a repository'] },
   {
     hits: [
       [
@@ -1206,11 +1205,17 @@ describe('repository 复刻进度', () => {
     history.replaceState(null, '', '/octo-org/Spoon-Knife')
     document.body.innerHTML = `
       <div class="blankslate"><h3>Forking octocat/Spoon-Knife</h3></div>
-      <article class="markdown-body"><h3>Forking octocat/Spoon-Knife</h3></article>`
+      <h3 id="title">Forking octocat/Spoon-Knife</h3>
+      <div class="blankslate"><h3 id="other">Forking a repository</h3></div>
+      <article class="markdown-body"><div class="blankslate"><h3>Forking octocat/Spoon-Knife</h3></div></article>`
     translator = createTranslator({ matcher: createMatcher([['repository', dictionary]]), host: window })
     translator.start()
     expect(document.querySelector('.blankslate h3')?.textContent).toBe(expected)
+    expect(document.getElementById('title')?.textContent).toBe('Forking octocat/Spoon-Knife')
+    expect(document.getElementById('other')?.textContent).toBe('Forking a repository')
     expect(document.querySelector('.markdown-body h3')?.textContent).toBe('Forking octocat/Spoon-Knife')
+    translator.stop()
+    expect(document.querySelector('.blankslate h3')?.textContent).toBe('Forking octocat/Spoon-Knife')
   })
 })
 

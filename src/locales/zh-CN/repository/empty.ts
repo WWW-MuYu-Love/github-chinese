@@ -13,8 +13,6 @@ function featureRequest(prefix: string, name: string, suffix: string): string {
 }
 
 const regexp: readonly RegExpRule[] = [
-  // 复刻进度显示在目标存储库首页，标题使用源存储库全名
-  [/^Forking ([\w.-]+\/[\w.-]+)$/, '正在复刻 $1'],
   // 正在创建存储库时的自动刷新提示（原文无逗号，译文不加）
   [
     /^This page will automatically refresh in (\d+) seconds to check if the repository is ready\.$/,
@@ -34,6 +32,7 @@ const regexp: readonly RegExpRule[] = [
  * 引导卡片的申请已提交、申请被拒整句（相邻文本节点拼接后匹配）由 code 词典处理。
  */
 export default {
+  contextual: [['.blankslate > h3', { Forking: '正在复刻' }]],
   static: {
     // 无写入访问权限的空存储库：要不要看看 <YouTube 上的 GitHub 频道> 打发等待时间？
     'This repository is empty.': '此存储库为空。',

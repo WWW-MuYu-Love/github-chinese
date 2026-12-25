@@ -13,6 +13,8 @@ function featureRequest(prefix: string, name: string, suffix: string): string {
 }
 
 const regexp: readonly RegExpRule[] = [
+  // 复刻进度显示在目标存储库首页，标题使用源存储库全名
+  [/^Forking ([\w.-]+\/[\w.-]+)$/, '正在分叉 $1'],
   // 正在创建存储库时的自动刷新提示（原文无逗号，译文不加）
   [
     /^This page will automatically refresh in (\d+) seconds to check if the repository is ready\.$/,
